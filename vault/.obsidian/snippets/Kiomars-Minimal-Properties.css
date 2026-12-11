@@ -1,0 +1,252 @@
+/* ============================================================
+   MINIMAL PROPERTIES — standalone
+   Works on its own: it does not read any variable from other
+   snippets. JetBrains Mono, neon cyan. Closed by default:
+   hover the panel (or click into it) to open it.
+
+   Want a different look for some notes? Another snippet only
+   needs to override these tokens on .metadata-container:
+     --prop-accent  --prop-ref  --prop-dim  --prop-value
+     --prop-bg  --prop-bg-hover  --prop-border  --prop-border-h
+     --prop-row  --prop-glow  --prop-pill-bg  --prop-pill-bg-h
+     --prop-pill-border
+   (the page-* looks live in the CSS-classes file this way).
+
+   To change the colour of every panel, edit the #4fc3f7 below.
+   No animations, transitions or :has() rules: no lag.
+   ============================================================ */
+
+/* ── Shared sizing ───────────────────────────────────────── */
+:root {
+  --prop-radius: 5px;
+  --prop-font: 0.7rem;
+  --prop-lh: 1.6;
+  --prop-mono: "JetBrains Mono", "Fira Code", var(--font-monospace);
+}
+
+/* ── Colour tokens, all derived from one accent ──────────── */
+.metadata-container {
+  --metadata-label-width: 12em;
+  --prop-accent: #4fc3f7;
+  --prop-ref: var(--background-primary, #000);
+  --prop-dim: color-mix(in srgb, var(--prop-accent) 80%, var(--prop-ref));
+  --prop-value: color-mix(in srgb, var(--prop-accent) 28%, var(--text-normal, #b0bec5));
+  --prop-bg: color-mix(in srgb, var(--prop-accent) 4%, transparent);
+  --prop-bg-hover: color-mix(in srgb, var(--prop-accent) 7%, transparent);
+  --prop-border: color-mix(in srgb, var(--prop-accent) 18%, transparent);
+  --prop-border-h: color-mix(in srgb, var(--prop-accent) 32%, transparent);
+  --prop-row: color-mix(in srgb, var(--prop-accent) 10%, transparent);
+  --prop-glow: 0 0 8px color-mix(in srgb, var(--prop-accent) 13%, transparent);
+  --prop-pill-bg: color-mix(in srgb, var(--prop-accent) 10%, transparent);
+  --prop-pill-bg-h: color-mix(in srgb, var(--prop-accent) 18%, transparent);
+  --prop-pill-border: color-mix(in srgb, var(--prop-accent) 28%, transparent);
+
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PANEL
+   ══════════════════════════════════════════════════════════════ */
+
+.metadata-container {
+  border: 1px solid var(--prop-border);
+  border-radius: var(--prop-radius);
+  background: var(--prop-bg);
+  margin-bottom: 1.6em;
+  overflow: hidden;
+}
+
+.metadata-container:hover {
+  border-color: var(--prop-border-h);
+  background: var(--prop-bg-hover);
+}
+
+/* Title bar */
+.metadata-container .metadata-properties-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  user-select: none;
+  font-family: var(--prop-mono);
+  font-size: var(--prop-font);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--prop-dim);
+}
+
+.metadata-container:hover .metadata-properties-heading,
+.metadata-container:focus-within .metadata-properties-heading {
+  color: var(--prop-accent);
+  border-bottom: 1px solid var(--prop-border);
+}
+
+/* Our own arrow instead of Obsidian's */
+.metadata-container .metadata-properties-heading .collapse-indicator {
+  display: none;
+}
+
+.metadata-container .metadata-properties-heading::before {
+  content: "›";
+  font-size: 0.95rem;
+  display: inline-block;
+  opacity: 0.55;
+}
+
+.metadata-container:hover .metadata-properties-heading::before,
+.metadata-container:focus-within .metadata-properties-heading::before {
+  transform: rotate(90deg);
+  opacity: 1;
+}
+
+/* Closed by default */
+.metadata-container .metadata-content,
+.metadata-container .metadata-add-button {
+  display: none;
+}
+
+/* Open while hovered, or while you are editing inside it */
+.metadata-container:hover .metadata-content,
+.metadata-container:focus-within .metadata-content {
+  display: block !important;
+  padding: 2px 0 10px;
+}
+
+.metadata-container:hover .metadata-properties,
+.metadata-container:focus-within .metadata-properties {
+  display: block !important;
+}
+
+.metadata-container:hover .metadata-add-button,
+.metadata-container:focus-within .metadata-add-button {
+  display: inline-flex !important;
+  margin: 0 0 8px 16px;
+}
+
+/* ── Property rows ────────────────────────────────────────── */
+.metadata-property {
+  display: grid;
+  grid-template-columns: 20px minmax(120px, max-content) 1fr;
+  align-items: start;
+  gap: 0 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--prop-row);
+}
+
+.metadata-property:last-child {
+  border-bottom: none;
+}
+
+/* Icon cell */
+.metadata-property-icon {
+  grid-column: 1;
+  color: var(--prop-dim);
+  opacity: 0.75;
+  width: 14px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+/* Key cell */
+.metadata-property-key {
+  grid-column: 2;
+}
+
+.metadata-property-key,
+.metadata-property-key * {
+  font-family: var(--prop-mono) !important;
+  font-size: var(--prop-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+  color: var(--prop-dim) !important;
+  text-transform: lowercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Value cell */
+.metadata-property-value {
+  grid-column: 3;
+}
+
+.metadata-property-value,
+.metadata-property-value * {
+  font-family: var(--prop-mono) !important;
+  font-size: var(--prop-font) !important;
+  color: var(--prop-value) !important;
+  letter-spacing: 0.02em;
+  line-height: var(--prop-lh);
+  word-break: break-word;
+}
+
+/* "Empty" placeholders stay readable too */
+.metadata-property-value ::placeholder {
+  color: var(--prop-dim) !important;
+  opacity: 0.8;
+}
+.metadata-property-value :empty::before {
+  color: var(--prop-dim) !important;
+  opacity: 0.8;
+}
+
+/* Wipe default chrome off inputs */
+.metadata-property-value input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+/* Tags / pills */
+.metadata-property .multi-select-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--prop-pill-bg) !important;
+  border: 1px solid var(--prop-pill-border) !important;
+  border-radius: 3px !important;
+  color: var(--prop-accent) !important;
+  font-family: var(--prop-mono) !important;
+  font-size: calc(var(--prop-font) - 0.01rem) !important;
+  padding: 2px 7px !important;
+  margin: 2px 3px 2px 0 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.metadata-property .multi-select-pill:hover {
+  background: var(--prop-pill-bg-h) !important;
+}
+
+/* Add property button */
+.metadata-add-button {
+  font-family: var(--prop-mono);
+  font-size: var(--prop-font);
+  color: var(--prop-dim);
+  opacity: 0.85;
+}
+
+.metadata-add-button:hover {
+  color: var(--prop-accent);
+  opacity: 1;
+}
+
+/* ── Date property ──────────────────────────────────────────── */
+.metadata-property-value input[type="date"] {
+  padding-left: 24px !important;
+}
+
+.metadata-property[data-property-type="date"] .metadata-property-value,
+.metadata-property[data-property-type="datetime"] .metadata-property-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 480px) {
+  .metadata-property {
+    grid-template-columns: 16px 90px 1fr;
+    gap: 0 8px;
+    padding: 7px 10px;
+  }
+}

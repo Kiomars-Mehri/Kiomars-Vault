@@ -1,0 +1,390 @@
+/* ============================================================================
+   KIOMARS — FOLDER MAP
+   ============================================================================
+
+   A file-explorer colour map + chess-and-card icon set for the Kiomars vault.
+   Built for the gold-on-black editorial skin: warm parchment text, clover
+   green, ember accents, low-key jewel tones, a thin "bookmark spine" on the
+   folder you have open, and a flat hue tint on hover and open folders.
+
+   HOW TO USE
+   1. Copy this file into   <vault>/.obsidian/snippets/
+   2. Settings → Appearance → CSS snippets → reload → enable "Kiomars-Folder-Map"
+   3. Add a folder: give it a number prefix (00–99), then add two short rules
+      in the WIRING section below — one colour line and one glyph line.
+
+   NOTES
+   • Pure CSS. No plugins, no JavaScript, no web fonts, no network requests.
+   • Zero `:has()` selectors: every folder and note reads its colour from its
+     own data-path, so opening and collapsing the tree stays instant even in
+     large vaults.
+   • Icons are Unicode chess pieces and card suits, painted with `currentColor`,
+     so each glyph is the colour of its folder. The font stack is the same
+     symbol stack used by Kiomars-Calendar.html.
+   • Titles use a fixed-width glyph slot, so every label starts on the same
+     vertical line regardless of which piece sits beside it.
+   ========================================================================== */
+
+
+/* ============================================================================
+   1. PALETTE
+   ========================================================================== */
+
+:root {
+  /* Table and ink */
+  --k-bg: #08090a;
+  --k-card: #101114;
+  --k-ink: #ece6d6;
+  --k-muted: #8b8678;
+  --k-line: #2a2820;
+
+  /* House metals */
+  --k-gold: #f0c14b;
+  --k-gold-deep: #b8892a;
+  --k-clover: #5ad49a;
+  --k-ember: #ff6a00;
+
+  /* Folder hues — one per numbered root */
+  --k-00: #5ad49a; /* inbox / loose notes   — clover        */
+  --k-01: #38cfe0; /* knowledge             — aqua          */
+  --k-02: #4f9df7; /* inkstone (journals)   — azure         */
+  --k-03: #7c86ff; /* orbit                 — periwinkle    */
+  --k-04: #b07cff; /* matrix                — amethyst      */
+  --k-05: #d96ae0; /* academic              — orchid        */
+  --k-06: #ff6f9c; /* references            — rose          */
+  --k-07: #ff8a3d; /* system                — ember         */
+  --k-99: #9a968a; /* archive               — warm slate    */
+
+  /* Shape, glyphs and motion */
+  --k-radius: 6px;
+  --k-icon-size: 16px;
+  --k-icon-slot: 18px;
+  --k-glyph-font: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Noto Sans Symbols',
+                  'DejaVu Sans', 'Apple Symbols', serif;
+  --k-speed: 140ms;
+}
+
+/* Light theme keeps the same hues, darkened to stay legible on paper. */
+.theme-light {
+  --k-bg: #f5f3ee;
+  --k-card: #ffffff;
+  --k-ink: #201b13;
+  --k-muted: #6f695d;
+  --k-line: #e2ddd2;
+
+  --k-gold: #b8892a;
+  --k-gold-deep: #8a651c;
+
+  --k-00: #1f8a5d;
+  --k-01: #0f8494;
+  --k-02: #2569b8;
+  --k-03: #4a54cc;
+  --k-04: #7a45c4;
+  --k-05: #a338ab;
+  --k-06: #bf3a68;
+  --k-07: #b9571b;
+  --k-99: #6b675c;
+}
+
+
+/* ============================================================================
+   2. WIRING — prefix → colour, read from the element's own data-path
+   No :has(), no parent lookups: nine cheap attribute selectors per level.
+   ========================================================================== */
+
+.nav-folder-title[data-path^="00"],
+.nav-file-title[data-path^="00"] { --k-c: var(--k-00); }
+
+.nav-folder-title[data-path^="01"],
+.nav-file-title[data-path^="01"] { --k-c: var(--k-01); }
+
+.nav-folder-title[data-path^="02"],
+.nav-file-title[data-path^="02"] { --k-c: var(--k-02); }
+
+.nav-folder-title[data-path^="03"],
+.nav-file-title[data-path^="03"] { --k-c: var(--k-03); }
+
+.nav-folder-title[data-path^="04"],
+.nav-file-title[data-path^="04"] { --k-c: var(--k-04); }
+
+.nav-folder-title[data-path^="05"],
+.nav-file-title[data-path^="05"] { --k-c: var(--k-05); }
+
+.nav-folder-title[data-path^="06"],
+.nav-file-title[data-path^="06"] { --k-c: var(--k-06); }
+
+.nav-folder-title[data-path^="07"],
+.nav-file-title[data-path^="07"] { --k-c: var(--k-07); }
+
+.nav-folder-title[data-path^="99"],
+.nav-file-title[data-path^="99"] { --k-c: var(--k-99); }
+
+
+/* ============================================================================
+   3. GLYPHS — chess pieces for domains, card suits for the rest
+   Solid glyphs for the roots; outlined pieces for the workbench subfolders,
+   so the two levels read differently at a glance.
+   ========================================================================== */
+
+/* --- 00 · inbox        ♟ -------------------------------------------------- */
+.nav-folder-title[data-path^="00"]:not([data-path*="/"]) {
+  --k-icon-display: inline-block;
+  --k-glyph: "\265F";
+}
+
+/* --- 01 · knowledge    ♞ -------------------------------------------------- */
+.nav-folder-title[data-path^="01"]:not([data-path*="/"]) {
+  --k-icon-display: inline-block;
+  --k-glyph: "\265E";
+}
+
+/* --- 02 · inkstone     ♣ -------------------------------------------------- */
+.nav-folder-title[data-path^="02"]:not([data-path*="/"]) {
+  --k-icon-display: inline-block;
+  --k-glyph: "\2663\FE0E";
+  --k-glyph-size: 17px;
+}
+
+/* --- 03 · orbit        ♝ -------------------------------------------------- */
+.nav-folder-title[data-path^="03"]:not([data-path*="/"]) {
+  --k-icon-display: inline-block;
+  --k-glyph: "\265D";
+}
+
+/* --- 04 · matrix       ♜ -------------------------------------------------- */
+.nav-folder-title[data-path^="04"]:not([data-path*="/"]) {
+  --k-icon-display: inline-block;
+  --k-glyph: "\265C";
+}
+
+/* --- 05 · academic     ♛ -------------------------------------------------- */
+.nav-folder-title[data-path^="05"]:not([data-path*="/"]) {
+  --k-icon-display: inline-block;
+  --k-glyph: "\265B";
+}
+
+/* --- 06 · references   ♦ -------------------------------------------------- */
+.nav-folder-title[data-path^="06"]:not([data-path*="/"]) {
+  --k-icon-display: inline-block;
+  --k-glyph: "\2666\FE0E";
+  --k-glyph-size: 17px;
+}
+
+/* --- 07 · system       ♚ -------------------------------------------------- */
+.nav-folder-title[data-path^="07"]:not([data-path*="/"]) {
+  --k-icon-display: inline-block;
+  --k-glyph: "\265A";
+}
+
+/* --- 99 · archive      ♠ -------------------------------------------------- */
+.nav-folder-title[data-path^="99"]:not([data-path*="/"]) {
+  --k-icon-display: inline-block;
+  --k-glyph: "\2660\FE0E";
+  --k-glyph-size: 17px;
+}
+
+/* --- 02 - Inkstone · journal rhythm --------------------------------------- */
+.nav-folder-title[data-path="02 - Inkstone/01 - Daily"] {
+  --k-icon-display: inline-block;
+  --k-glyph: "\2665\FE0E";
+  --k-glyph-size: 17px;
+}
+
+.nav-folder-title[data-path="02 - Inkstone/03 - Monthly"] {
+  --k-icon-display: inline-block;
+  --k-glyph: "\2663\FE0E";
+  --k-glyph-size: 17px;
+}
+
+.nav-folder-title[data-path="02 - Inkstone/04 - Quarterly"] {
+  --k-icon-display: inline-block;
+  --k-glyph: "\2666\FE0E";
+  --k-glyph-size: 17px;
+}
+
+/* --- 07 - System · workbench (outlined pieces) ---------------------------- */
+.nav-folder-title[data-path="07 - System/01 - Templates"] {
+  --k-icon-display: inline-block;
+  --k-glyph-size: 17px;
+  --k-glyph: "\2659";
+}
+
+.nav-folder-title[data-path="07 - System/02 - Bases"] {
+  --k-icon-display: inline-block;
+  --k-glyph-size: 17px;
+  --k-glyph: "\2656";
+}
+
+.nav-folder-title[data-path="07 - System/03 - Charts"] {
+  --k-icon-display: inline-block;
+  --k-glyph-size: 17px;
+  --k-glyph: "\2658";
+}
+
+.nav-folder-title[data-path="07 - System/04 - Scripts"] {
+  --k-icon-display: inline-block;
+  --k-glyph-size: 17px;
+  --k-glyph: "\2657";
+}
+
+.nav-folder-title[data-path="07 - System/05 - Prompts"] {
+  --k-icon-display: inline-block;
+  --k-glyph-size: 17px;
+  --k-glyph: "\2655";
+}
+
+.nav-folder-title[data-path="07 - System/06 - Assets"] {
+  --k-icon-display: inline-block;
+  --k-glyph-size: 17px;
+  --k-glyph: "\2654";
+}
+
+.nav-folder-title[data-path="07 - System/07 - Attachments"] {
+  --k-icon-display: inline-block;
+  --k-glyph: "\2664\FE0E";
+  --k-glyph-size: 17px;
+}
+
+.nav-folder-title[data-path="07 - System/08 - Excalidraw"] {
+  --k-icon-display: inline-block;
+  --k-glyph: "\2662\FE0E";
+  --k-glyph-size: 17px;
+}
+
+/* --- glyph shell: one fixed slot, so every label starts at the same x ----- */
+.nav-folder-title-content::before {
+  content: var(--k-glyph, "");
+  display: var(--k-icon-display, none);
+  width: var(--k-icon-slot);
+  margin-right: 3px;
+  font-family: var(--k-glyph-font);
+  font-size: var(--k-glyph-size, var(--k-icon-size));
+  font-weight: 400;
+  font-variant-emoji: text;
+  line-height: 1;
+  text-align: center;
+  vertical-align: -0.08em;
+  color: currentColor;
+  -webkit-text-stroke: 0.2px currentColor;
+  opacity: 1;
+}
+
+
+/* ============================================================================
+   4. FOLDER TITLES — colour, spine, hover (matte)
+   ========================================================================== */
+
+.nav-folder-title {
+  border-radius: var(--k-radius);
+  transition: background-color 120ms ease;
+}
+
+/* Top-level folders: full hue, bolder, quiet letter-spacing. */
+.nav-folder-title:not([data-path*="/"]) {
+  --nav-item-color-hover: color-mix(in srgb, var(--k-c) 82%, white);
+  --nav-item-background-hover: color-mix(in srgb, var(--k-c) 10%, transparent);
+  --nav-collapse-icon-color: color-mix(in srgb, var(--k-c) 55%, transparent);
+  --nav-collapse-icon-color-collapsed: color-mix(in srgb, var(--k-c) 85%, transparent);
+
+  color: var(--k-c, var(--k-ink));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  margin-top: 3px;
+}
+
+/* Nested folders: one step quieter than their root, one step above notes. */
+.nav-folder-title[data-path*="/"] {
+  color: color-mix(in srgb, var(--k-c, var(--k-muted)) 62%, var(--k-ink));
+  font-weight: 500;
+  font-size: 0.96em;
+}
+
+/* Hover: flat tint, hairline ring, no glow. */
+.nav-folder-title:hover {
+  background-color: color-mix(in srgb, var(--k-c, var(--k-muted)) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k-c, var(--k-muted)) 18%, transparent);
+}
+
+/* Nested folders that are open get a quiet flat tint. */
+.nav-folder:not(.is-collapsed) > .nav-folder-title:not([data-path*="/"]) {
+  background-color: color-mix(in srgb, var(--k-c) 8%, transparent);
+  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--k-c) 72%, transparent);
+  border-radius: 0 var(--k-radius) var(--k-radius) 0;
+}
+
+.nav-folder:not(.is-collapsed) > .nav-folder-title:not([data-path*="/"]):hover {
+  background-color: color-mix(in srgb, var(--k-c) 11%, transparent);
+}
+
+/* Open nested folders: a lighter tint, no spine. */
+.nav-folder:not(.is-collapsed) > .nav-folder-title[data-path*="/"] {
+  background-color: color-mix(in srgb, var(--k-c, var(--k-muted)) 5%, transparent);
+}
+
+/* Top-level hover. */
+.nav-folder-title:not([data-path*="/"]):hover {
+  color: color-mix(in srgb, var(--k-c) 82%, white);
+  background-color: color-mix(in srgb, var(--k-c) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k-c) 28%, transparent);
+}
+
+/* Light theme: hover pulls toward ink instead of white for contrast. */
+.theme-light .nav-folder-title:not([data-path*="/"]) {
+  --nav-item-color-hover: color-mix(in srgb, var(--k-c) 88%, black);
+}
+
+.theme-light .nav-folder-title:not([data-path*="/"]):hover {
+  color: color-mix(in srgb, var(--k-c) 88%, black);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k-c) 22%, transparent);
+}
+
+/* Chevrons follow the hue. */
+.nav-folder-title[data-path] .nav-folder-collapse-indicator {
+  color: color-mix(in srgb, var(--k-c, var(--k-muted)) 55%, transparent);
+}
+
+
+/* ============================================================================
+   5. NOTES — folder colour, text only (no icon, no background)
+   ========================================================================== */
+
+.nav-file-title {
+  --nav-item-color-hover: color-mix(in srgb, var(--k-c, var(--k-gold)) 72%, var(--k-ink));
+  --nav-item-background-hover: transparent;
+  --nav-item-color-active: var(--k-c, var(--k-gold));
+  --nav-item-background-active: transparent;
+
+  color: color-mix(in srgb, var(--k-c, var(--k-ink)) 58%, var(--k-ink));
+  background-color: transparent;
+  border-radius: var(--k-radius);
+}
+
+.nav-file-title:hover {
+  color: color-mix(in srgb, var(--k-c, var(--k-gold)) 72%, var(--k-ink));
+  background-color: transparent;
+}
+
+.nav-file-title.is-active {
+  color: var(--k-c, var(--k-gold));
+  background-color: transparent;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+
+/* ============================================================================
+   6. MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --k-speed: 1ms;
+  }
+
+  .nav-folder-title {
+    transition: none;
+  }
+}

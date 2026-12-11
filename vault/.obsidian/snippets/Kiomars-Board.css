@@ -1,0 +1,563 @@
+/* ============================================================
+   Kiomars BOARD — the home note (class: board)
+   A standalone snippet: it reads no variable from other snippets.
+   Put  cssclasses: board  in 00.Board Matrix.
+   Dark theme only. Styles the Dataview blocks (domain strip, orbit
+   tables, bar charts, recent notes) and turns the four domain links
+   into playing cards.
+   ============================================================ */
+
+.theme-dark .board {
+  --b-bg: #08110d;
+  --b-surface: #0e1b15;
+  --b-line: #2f3a1c;
+  --b-gold: #f0c14b;
+  --b-gold2: #f7dc8f;
+  --b-gold-dim: #b8892a;
+  --b-text: #e8e1cf;
+  --b-muted: #8d9a8f;
+  --b-spade: #dfe6ee;
+  --b-diamond: #f0c14b;
+  --b-club: #6fd3a2;
+  --b-heart: #ef5b6c;
+  --b-moon: #8fb3ff;
+  --b-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  --background-primary: var(--b-bg);
+  --background-secondary: var(--b-surface);
+  --background-modifier-border: var(--b-line);
+  --text-normal: var(--b-text);
+  --text-muted: var(--b-muted);
+  --text-accent: var(--b-gold);
+  --link-color: var(--b-gold2);
+  --link-color-hover: var(--b-gold);
+  --h1-color: var(--b-gold);
+  --h2-color: var(--b-gold);
+  --h3-color: var(--b-gold2);
+  --h6-color: var(--b-gold2);
+  --h6-size: 0.78em;
+  --h6-weight: 700;
+  --hr-color: var(--b-line);
+  --table-border-color: var(--b-line);
+  --table-header-background: transparent;
+  --table-header-color: var(--b-gold);
+}
+
+/* ---- the table: felt, a faint crown, a chessboard corner ---- */
+.theme-dark .board:is(.markdown-source-view, .markdown-preview-view) {
+  background-color: var(--b-bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 120 90'%3E%3Cg fill='%23f0c14b' fill-opacity='.06' stroke='%23f0c14b' stroke-opacity='.16' stroke-linejoin='round'%3E%3Cpath d='M10 76 L4 24 L34 48 L60 10 L86 48 L116 24 L110 76 Z'/%3E%3Crect x='10' y='79' width='100' height='9' rx='3'/%3E%3Ccircle cx='4' cy='19' r='5'/%3E%3Ccircle cx='60' cy='5' r='5'/%3E%3Ccircle cx='116' cy='19' r='5'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='256' height='256' fill='url(%23g)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)' fill='%23f0c14b' fill-opacity='.08'%3E%3Crect x='0' y='0' width='32' height='32'/%3E%3Crect x='64' y='0' width='32' height='32'/%3E%3Crect x='128' y='0' width='32' height='32'/%3E%3Crect x='192' y='0' width='32' height='32'/%3E%3Crect x='32' y='32' width='32' height='32'/%3E%3Crect x='96' y='32' width='32' height='32'/%3E%3Crect x='160' y='32' width='32' height='32'/%3E%3Crect x='224' y='32' width='32' height='32'/%3E%3Crect x='0' y='64' width='32' height='32'/%3E%3Crect x='64' y='64' width='32' height='32'/%3E%3Crect x='128' y='64' width='32' height='32'/%3E%3Crect x='192' y='64' width='32' height='32'/%3E%3Crect x='32' y='96' width='32' height='32'/%3E%3Crect x='96' y='96' width='32' height='32'/%3E%3Crect x='160' y='96' width='32' height='32'/%3E%3Crect x='224' y='96' width='32' height='32'/%3E%3Crect x='0' y='128' width='32' height='32'/%3E%3Crect x='64' y='128' width='32' height='32'/%3E%3Crect x='128' y='128' width='32' height='32'/%3E%3Crect x='192' y='128' width='32' height='32'/%3E%3Crect x='32' y='160' width='32' height='32'/%3E%3Crect x='96' y='160' width='32' height='32'/%3E%3Crect x='160' y='160' width='32' height='32'/%3E%3Crect x='224' y='160' width='32' height='32'/%3E%3Crect x='0' y='192' width='32' height='32'/%3E%3Crect x='64' y='192' width='32' height='32'/%3E%3Crect x='128' y='192' width='32' height='32'/%3E%3Crect x='192' y='192' width='32' height='32'/%3E%3Crect x='32' y='224' width='32' height='32'/%3E%3Crect x='96' y='224' width='32' height='32'/%3E%3Crect x='160' y='224' width='32' height='32'/%3E%3Crect x='224' y='224' width='32' height='32'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+  background-size: 160px 120px, 256px 256px, 260px 260px, 100% 100%;
+  background-position: calc(100% - 24px) 18px, 0 100%, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+}
+
+/* ---- headings ---- */
+.theme-dark .board :is(h1, .HyperMD-header-1) {
+  font-family: var(--b-serif);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(240, 193, 75, 0.3);
+}
+
+.theme-dark .board :is(h1, .HyperMD-header-1)::after {
+  content: "";
+  display: block;
+  height: 14px;
+  margin-top: 0.3em;
+  opacity: 0.85;
+  background: repeating-conic-gradient(var(--b-gold) 0% 25%, transparent 0% 50%) 0 0 / 28px 28px;
+}
+
+.theme-dark .board :is(h2, .HyperMD-header-2) {
+  font-family: var(--b-serif);
+  font-variant: small-caps;
+  letter-spacing: 0.22em;
+  border-bottom: 1px solid var(--b-line);
+  padding-bottom: 0.25em;
+}
+
+.theme-dark .board :is(h6, .HyperMD-header-6) {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  border-left: 3px solid var(--b-gold);
+  padding-left: 0.6em;
+}
+
+.theme-dark .board hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--b-gold), transparent);
+  opacity: 0.6;
+}
+
+/* ---- the four domain links become playing cards (reading view) ---- */
+.theme-dark .board a.internal-link:is([data-href*="Mind Matrix"], [data-href*="Body Matrix"], [data-href*="Relationships Matrix"], [data-href*="Future Matrix"]) {
+  position: relative;
+  display: block;
+  padding: 38px 12px;
+  text-align: center;
+  text-decoration: none;
+  font-family: var(--b-serif);
+  font-size: 1.1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--b-text);
+  background: linear-gradient(180deg, #121f18, #0a130e);
+  border: 1px solid var(--card-c, var(--b-gold));
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 3px #08110d, inset 0 0 0 4px color-mix(in srgb, var(--card-c, var(--b-gold)) 40%, transparent), 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.theme-dark .board a.internal-link:is([data-href*="Mind Matrix"], [data-href*="Body Matrix"], [data-href*="Relationships Matrix"], [data-href*="Future Matrix"]):hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 3px #08110d, inset 0 0 0 4px var(--card-c, var(--b-gold)), 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 22px color-mix(in srgb, var(--card-c, var(--b-gold)) 35%, transparent);
+}
+
+.theme-dark .board a.internal-link[data-href*="Mind Matrix"] {
+  --card-c: var(--b-club);
+}
+
+.theme-dark .board a.internal-link[data-href*="Body Matrix"] {
+  --card-c: var(--b-spade);
+}
+
+.theme-dark .board a.internal-link[data-href*="Relationships Matrix"] {
+  --card-c: var(--b-heart);
+}
+
+.theme-dark .board a.internal-link[data-href*="Future Matrix"] {
+  --card-c: var(--b-diamond);
+}
+
+.theme-dark .board a.internal-link:is([data-href*="Mind Matrix"], [data-href*="Body Matrix"], [data-href*="Relationships Matrix"], [data-href*="Future Matrix"])::before {
+  content: "♣";
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 1.2rem;
+  letter-spacing: 0;
+  color: var(--card-c);
+}
+
+.theme-dark .board a.internal-link:is([data-href*="Mind Matrix"], [data-href*="Body Matrix"], [data-href*="Relationships Matrix"], [data-href*="Future Matrix"])::after {
+  content: "♣";
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 1.2rem;
+  letter-spacing: 0;
+  color: var(--card-c);
+  transform: rotate(180deg);
+}
+
+.theme-dark .board a.internal-link[data-href*="Body Matrix"]::before,
+.theme-dark .board a.internal-link[data-href*="Body Matrix"]::after {
+  content: "♠";
+}
+
+.theme-dark .board a.internal-link[data-href*="Relationships Matrix"]::before,
+.theme-dark .board a.internal-link[data-href*="Relationships Matrix"]::after {
+  content: "♥";
+}
+
+.theme-dark .board a.internal-link[data-href*="Future Matrix"]::before,
+.theme-dark .board a.internal-link[data-href*="Future Matrix"]::after {
+  content: "♦";
+}
+
+/* ---- domain strip ---- */
+.theme-dark .board .bm-domains {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+
+.theme-dark .board .bm-domain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--b-line);
+  border-top: 3px solid var(--b-gold);
+}
+
+.theme-dark .board .bm-domain[data-suit="♣"] {
+  border-top-color: var(--b-club);
+}
+
+.theme-dark .board .bm-domain[data-suit="♠"] {
+  border-top-color: var(--b-spade);
+}
+
+.theme-dark .board .bm-domain[data-suit="♥"] {
+  border-top-color: var(--b-heart);
+}
+
+.theme-dark .board .bm-domain[data-suit="♦"] {
+  border-top-color: var(--b-diamond);
+}
+
+.theme-dark .board .bm-dname {
+  font-family: var(--b-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--b-text);
+}
+
+.theme-dark .board .bm-dstat {
+  font-size: 0.68rem;
+  color: var(--b-muted);
+}
+
+/* ---- Dataview tables (orbits, recent notes) ---- */
+.theme-dark .board .table-view-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.theme-dark .board .table-view-table thead th {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--b-gold);
+  border-bottom: 2px solid var(--b-gold-dim);
+  text-align: left;
+}
+
+.theme-dark .board .table-view-table td {
+  border-bottom: 1px solid var(--b-line);
+  padding: 7px 8px;
+}
+
+.theme-dark .board .table-view-table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--b-gold) 4%, transparent);
+}
+
+.theme-dark .board .table-view-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--b-gold) 9%, transparent);
+}
+
+/* ---- bar charts ---- */
+.theme-dark .board .bm-chart {
+  padding: 12px 12px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(240, 193, 75, 0.22);
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 0 0 3px #08110d, inset 0 0 0 4px rgba(240, 193, 75, 0.14);
+}
+
+.theme-dark .board .bm-plot {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  height: 130px;
+  border-bottom: 1px solid var(--b-gold-dim);
+}
+
+.theme-dark .board .bm-col {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.theme-dark .board .bm-bar {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(0deg, #b8892a, #f0c14b);
+}
+
+.theme-dark .board .bm-bar.is-empty {
+  opacity: 0.25;
+}
+
+.theme-dark .board .bm-col.is-today .bm-bar {
+  background: linear-gradient(0deg, #2f9e6a, #6fd3a2);
+}
+
+.theme-dark .board .bm-chart.is-notes .bm-bar {
+  background: linear-gradient(0deg, #8d98a8, #dfe6ee);
+}
+
+.theme-dark .board .bm-chart.is-notes .bm-col.is-today .bm-bar {
+  background: linear-gradient(0deg, #2f9e6a, #6fd3a2);
+}
+
+.theme-dark .board .bm-chart.is-sleep .bm-bar {
+  background: linear-gradient(0deg, #4f6fb8, #8fb3ff);
+}
+
+.theme-dark .board .bm-chart.is-sleep .bm-bar.is-low {
+  background: linear-gradient(0deg, #8a3d4b, #ef5b6c);
+}
+
+.theme-dark .board .bm-val {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-bottom: 3px;
+  text-align: center;
+  font-size: 0.6rem;
+  color: var(--b-muted);
+  pointer-events: none;
+}
+
+.theme-dark .board .bm-goal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  border-top: 1px dashed rgba(240, 193, 75, 0.55);
+  font-size: 0.56rem;
+  color: var(--b-gold-dim);
+  text-align: right;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+
+.theme-dark .board .bm-axis {
+  display: flex;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.theme-dark .board .bm-axis span {
+  flex: 1;
+  text-align: center;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--b-muted);
+}
+
+.theme-dark .board .bm-axis span.is-today {
+  color: var(--b-club);
+  font-weight: 700;
+}
+
+.theme-dark .board .bm-summary {
+  margin-top: 8px;
+  font-size: 0.74rem;
+  color: var(--b-muted);
+  text-align: center;
+}
+
+.theme-dark .board .bm-empty {
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  color: var(--b-muted);
+  border: 1px dashed var(--b-line);
+  border-radius: 8px;
+}
+
+/* ============================================================
+   ONE-VIEW LAYOUT
+   Makes the whole Board fit one screen: full width instead of the
+   readable line length, no properties panel, no inline title, and
+   tighter spacing everywhere. Delete this section to go back to
+   the roomy layout.
+   ============================================================ */
+
+/* full width, no readable-line-length column */
+.theme-dark .board {
+  --file-line-width: 100%;
+  --file-margins: 4px 18px 4px;
+  --p-spacing: 2px;
+  --line-height-normal: 1.3;
+}
+
+.theme-dark .board .markdown-preview-sizer,
+.theme-dark .board .cm-sizer,
+.theme-dark .board .cm-content,
+.theme-dark .board .cm-contentContainer {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+.theme-dark .board .markdown-preview-sizer {
+  padding-bottom: 0 !important;
+  min-height: 0 !important;
+}
+
+/* no properties panel, no file-name title */
+.theme-dark .board .metadata-container,
+.theme-dark .board .frontmatter-container,
+.theme-dark .board .inline-title {
+  display: none !important;
+}
+
+/* tighter rhythm */
+.theme-dark .board :is(p, ul, ol) {
+  margin-block: 2px;
+}
+
+.theme-dark .board :is(h1, .HyperMD-header-1) {
+  font-size: 1.35rem;
+  margin: 0 0 4px;
+  letter-spacing: 0.14em;
+}
+
+.theme-dark .board :is(h1, .HyperMD-header-1)::after {
+  height: 8px;
+  margin-top: 0.15em;
+  background-size: 16px 16px;
+}
+
+.theme-dark .board :is(h2, .HyperMD-header-2) {
+  font-size: 0.95rem;
+  margin: 8px 0 4px;
+  padding-bottom: 2px;
+  letter-spacing: 0.2em;
+}
+
+.theme-dark .board :is(h6, .HyperMD-header-6) {
+  margin: 2px 0 4px;
+}
+
+.theme-dark .board hr {
+  margin: 6px 0;
+}
+
+/* domain cards: shorter */
+.theme-dark .board a.internal-link:is([data-href*="Mind Matrix"], [data-href*="Body Matrix"], [data-href*="Relationships Matrix"], [data-href*="Future Matrix"]) {
+  padding: 14px 10px;
+  font-size: 0.95rem;
+  border-radius: 10px;
+}
+
+.theme-dark .board a.internal-link:is([data-href*="Mind Matrix"], [data-href*="Body Matrix"], [data-href*="Relationships Matrix"], [data-href*="Future Matrix"])::before,
+.theme-dark .board a.internal-link:is([data-href*="Mind Matrix"], [data-href*="Body Matrix"], [data-href*="Relationships Matrix"], [data-href*="Future Matrix"])::after {
+  font-size: 0.95rem;
+  top: 4px;
+  left: 9px;
+}
+
+.theme-dark .board a.internal-link:is([data-href*="Mind Matrix"], [data-href*="Body Matrix"], [data-href*="Relationships Matrix"], [data-href*="Future Matrix"])::after {
+  top: auto;
+  left: auto;
+  bottom: 4px;
+  right: 9px;
+}
+
+/* domain strip: one slim line per domain */
+.theme-dark .board .bm-domains {
+  margin: 6px 0 2px;
+  gap: 8px;
+}
+
+.theme-dark .board .bm-domain {
+  padding: 3px 10px;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  border-top-width: 2px;
+}
+
+.theme-dark .board .bm-dname {
+  font-size: 0.7rem;
+}
+
+.theme-dark .board .bm-dstat {
+  font-size: 0.62rem;
+}
+
+/* tables: small and tight */
+.theme-dark .board .table-view-table {
+  font-size: 0.74rem;
+  margin: 0;
+}
+
+.theme-dark .board .table-view-table thead th {
+  font-size: 0.6rem;
+  padding: 2px 6px;
+}
+
+.theme-dark .board .table-view-table td {
+  padding: 2px 6px;
+  line-height: 1.25;
+}
+
+/* charts: shorter, but the same story */
+.theme-dark .board .bm-chart {
+  padding: 6px 8px 5px;
+  border-radius: 10px;
+}
+
+.theme-dark .board .bm-plot {
+  height: clamp(56px, 9vh, 96px);
+  gap: 4px;
+}
+
+.theme-dark .board .bm-axis {
+  margin-top: 3px;
+  gap: 4px;
+}
+
+.theme-dark .board .bm-axis span {
+  font-size: 0.54rem;
+}
+
+.theme-dark .board .bm-val {
+  font-size: 0.54rem;
+  margin-bottom: 1px;
+}
+
+.theme-dark .board .bm-goal {
+  font-size: 0.5rem;
+}
+
+.theme-dark .board .bm-summary {
+  margin-top: 3px;
+  font-size: 0.66rem;
+}
+
+.theme-dark .board .bm-empty {
+  padding: 4px 8px;
+  font-size: 0.7rem;
+}
+
+/* the crown watermark shrinks to sit in the title row instead of behind the cards */
+.theme-dark .board:is(.markdown-source-view, .markdown-preview-view) {
+  background-size: 64px 48px, 256px 256px, 260px 260px, 100% 100%;
+  background-position: calc(100% - 22px) 2px, 0 100%, 0 0, 0 0;
+}
+
+/* ---- links inside Dataview tables stay plain text-links ----
+   The four-domain card styling above targets links whose name contains
+   "... Matrix". If a table lists one (Recent Notes, an orbit's Parent),
+   it must not turn into a card. */
+.theme-dark .board .table-view-table a.internal-link,
+.theme-dark .board .table-view-table a.internal-link:hover {
+  position: static;
+  display: inline;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--b-gold2);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.theme-dark .board .table-view-table a.internal-link::before,
+.theme-dark .board .table-view-table a.internal-link::after {
+  content: none;
+  display: none;
+}

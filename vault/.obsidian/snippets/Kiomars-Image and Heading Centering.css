@@ -1,0 +1,92 @@
+/* ============================================================
+   IMAGE LAYOUT — horizontal centering + border
+   ============================================================ */
+
+/* Reading View */
+.markdown-reading-view img,
+.markdown-preview-view img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+
+/* Image embed wrappers — Reading View */
+.markdown-reading-view .image-embed,
+.markdown-preview-view .image-embed {
+  display: block;
+  text-align: center;
+}
+
+/* Internal embeds — nested note embeds */
+.markdown-embed img,
+.markdown-embed-content img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+
+/* ── Live Preview (CM6) post-1.12.4 fix ──────────────────────
+   Obsidian 1.12.4 introduced:
+     .cm-content > * { margin: 0 !important; display: block; }
+   which nukes margin-based centering on image-embed wrappers.
+   The fix: target .image-embed on .cm-content directly and
+   use margin-inline: auto with !important to win the cascade.
+   ──────────────────────────────────────────────────────────── */
+.markdown-source-view.mod-cm6 .cm-content .image-embed {
+  display: block;
+  margin-inline: auto !important;
+  max-width: 100%;
+}
+
+.markdown-source-view.mod-cm6 .cm-content .image-embed img {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+
+/* ============================================================
+   HEADING ALIGNMENT — horizontal centering only
+   ============================================================ */
+
+/* Reading View */
+.markdown-reading-view h1,
+.markdown-reading-view h2,
+.markdown-reading-view h3,
+.markdown-reading-view h4,
+.markdown-reading-view h5,
+.markdown-reading-view h6,
+.markdown-preview-view h1,
+.markdown-preview-view h2,
+.markdown-preview-view h3,
+.markdown-preview-view h4,
+.markdown-preview-view h5,
+.markdown-preview-view h6 {
+  text-align: center;
+}
+
+/* Live Preview (CM6) */
+.markdown-source-view.mod-cm6 .HyperMD-header {
+  text-align: center;
+}
+
+/* ============================================================
+   REMOVE ALL IMAGE BORDERS — full reset
+   ============================================================ */
+
+.markdown-reading-view img,
+.markdown-preview-view img,
+.markdown-embed img,
+.markdown-embed-content img,
+.markdown-source-view.mod-cm6 .cm-content .image-embed img {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}

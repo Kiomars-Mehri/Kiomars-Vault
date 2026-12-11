@@ -1,0 +1,71 @@
+{
+  "_about": "Which parts of the vault ship in a release. `managed` is updated, `seed` is installed once and never overwritten, `starter` is copied into the first download but never into manifest.json (so update/reset cannot touch it). The updater ALSO enforces its own hard-coded safety rules (see RULES in kiomars.js); a managed/seed pattern here that those rules refuse stops publishing.",
+  "minScript": "0.2.0",
+
+  "managed": [
+    "Kiomars Board.md",
+    "Kiomars Calendar.md",
+    "Kiomars Budget.md",
+    "04 - Matrix/00.Board Matrix.md",
+    "04 - Matrix/01.♠Body Matrix.md",
+    "04 - Matrix/01.♣Mind Matrix.md",
+    "04 - Matrix/01.♥Relationships Matrix.md",
+    "04 - Matrix/01.♦Future Matrix.md",
+    "07 - System/01 - Templates/Permanent/**",
+    "07 - System/01 - Templates/Usable/**",
+    "07 - System/02 - Bases/01.♠Body Matrix.base",
+    "07 - System/02 - Bases/01.♣Mind Matrix.base",
+    "07 - System/02 - Bases/01.♥Relationships Matrix.base",
+    "07 - System/02 - Bases/01.♦Future Matrix.base",
+    "07 - System/03 - Charts/**",
+    "07 - System/04 - Scripts/**",
+    "07 - System/05 - Prompts/*",
+    ".obsidian/snippets/*.css"
+  ],
+
+  "seed": [
+    "07 - System/04 - Scripts/Reset/Kiomars Config.md",
+    ".obsidian/hotkeys.json",
+    ".obsidian/workspace.json",
+    ".obsidian/workspaces.json"
+  ],
+
+  "starter": [
+    "00/Example - Capture a thought.md",
+    "01 - Knowledge/Example - Active recall.md",
+    "01 - Knowledge/Example - Spaced repetition.md",
+    "01 - Knowledge/Example - Forgetting curve.md",
+    "03 - Orbit/Example - Learn German to B2.md",
+    "03 - Orbit/Example - Run a 5K.md",
+    "03 - Orbit/Example - Reconnect with an old friend.md",
+    "04 - Matrix/02.Example - Guide Matrix.md",
+    "05 - Academic/Example - Derivatives (Math).md",
+    "05 - Academic/Example - Acid-Base Titration (Lab).md",
+    "06 - References/Example - Atomic Habits (Book).md",
+    "06 - References/Example - How to Take Smart Notes (Video).md",
+    "99/Example - Archived project.md"
+  ],
+
+  "exclude": [
+    "**/User/**",
+    ".obsidian/snippets/User.css",
+    "07 - System/04 - Scripts/Calendar/*calendar-data.json",
+    "07 - System/04 - Scripts/Budget/*budget-data.json",
+    "07 - System/04 - Scripts/Board/*board-data.json",
+    "07 - System/04 - Scripts/Reset/Backups/**",
+    "07 - System/04 - Scripts/Reset/Updates/**",
+    "07 - System/04 - Scripts/Reset/state.json",
+    "07 - System/04 - Scripts/Reset/dev/**",
+    "**/node_modules/**",
+    "**/.DS_Store"
+  ],
+
+  "later": [
+    "07 - System/06 - Assets/**",
+    "07 - System/08 - Excalidraw/**",
+    "Copilot folder",
+    ".obsidian/*.json (app, appearance, hotkeys, plugin settings)",
+    ".copilot/**",
+    ".opencode/**"
+  ]
+}

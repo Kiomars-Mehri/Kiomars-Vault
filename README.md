@@ -143,6 +143,7 @@ replacing it and keeps a backup.
     Advanced Multi Column, Note Mover Shortcut, Attachment Management
 - Enable the `Kiomars-*.css` snippets in *Settings → Appearance → CSS snippets*.
 - The **OLED.Black** theme is what I use; the vault also works without it.
+- A starter `workspace.json` and hotkeys are included. They install once and are **never overwritten** — change them freely.
 
 ## Install
 
@@ -151,7 +152,29 @@ replacing it and keeps a backup.
 3. Install the plugins above and enable the CSS snippets.
 4. Create the QuickAdd macro: *Manage macros → New macro → Add user script* →
    `07 - System/04 - Scripts/Reset/kiomars.js`, then add it as a command.
-5. Open **Kiomars Board** and start with `00` (Inbox).
+5. Open **Kiomars Board** and follow **Example - Guide Matrix** (linked at the top of the Board).
+
+---
+
+## Start with the examples
+
+The first download includes **13 example notes** — a note of most types, all named
+`Example - …`, plus `04 - Matrix/02.Example - Guide Matrix.md`, a short tour of the vault.
+The journal deliberately has no example: a daily page is personal from the first line.
+
+| Folder | What you can see |
+| --- | --- |
+| `00` | A raw inbox capture — no `Domain` yet, and that is fine |
+| `01 - Knowledge` | Atomic notes that link to each other, plus one Concept note |
+| `03 - Orbit` | One active project, one completed project, one Relationships project |
+| `04 - Matrix` | The guide itself: a 02-level map of the vault |
+| `05 - Academic` | A maths lecture and a lab report |
+| `06 - References` | A book note and a video note |
+| `99` | An archived project, and why its `Type` becomes `Note` |
+
+They are **only in the first download**. They are not in `manifest.json`, so
+*Check for updates* and *Reset* cannot install, overwrite or bring them back.
+Delete them whenever you like — the vault does not depend on them.
 
 ---
 

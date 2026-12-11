@@ -1,0 +1,517 @@
+/* =====================================================================
+   Kiomars NOTEBOOK — paper and ink for your notes
+   Put one PAGE class and one PEN class in a note's `cssclasses`.
+
+   Pages : page-white  page-tan  page-oldpaper  page-grid
+           page-blueprint  page-redprint        (page-manila still works = tan)
+   Pens  : pen-blue  pen-black  pen-red  pen-green  pen-white
+   Extras: hide-properties   hide-inline-title   img-natural
+
+   How it works
+     * A pen only supplies two tones: one for light paper (--pen-l) and one
+       for dark prints (--pen-d). A page picks the tone that suits it, so
+       a pen can never be unreadable — pen-white on a white page falls back
+       to dark ink, pen-black on a blueprint turns pale.
+     * No pen class? Each page has its own default ink.
+     * Everything else (links, tags, code, tables, the properties panel)
+       is derived from the page colour (--sheet) and the ink (--ink).
+     * Standalone: it reads no variable from any other snippet. The
+       properties panel is styled through the --prop-* tokens that
+       minimal-properties.css exposes.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. PENS — two tones each
+   --------------------------------------------------------------------- */
+.pen-blue {
+  --pen-l: #1f3f9e;
+  --pen-d: #9cc4ff;
+}
+
+.pen-black {
+  --pen-l: #15161b;
+  --pen-d: #ebedf3;
+}
+
+.pen-red {
+  --pen-l: #b3201f;
+  --pen-d: #ff9a94;
+}
+
+.pen-green {
+  --pen-l: #1d6b3c;
+  --pen-d: #95e3ae;
+}
+
+.pen-white {
+  --pen-l: #1b1d24;
+  --pen-d: #f8f8fc;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. PAGES — the sheet, the default ink, the marker colour
+   --------------------------------------------------------------------- */
+.page-white {
+  --sheet: #fbfbf9;
+  --ink: var(--pen-l, #1c2030);
+  --mark: #ffe566;
+  color-scheme: light;
+}
+
+.page-tan,
+.page-manila {
+  --sheet: #e6d1a3;
+  --ink: var(--pen-l, #2b2113);
+  --mark: #ffdc5e;
+  color-scheme: light;
+}
+
+.page-oldpaper {
+  --sheet: #e9d8ae;
+  --ink: var(--pen-l, #34200f);
+  --mark: #f2c85b;
+  color-scheme: light;
+}
+
+.page-grid {
+  --sheet: #f3f8f1;
+  --ink: var(--pen-l, #1d2c3a);
+  --mark: #fff176;
+  --grid-minor: rgba(36, 120, 92, 0.14);
+  --grid-major: rgba(36, 120, 92, 0.27);
+  color-scheme: light;
+}
+
+.page-blueprint {
+  --sheet: #17408f;
+  --ink: var(--pen-d, #f1f5ff);
+  --mark: rgba(255, 214, 90, 0.4);
+  color-scheme: dark;
+}
+
+.page-redprint {
+  --sheet: #5a1019;
+  --ink: var(--pen-d, #fff0ee);
+  --mark: rgba(255, 224, 140, 0.36);
+  color-scheme: dark;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. SHARED LOOK — everything derives from --sheet and --ink
+   --------------------------------------------------------------------- */
+:is(.page-white, .page-tan, .page-manila, .page-oldpaper, .page-grid, .page-blueprint, .page-redprint) {
+  --background-primary: var(--sheet);
+  --background-secondary: color-mix(in srgb, var(--ink) 6%, var(--sheet));
+  --background-modifier-border: color-mix(in srgb, var(--ink) 22%, var(--sheet));
+  --background-modifier-hover: color-mix(in srgb, var(--ink) 8%, transparent);
+  --text-normal: var(--ink);
+  --text-muted: color-mix(in srgb, var(--ink) 72%, var(--sheet));
+  --text-faint: color-mix(in srgb, var(--ink) 48%, var(--sheet));
+  --text-accent: var(--ink);
+  --text-accent-hover: var(--ink);
+  --text-highlight-bg: var(--mark);
+  --text-selection: color-mix(in srgb, var(--ink) 25%, transparent);
+  --interactive-accent: var(--ink);
+  --interactive-accent-hover: var(--ink);
+  --caret-color: var(--ink);
+
+  --link-color: var(--ink);
+  --link-color-hover: var(--ink);
+  --link-external-color: var(--ink);
+  --link-unresolved-color: color-mix(in srgb, var(--ink) 6%, var(--sheet))0;
+  --tag-color: var(--ink);
+  --tag-background: color-mix(in srgb, var(--ink) 10%, transparent);
+
+  --h1-color: var(--ink);
+  --h2-color: var(--ink);
+  --h3-color: var(--ink);
+  --h4-color: var(--ink);
+  --h5-color: var(--ink);
+  --h6-color: var(--ink);
+  --bold-color: var(--ink);
+  --italic-color: var(--ink);
+  --hr-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  --blockquote-border-color: var(--ink);
+  --blockquote-background-color: color-mix(in srgb, var(--ink) 5%, transparent);
+  --code-background: color-mix(in srgb, var(--ink) 7%, transparent);
+  --code-normal: var(--ink);
+  --list-marker-color: var(--ink);
+  --checkbox-color: var(--ink);
+  --checkbox-marker-color: var(--sheet);
+  --checkbox-border-color: var(--ink);
+  --table-border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+  --table-header-background: color-mix(in srgb, var(--ink) 10%, transparent);
+  --table-header-color: var(--ink);
+  --collapse-icon-color: var(--ink);
+  --inline-title-color: var(--ink);
+}
+
+:is(.page-white, .page-tan, .page-manila, .page-oldpaper, .page-grid, .page-blueprint, .page-redprint) :is(.internal-link, .external-link, .cm-hmd-internal-link, .cm-link) {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+:is(.page-white, .page-tan, .page-manila, .page-oldpaper, .page-grid, .page-blueprint, .page-redprint) ::selection {
+  background: color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+:is(.page-white, .page-tan, .page-manila, .page-oldpaper, .page-grid, .page-blueprint, .page-redprint) :is(strong, b, .cm-strong) {
+  font-weight: 800;
+}
+
+/* the sheet itself (the textures are in section 4) */
+:is(.page-white, .page-tan, .page-manila, .page-oldpaper, .page-grid, .page-blueprint, .page-redprint):is(.markdown-source-view, .markdown-preview-view) {
+  background-color: var(--sheet);
+  color: var(--ink);
+}
+
+/* Text takes its colour from the body of the app, not from our variables, so it has to be set on the elements too —
+   otherwise headings follow the pen but paragraphs, lists and tables stay the app's default (white on a dark theme). */
+:is(.page-white, .page-tan, .page-manila, .page-oldpaper, .page-grid, .page-blueprint, .page-redprint) :is(p, li, dd, dt, td, th, .cm-line, .markdown-preview-sizer, .cm-content) {
+  color: var(--ink);
+}
+
+/* utilities */
+.hide-properties .metadata-container,
+.hide-properties .frontmatter-container {
+  display: none !important;
+}
+
+.hide-inline-title .inline-title {
+  display: none !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. THE SHEETS — textures drawn from gradients and SVG noise (no images)
+   --------------------------------------------------------------------- */
+
+/* WHITE — printer paper with three binder holes */
+.page-white:is(.markdown-source-view, .markdown-preview-view) {
+  background-color: var(--sheet);
+  background-image:
+    radial-gradient(circle at 30px 18%, #e6e6e1 0 6.5px, rgba(0, 0, 0, .2) 7px, rgba(0, 0, 0, .05) 9px, transparent 10px),
+    radial-gradient(circle at 30px 50%, #e6e6e1 0 6.5px, rgba(0, 0, 0, .2) 7px, rgba(0, 0, 0, .05) 9px, transparent 10px),
+    radial-gradient(circle at 30px 82%, #e6e6e1 0 6.5px, rgba(0, 0, 0, .2) 7px, rgba(0, 0, 0, .05) 9px, transparent 10px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260' %3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 260px 260px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+}
+
+/* TAN — kraft folder card: long fibres, a darker top edge, a coffee ring */
+.page-tan:is(.markdown-source-view, .markdown-preview-view),
+.page-manila:is(.markdown-source-view, .markdown-preview-view) {
+  background-color: var(--sheet);
+  background-image:
+    radial-gradient(circle 74px at calc(100% - 130px) calc(100% - 110px), transparent 62px, rgba(110, 70, 20, .11) 64px, rgba(110, 70, 20, .05) 68px, transparent 74px),
+    linear-gradient(180deg, rgba(90, 60, 20, .22), transparent 10px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380' %3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' %3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 380px 380px, 240px 240px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+
+/* OLD PAPER — iron-gall stains, burnt edges, a centre fold */
+.page-oldpaper:is(.markdown-source-view, .markdown-preview-view) {
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(90deg, transparent calc(50% - 3px), rgba(90, 55, 20, .14) 50%, transparent calc(50% + 3px)),
+    radial-gradient(ellipse at center, transparent 52%, rgba(90, 55, 20, .38) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' %3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45  0 0 0 0 0.29  0 0 0 0 0.1  0 0 0 1.5 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='0.55'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' %3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 600px 600px, 240px 240px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+
+/* GRID — engineering pad: fine lines every 20px, bold every 100px */
+.page-grid:is(.markdown-source-view, .markdown-preview-view) {
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-repeat: repeat, repeat, repeat, repeat;
+}
+
+/* BLUEPRINT — a drawing sheet: double frame with zone ticks, line grid, a title block */
+.page-blueprint:is(.markdown-source-view, .markdown-preview-view) {
+  background-color: var(--sheet);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='88' viewBox='0 0 260 88' %3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.32' stroke-width='1.2'%3E%3Crect x='1' y='1' width='258' height='86'/%3E%3Cpath d='M1 30 H259 M1 58 H259 M150 1 V87 M200 58 V87'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.2'%3E%3Crect x='8' y='8' width='60' height='6'/%3E%3Crect x='156' y='8' width='44' height='6'/%3E%3Crect x='8' y='36' width='90' height='6'/%3E%3Crect x='156' y='36' width='70' height='6'/%3E%3Crect x='8' y='64' width='50' height='6'/%3E%3Crect x='206' y='64' width='40' height='6'/%3E%3C/g%3E%3C/svg%3E"),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .6) 0 1px, transparent 1px 100px),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .6) 0 1px, transparent 1px 100px),
+    radial-gradient(ellipse at 30% 18%, rgba(110, 165, 255, .3), transparent 62%),
+    linear-gradient(rgba(255, 255, 255, .17) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .17) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 260px 88px, 100% 7px, 7px 100%, 100% 100%, 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  background-position: calc(100% - 26px) calc(100% - 26px), 0 3px, 3px 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, repeat, repeat;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .8), inset 0 0 0 12px var(--sheet), inset 0 0 0 13px rgba(255, 255, 255, .55);
+}
+
+/* REDPRINT — a markup sheet: dot field with registration crosses, crop marks, a hatched edge */
+.page-redprint:is(.markdown-source-view, .markdown-preview-view) {
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(#ffd5d0, #ffd5d0),
+    linear-gradient(#ffd5d0, #ffd5d0),
+    linear-gradient(#ffd5d0, #ffd5d0),
+    linear-gradient(#ffd5d0, #ffd5d0),
+    linear-gradient(#ffd5d0, #ffd5d0),
+    linear-gradient(#ffd5d0, #ffd5d0),
+    linear-gradient(#ffd5d0, #ffd5d0),
+    linear-gradient(#ffd5d0, #ffd5d0),
+    repeating-linear-gradient(135deg, rgba(255, 213, 208, .2) 0 2px, transparent 2px 7px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100' overflow='visible'%3E%3Cg stroke='%23ffd5d0' stroke-opacity='.4' stroke-width='1.2'%3E%3Cpath d='M0 -6 V6 M-6 0 H6 M100 -6 V6 M94 0 H106 M0 94 V106 M-6 100 H6 M100 94 V106 M94 100 H106'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 72% 14%, rgba(255, 100, 90, .2), transparent 60%),
+    radial-gradient(rgba(255, 213, 208, .2) 1px, transparent 1.5px);
+  background-size: 30px 2px, 2px 30px, 30px 2px, 2px 30px, 30px 2px, 2px 30px, 30px 2px, 2px 30px, 16px calc(100% - 60px), 100px 100px, 100% 100%, 20px 20px;
+  background-position: left 12px top 12px, left 12px top 12px, right 12px top 12px, right 12px top 12px, left 12px bottom 12px, left 12px bottom 12px, right 12px bottom 12px, right 12px bottom 12px, 28px 30px, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. DETAILS — headings, tables and images, one idea per page
+   --------------------------------------------------------------------- */
+
+/* images: dark prints flip black-on-white drawings; add img-natural to a note to leave them alone */
+:is(.page-blueprint, .page-redprint):not(.img-natural) img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* WHITE + GRID: a clean underline; grid gets a bolder rule like a pad header */
+.page-white :is(h1, .HyperMD-header-1) {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  padding-bottom: 0.15em;
+}
+
+.page-grid :is(h1, .HyperMD-header-1) {
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 0.1em;
+}
+
+.page-grid :is(h2, .HyperMD-header-2) {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+/* TAN: a folder tab under the title */
+:is(.page-tan, .page-manila) :is(h1, .HyperMD-header-1) {
+  border-bottom: 2px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  padding-bottom: 0.15em;
+}
+
+/* OLD PAPER: serif letters, a double rule */
+.page-oldpaper {
+  --h1-font: Georgia, "Iowan Old Style", serif;
+  --h2-font: Georgia, "Iowan Old Style", serif;
+  --h3-font: Georgia, "Iowan Old Style", serif;
+  --h1-variant: small-caps;
+}
+
+.page-oldpaper :is(h1, .HyperMD-header-1) {
+  border-bottom: 3px double color-mix(in srgb, var(--ink) 55%, transparent);
+  padding-bottom: 0.15em;
+  letter-spacing: 0.04em;
+}
+
+/* BLUEPRINT: drawing-office lettering, a dimension line under the title, BOM-style tables */
+.page-blueprint {
+  --h1-font: var(--font-monospace);
+  --h2-font: var(--font-monospace);
+  --h3-font: var(--font-monospace);
+  --table-border-width: 1.5px;
+}
+
+.page-blueprint :is(h1, .HyperMD-header-1) {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.page-blueprint :is(h1, .HyperMD-header-1)::after {
+  content: "";
+  display: block;
+  height: 11px;
+  margin-top: 0.25em;
+  border-left: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 1px no-repeat;
+}
+
+.page-blueprint :is(h2, .HyperMD-header-2) {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 1.05em;
+}
+
+.page-blueprint :is(h2, .HyperMD-header-2)::before {
+  content: "§ ";
+  opacity: 0.7;
+}
+
+.page-blueprint table {
+  border: 1.5px solid var(--ink);
+}
+
+.page-blueprint td {
+  border-style: dashed;
+}
+
+.page-blueprint th {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8em;
+}
+
+/* REDPRINT: redline markup — a hatched rule, square bullets, solid-ruled tables */
+.page-redprint {
+  --h1-font: var(--font-monospace);
+  --h2-font: var(--font-monospace);
+  --h3-font: var(--font-monospace);
+}
+
+.page-redprint :is(h1, .HyperMD-header-1) {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.page-redprint :is(h1, .HyperMD-header-1)::after {
+  content: "";
+  display: block;
+  height: 7px;
+  margin-top: 0.25em;
+  background: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 6px);
+  opacity: 0.8;
+}
+
+.page-redprint :is(h2, .HyperMD-header-2)::before {
+  content: "■ ";
+  font-size: 0.6em;
+  vertical-align: middle;
+  opacity: 0.8;
+}
+
+.page-redprint table {
+  border: 2px solid var(--ink);
+}
+
+.page-redprint th {
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8em;
+}
+
+/* small caps labels (###### headings) on every sheet */
+:is(.page-white, .page-tan, .page-manila, .page-oldpaper, .page-grid, .page-blueprint, .page-redprint) :is(h6, .HyperMD-header-6) {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border-left: 3px solid var(--ink);
+  padding-left: 0.6em;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. PROPERTIES PANEL — one look per sheet (tokens read by minimal-properties.css)
+   --------------------------------------------------------------------- */
+:is(.page-white, .page-tan, .page-manila, .page-oldpaper, .page-grid, .page-blueprint, .page-redprint) .metadata-container {
+  --prop-accent: var(--ink);
+  --prop-ref: var(--sheet);
+  --prop-dim: color-mix(in srgb, var(--ink) 78%, var(--sheet));
+  --prop-value: var(--ink);
+  --prop-bg: color-mix(in srgb, var(--ink) 5%, transparent);
+  --prop-bg-hover: color-mix(in srgb, var(--ink) 9%, transparent);
+  --prop-border: color-mix(in srgb, var(--ink) 32%, transparent);
+  --prop-border-h: color-mix(in srgb, var(--ink) 5%, transparent)5;
+  --prop-row: color-mix(in srgb, var(--ink) 18%, transparent);
+  --prop-glow: 0 1px 6px color-mix(in srgb, var(--ink) 20%, transparent);
+  --prop-pill-bg: color-mix(in srgb, var(--ink) 10%, transparent);
+  --prop-pill-bg-h: color-mix(in srgb, var(--ink) 20%, transparent);
+  --prop-pill-border: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+.page-white .metadata-container {
+  border-radius: 2px;
+  border-top: 3px solid var(--ink);
+}
+
+:is(.page-tan, .page-manila) .metadata-container {
+  border-radius: 3px 18px 3px 3px;
+}
+
+:is(.page-tan, .page-manila) .metadata-container .metadata-properties-heading {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+:is(.page-tan, .page-manila) .metadata-property:not(:last-child) {
+  border-bottom-style: dashed;
+}
+
+.page-oldpaper .metadata-container {
+  border: 3px double color-mix(in srgb, var(--ink) 5%, transparent)0;
+  border-radius: 3px;
+  box-shadow: inset 0 0 22px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.page-oldpaper .metadata-property-key,
+.page-oldpaper .metadata-property-key * {
+  font-style: italic;
+}
+
+.page-grid .metadata-container {
+  border-radius: 0;
+  border: 1.5px solid var(--ink);
+}
+
+.page-blueprint .metadata-container {
+  border-style: dashed;
+  border-radius: 0;
+  outline: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  outline-offset: 3px;
+  background-image: linear-gradient(color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.page-redprint .metadata-container {
+  border: 0;
+  border-left: 5px solid var(--ink);
+  border-radius: 0;
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 10%, transparent) 0 2px, transparent 2px 7px);
+}
+
+/* ==========================================================
+   Utility CSS classes
+   Place in: <your vault>/.obsidian/snippets/hide-utils.css
+   Enable in Settings → Appearance → CSS snippets
+
+   Usage — add either or both to a note's frontmatter:
+
+   cssclasses:
+     - hide-properties
+     - hide-inline-title
+   ========================================================== */
+
+/* Hides the Properties (frontmatter) panel at the top of the note */
+.hide-properties .metadata-container {
+  display: none !important;
+}
+
+/* Hides the inline note title (the big H1-style filename at the top) */
+.hide-inline-title .inline-title {
+  display: none !important;
+}
+
+.wide {
+  --file-line-width: 100%;
+}

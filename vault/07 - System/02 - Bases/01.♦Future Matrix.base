@@ -1,0 +1,105 @@
+filters:
+  and:
+    - list(Domain).contains("♦Future")
+    - Type != "Matrix"
+    - '!file.name.contains("Template")'
+formulas:
+  Status: if(Type == "Orbit", note["Orbit-Status"], if(Type == "Knowledge", note["Knowledge-Status"], if(Type == "Academic", note["Academic-status"], if(Type == "Reference", note["Reference-Status"], if(Type == "Training", note["Training-status"], "")))))
+properties:
+  file.name:
+    displayName: Note
+  note.Type:
+    displayName: Type
+  note.categories:
+    displayName: Categories
+  note.Rating:
+    displayName: Rating
+  note.Format:
+    displayName: Format
+  note.Orbit-Status:
+    displayName: Orbit
+  note.Knowledge-Status:
+    displayName: Knowledge
+  note.Academic-status:
+    displayName: Academic
+  note.Reference-Status:
+    displayName: Reference
+  note.Training-status:
+    displayName: Training
+  file.mtime:
+    displayName: Updated
+views:
+  - type: table
+    name: Overview
+    groupBy:
+      property: Type
+      direction: ASC
+    order:
+      - file.name
+      - formula.Status
+      - categories
+      - Rating
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: In Play
+    filters:
+      or:
+        - note["Orbit-Status"] == "Active"
+        - note["Knowledge-Status"] == "Developing"
+        - note["Academic-status"] == "In-Progress"
+        - note["Reference-Status"] == "Consuming"
+    order:
+      - file.name
+      - Type
+      - formula.Status
+      - categories
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Roadmap
+    filters:
+      and:
+        - Type == "Orbit"
+    groupBy:
+      property: Orbit-Status
+      direction: ASC
+    order:
+      - file.name
+      - Orbit-Status
+      - Rating
+      - categories
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Next up
+    filters:
+      or:
+        - note["Orbit-Status"] == "Planned"
+        - note["Orbit-Status"] == "On-Hold"
+    order:
+      - file.name
+      - Orbit-Status
+      - Rating
+      - categories
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Recently touched
+    order:
+      - file.name
+      - Type
+      - formula.Status
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 15

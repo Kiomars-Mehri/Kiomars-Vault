@@ -1,0 +1,118 @@
+/* ============================================================
+   Kiomars — GRAPH VIEW (dark)
+   No background image: a night-board look with a faint dot grid
+   and a vignette, glass settings panel, gold accents.
+   
+   Note: the graph is drawn on a canvas, so CSS can only colour
+   whole categories (notes, tags, attachments, unresolved, ...),
+   not individual tags. Per-tag / per-type colours are set in the
+   graph's own Groups panel (see the list in the chat).
+   ============================================================ */
+
+:root {
+  --ag-bg: #070a11;
+  /* board */
+  --ag-grid: rgba(127, 156, 245, 0.09);
+  --ag-panel: #0c111b;
+  --ag-line-ui: #263149;
+  --ag-gold: #f0c14b;
+
+  --ag-note: #8a93a8;
+  /* plain notes (groups override this) */
+  --ag-tag: #e879c9;
+  /* every tag node */
+  --ag-attach: #6fd3a2;
+  --ag-unres: #7a4a55;
+  --ag-focus: #f4f7ff;
+  --ag-link: #2a3550;
+  --ag-arrow: #5b6b94;
+  --ag-text: #aab4cf;
+}
+
+/* ── The board (replaces the image) ─────────────────────────── */
+.theme-dark .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) .view-content {
+  background-color: var(--ag-bg);
+  background-image:
+    radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.6) 100%),
+    radial-gradient(circle, var(--ag-grid) 1px, transparent 1.4px);
+  background-size: 100% 100%, 28px 28px;
+}
+
+/* ── Node and link colours (read by the graph canvas) ───────── */
+.theme-dark .graph-view.color-fill {
+  color: var(--ag-note);
+}
+
+.theme-dark .graph-view.color-fill-tag {
+  color: var(--ag-tag);
+}
+
+.theme-dark .graph-view.color-fill-attachment {
+  color: var(--ag-attach);
+}
+
+.theme-dark .graph-view.color-fill-unresolved {
+  color: var(--ag-unres);
+}
+
+.theme-dark .graph-view.color-fill-focused {
+  color: var(--ag-focus);
+}
+
+.theme-dark .graph-view.color-fill-highlight {
+  color: var(--ag-gold);
+}
+
+.theme-dark .graph-view.color-circle {
+  color: var(--ag-gold);
+}
+
+.theme-dark .graph-view.color-line {
+  color: var(--ag-link);
+}
+
+.theme-dark .graph-view.color-arrow {
+  color: var(--ag-arrow);
+}
+
+.theme-dark .graph-view.color-text {
+  color: var(--ag-text);
+}
+
+/* Same colours through Obsidian's own variables (newer versions) */
+.theme-dark .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) {
+  --graph-node: var(--ag-note);
+  --graph-node-tag: var(--ag-tag);
+  --graph-node-attachment: var(--ag-attach);
+  --graph-node-unresolved: var(--ag-unres);
+  --graph-node-focused: var(--ag-focus);
+  --graph-line: var(--ag-link);
+  --graph-text: var(--ag-text);
+}
+
+/* ── Settings panel: dark glass with gold accents ───────────── */
+.theme-dark .graph-controls {
+  --interactive-accent: var(--ag-gold);
+  --background-modifier-border: var(--ag-line-ui);
+  accent-color: var(--ag-gold);
+  background: color-mix(in srgb, var(--ag-panel) 88%, transparent);
+  border: 1px solid var(--ag-line-ui);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Section titles (Filters, Groups, Display, Forces) */
+.theme-dark .graph-controls .graph-control-section-header,
+.theme-dark .graph-controls .tree-item-self .tree-item-inner {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72em;
+  color: var(--ag-gold);
+}
+
+/* Collapsed state: a small round button */
+.theme-dark .graph-controls.is-close {
+  border-radius: 999px;
+}

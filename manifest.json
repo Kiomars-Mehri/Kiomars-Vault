@@ -1,0 +1,436 @@
+{
+  "name": "Kiomars Vault",
+  "schema": 2,
+  "version": "0.2.0",
+  "minScript": "0.2.0",
+  "files": [
+    {
+      "path": ".obsidian/hotkeys.json",
+      "src": "vault/.obsidian/hotkeys.json",
+      "policy": "seed",
+      "sha256": "fa9dfed3d4d873b34cbc5a34dd1cf89267c3e03315ae9fc38e276543d068342f"
+    },
+    {
+      "path": ".obsidian/snippets/Kiomars-Board.css",
+      "src": "vault/.obsidian/snippets/Kiomars-Board.css",
+      "policy": "managed",
+      "sha256": "da2b1d21065f2428f055fcacc30f8cce37de68159da5a88ec490504dac1228aa"
+    },
+    {
+      "path": ".obsidian/snippets/Kiomars-Folder-Map.css",
+      "src": "vault/.obsidian/snippets/Kiomars-Folder-Map.css",
+      "policy": "managed",
+      "sha256": "eff98e9a7e3f1c1f55da800eee920023fc2ba96af2f273ee2e74245be252d74c"
+    },
+    {
+      "path": ".obsidian/snippets/Kiomars-Graphview.css",
+      "src": "vault/.obsidian/snippets/Kiomars-Graphview.css",
+      "policy": "managed",
+      "sha256": "6c22c1e8c954ba8c5b33021d2ffcddb211f69ad56464953f1247c9b21fcd5505"
+    },
+    {
+      "path": ".obsidian/snippets/Kiomars-Image and Heading Centering.css",
+      "src": "vault/.obsidian/snippets/Kiomars-Image and Heading Centering.css",
+      "policy": "managed",
+      "sha256": "ab368f148ade42acbfcfda42ce28871321ca5d8fe4e4a8489db212b3141ebb87"
+    },
+    {
+      "path": ".obsidian/snippets/Kiomars-Journal styling.css",
+      "src": "vault/.obsidian/snippets/Kiomars-Journal styling.css",
+      "policy": "managed",
+      "sha256": "17afb080248b04787a7b921407716322909592ca7881e2e36da73db0fe5b2750"
+    },
+    {
+      "path": ".obsidian/snippets/Kiomars-Minimal-Properties.css",
+      "src": "vault/.obsidian/snippets/Kiomars-Minimal-Properties.css",
+      "policy": "managed",
+      "sha256": "caee556c8f12d2ff09602f375e463ffc55be432b3eba98aa36699ba368df1ed4"
+    },
+    {
+      "path": ".obsidian/snippets/Kiomars-Notebook.css",
+      "src": "vault/.obsidian/snippets/Kiomars-Notebook.css",
+      "policy": "managed",
+      "sha256": "e68687adb565d895467cd2142d40107423371595ec3a49693f2d937616160b43"
+    },
+    {
+      "path": ".obsidian/snippets/Kiomars-Notes.css",
+      "src": "vault/.obsidian/snippets/Kiomars-Notes.css",
+      "policy": "managed",
+      "sha256": "e3c25e0bb449a316355f16c8ecf3373bc7cc8085e31ab13f73c73a556881c81c"
+    },
+    {
+      "path": ".obsidian/snippets/Kiomars-Weather Journal.css",
+      "src": "vault/.obsidian/snippets/Kiomars-Weather Journal.css",
+      "policy": "managed",
+      "sha256": "7a974afb5afa3eb9dd6c682a62a584147b6ea5079edc58dd4e20db1e3e2f21b7"
+    },
+    {
+      "path": ".obsidian/workspace.json",
+      "src": "vault/.obsidian/workspace.json",
+      "policy": "seed",
+      "sha256": "26b2a6018004d448c296bf064c8cc499f524810995ff7b032e34fa91398fecdf"
+    },
+    {
+      "path": "04 - Matrix/00.Board Matrix.md",
+      "src": "vault/04 - Matrix/00.Board Matrix.md",
+      "policy": "managed",
+      "sha256": "0aa44ed31a3c606f442e41e0b8c2f81a4f8b3e1e45c56297d2f401312dcc598c"
+    },
+    {
+      "path": "04 - Matrix/01.♠Body Matrix.md",
+      "src": "vault/04 - Matrix/01.♠Body Matrix.md",
+      "policy": "managed",
+      "sha256": "cf36834e2893984447a7112c792bc8e8c8eba6c4a02d8fea4e59bf55e1837859"
+    },
+    {
+      "path": "04 - Matrix/01.♣Mind Matrix.md",
+      "src": "vault/04 - Matrix/01.♣Mind Matrix.md",
+      "policy": "managed",
+      "sha256": "332c9c35ee0d8be49c6a9e3bd1583eaed423d972e3001c05dd92551a74400c02"
+    },
+    {
+      "path": "04 - Matrix/01.♥Relationships Matrix.md",
+      "src": "vault/04 - Matrix/01.♥Relationships Matrix.md",
+      "policy": "managed",
+      "sha256": "b78a5d8910571248db908ce38082c5ed4d029f8a426f24f7b65d53f06d099f74"
+    },
+    {
+      "path": "04 - Matrix/01.♦Future Matrix.md",
+      "src": "vault/04 - Matrix/01.♦Future Matrix.md",
+      "policy": "managed",
+      "sha256": "16c418a8416995d4da09492d23d4e26688393318a93db9ad1d5391434bc62e63"
+    },
+    {
+      "path": "07 - System/01 - Templates/Permanent/01.Daily.md",
+      "src": "vault/07 - System/01 - Templates/Permanent/01.Daily.md",
+      "policy": "managed",
+      "sha256": "3cb6acd466598ad81b7d82ea327ee8893d68c7dec7ca04e98b7176345fc15d4b"
+    },
+    {
+      "path": "07 - System/01 - Templates/Permanent/02.Weekly.md",
+      "src": "vault/07 - System/01 - Templates/Permanent/02.Weekly.md",
+      "policy": "managed",
+      "sha256": "42637ce74fd227cbcea1a7f19e850a3181086bc3976df64ada2f82ea76f5dfe8"
+    },
+    {
+      "path": "07 - System/01 - Templates/Permanent/03.Monthly.md",
+      "src": "vault/07 - System/01 - Templates/Permanent/03.Monthly.md",
+      "policy": "managed",
+      "sha256": "113a2355d68123ecfbd899e24d4257623bafd49e6d2ecd056d8279a36b822dbc"
+    },
+    {
+      "path": "07 - System/01 - Templates/Permanent/04.Quarterly.md",
+      "src": "vault/07 - System/01 - Templates/Permanent/04.Quarterly.md",
+      "policy": "managed",
+      "sha256": "cf0670a3863d7a2b62d6adf57964747e599db1b8c9fef7496588c6088fcd6d7d"
+    },
+    {
+      "path": "07 - System/01 - Templates/Permanent/05.Yearly.md",
+      "src": "vault/07 - System/01 - Templates/Permanent/05.Yearly.md",
+      "policy": "managed",
+      "sha256": "0a27a4b443930a35d8cdc2aecff7f7e124d2f81885adc4a8adb4ed2f9bd8f46a"
+    },
+    {
+      "path": "07 - System/01 - Templates/Permanent/Knowledge Template.md",
+      "src": "vault/07 - System/01 - Templates/Permanent/Knowledge Template.md",
+      "policy": "managed",
+      "sha256": "ff45e9e847876481a41a70720aa5c79cbbf4d74d3e0df517fbebd0ba7ecc8d01"
+    },
+    {
+      "path": "07 - System/01 - Templates/Permanent/Matrix Template.md",
+      "src": "vault/07 - System/01 - Templates/Permanent/Matrix Template.md",
+      "policy": "managed",
+      "sha256": "4ff668bbf7a2b1069c24bd9505f89c19339b43e2692f2555ab92faf6a532886e"
+    },
+    {
+      "path": "07 - System/01 - Templates/Permanent/Orbit Template.md",
+      "src": "vault/07 - System/01 - Templates/Permanent/Orbit Template.md",
+      "policy": "managed",
+      "sha256": "f68b0a380cb13cd14b246aa65194aacba3a7ed538afdfd6132c5b74e04e45982"
+    },
+    {
+      "path": "07 - System/01 - Templates/Permanent/Reference Template.md",
+      "src": "vault/07 - System/01 - Templates/Permanent/Reference Template.md",
+      "policy": "managed",
+      "sha256": "a11d02b8f732c8afa95988571bfc27236e2bfed296e5a0192740b086511db89e"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Article Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Article Template.md",
+      "policy": "managed",
+      "sha256": "c7027b1884a847ea5ac6119ebfe26af36ae7cd5307a1df68acdccb8aff2d76c0"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Biology Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Biology Template.md",
+      "policy": "managed",
+      "sha256": "2a44425118f8132843edef64c7abde912ed4fe0da04ab75cd0b58a66030ae92b"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Chemistry Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Chemistry Template.md",
+      "policy": "managed",
+      "sha256": "1b963b96b086018fe46d15896580c2fe1817b25f6f5f1f80d1ebd21bb967e88f"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Computer Science Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Computer Science Template.md",
+      "policy": "managed",
+      "sha256": "a15221c7357f5e6f307c47b7a19607968b80ca4412ae5482b6bc3b8aa41c9d23"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Concept Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Concept Template.md",
+      "policy": "managed",
+      "sha256": "9ee58ec9612ff2ecbab71dc352e3c0c0e8e941a47da8c71fc9f69a17acccc29c"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Documentary Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Documentary Template.md",
+      "policy": "managed",
+      "sha256": "3d5bcdfd5878e3f89d5ec4c21e2e8e03ee89982dc0328eef8d41d1c58929f6a9"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Fiction Book Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Fiction Book Template.md",
+      "policy": "managed",
+      "sha256": "49a57dfdc2e132b4e04dbdc92bf6174d4616c012d5af8871ca191eafa4a7f040"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Humanities Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Humanities Template.md",
+      "policy": "managed",
+      "sha256": "c7a70185119b317fcd542bb34a58e63784582af128cbad480f31db59d9c21b37"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Lab Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Lab Template.md",
+      "policy": "managed",
+      "sha256": "ea2618d6d69ee6d779bdd738bb15ef5a03b043392777118b07a0289dec2f25f5"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Language Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Language Template.md",
+      "policy": "managed",
+      "sha256": "44d2e52e514197b57835818d11c0ea1ae0fa3b87d322f4d93159e7b81921ac92"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Literature Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Literature Template.md",
+      "policy": "managed",
+      "sha256": "441bef556c4176ec69d12c75754892414c32e51ab6b72e011a036af406c1bbdf"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Manga Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Manga Template.md",
+      "policy": "managed",
+      "sha256": "27e3c96ce045ea80f4a692e0903f9cfed53e436b4694268b608d6d78f37a799f"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Math Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Math Template.md",
+      "policy": "managed",
+      "sha256": "34b729d36a62ba1edb41c41dd29a08ad140f15b78f2dee7fae7281fce904fedd"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Matrix Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Matrix Template.md",
+      "policy": "managed",
+      "sha256": "a552043f77712d6b5093fd12be727c04cb561670b7729616322efc3622bd775a"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Non-Fiction Book Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Non-Fiction Book Template.md",
+      "policy": "managed",
+      "sha256": "582fed4ba2bbc1136b41b0598a29b99e035f23cac327a3943bf89e6c86de1a37"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Orbit Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Orbit Template.md",
+      "policy": "managed",
+      "sha256": "6b2a2fdd174fd20e36bf61d3b42971067da6702b73019ef946ee037e890fbbb5"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Person Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Person Template.md",
+      "policy": "managed",
+      "sha256": "c667fe9cecde02efafea9aab4b1da23735b3d0394bd617060bbc10ff92f0cac3"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Physics Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Physics Template.md",
+      "policy": "managed",
+      "sha256": "456de19e797a065b01f943ba6dcd66c58b5da697cde931834422ee61d66c69e4"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Podcast Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Podcast Template.md",
+      "policy": "managed",
+      "sha256": "1e98bc7a362fd1553a72cc8a7aa3ffa6699ca9c3da390c6c56c5d99f78746f27"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Psychology Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Psychology Template.md",
+      "policy": "managed",
+      "sha256": "531018b4f665b6afde1bb7e00ec75af063fc247e215e227a169241bc21ee6c0c"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Recipe Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Recipe Template.md",
+      "policy": "managed",
+      "sha256": "5231fcf2e28d22a525eee8fd7174c8b9bd58b33f93c6fdc32e272c9e04ac186a"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Training Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Training Template.md",
+      "policy": "managed",
+      "sha256": "c05f364c7165eed5b83f2526519c0c2d7a52432f04940b059e3cb52f5738b2b0"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Video Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Video Template.md",
+      "policy": "managed",
+      "sha256": "db55567c44194a7ae42e50b97168051327972cffe248dfa2ea63564c67c4b1e9"
+    },
+    {
+      "path": "07 - System/02 - Bases/01.♠Body Matrix.base",
+      "src": "vault/07 - System/02 - Bases/01.♠Body Matrix.base",
+      "policy": "managed",
+      "sha256": "ffe7fc8c5395fe38b62da214b3247f7960590fa8bcb756a73ca3212b706db53a"
+    },
+    {
+      "path": "07 - System/02 - Bases/01.♣Mind Matrix.base",
+      "src": "vault/07 - System/02 - Bases/01.♣Mind Matrix.base",
+      "policy": "managed",
+      "sha256": "53097b715ae6a96e9d553eb887eec7fd1c3b7ce848f2a549759653689756bb80"
+    },
+    {
+      "path": "07 - System/02 - Bases/01.♥Relationships Matrix.base",
+      "src": "vault/07 - System/02 - Bases/01.♥Relationships Matrix.base",
+      "policy": "managed",
+      "sha256": "89613cf83ad6ecd41bb4b0cdd17d38f7fc4fd641c0a3663b3029d0a3adf46969"
+    },
+    {
+      "path": "07 - System/02 - Bases/01.♦Future Matrix.base",
+      "src": "vault/07 - System/02 - Bases/01.♦Future Matrix.base",
+      "policy": "managed",
+      "sha256": "75344939680c3f142bc3c4ad2361fed233a41743d44716acd4d1f25764f38119"
+    },
+    {
+      "path": "07 - System/04 - Scripts/Board/Kiomars-Board.html",
+      "src": "vault/07 - System/04 - Scripts/Board/Kiomars-Board.html",
+      "policy": "managed",
+      "sha256": "6f2ac22258971dee5c19c97ab1afb0ca44c89a7cc8eef11169bf98b047befbb1"
+    },
+    {
+      "path": "07 - System/04 - Scripts/Budget/Kiomars-Budget.html",
+      "src": "vault/07 - System/04 - Scripts/Budget/Kiomars-Budget.html",
+      "policy": "managed",
+      "sha256": "861dd87a48fd44a9e3f5a7b21651a8e67becc27df85efe46dd11c3fc5cfde35e"
+    },
+    {
+      "path": "07 - System/04 - Scripts/Budget/PROJECT.md",
+      "src": "vault/07 - System/04 - Scripts/Budget/PROJECT.md",
+      "policy": "managed",
+      "sha256": "ad8dec1dbfa581417bb354f4aa23bf61dd23e4d7d3840e8485839629dc0810ff"
+    },
+    {
+      "path": "07 - System/04 - Scripts/Calendar/Kiomars-Calendar.html",
+      "src": "vault/07 - System/04 - Scripts/Calendar/Kiomars-Calendar.html",
+      "policy": "managed",
+      "sha256": "73867b070aabb3ec9b3398edfe0e00746f40fde86d00c4f1bf54e38a15ff769b"
+    },
+    {
+      "path": "07 - System/04 - Scripts/monthly-dashboard/view.js",
+      "src": "vault/07 - System/04 - Scripts/monthly-dashboard/view.js",
+      "policy": "managed",
+      "sha256": "1587a34fdb81b339cc3b00a89e05561bb3148c9aab96442642a4696ca1e0a01b"
+    },
+    {
+      "path": "07 - System/04 - Scripts/quarterly-dashboard/view.js",
+      "src": "vault/07 - System/04 - Scripts/quarterly-dashboard/view.js",
+      "policy": "managed",
+      "sha256": "171a280928607548950a958b8451f4e69a7d3b2c43f986d246ac536cbb13ef64"
+    },
+    {
+      "path": "07 - System/04 - Scripts/Reset/Kiomars Config.md",
+      "src": "vault/07 - System/04 - Scripts/Reset/Kiomars Config.md",
+      "policy": "seed",
+      "sha256": "d05bec2f6ec47f2d6ca4cdbbad0e06963a0056b8deac43f851599ef064a52af3",
+      "id": "config"
+    },
+    {
+      "path": "07 - System/04 - Scripts/Reset/kiomars.js",
+      "src": "vault/07 - System/04 - Scripts/Reset/kiomars.js",
+      "policy": "managed",
+      "sha256": "8cacef82077bff63e003235a49e7d7cc21b999ca75778febc07b727cfd242134"
+    },
+    {
+      "path": "07 - System/04 - Scripts/Reset/publish.mjs",
+      "src": "vault/07 - System/04 - Scripts/Reset/publish.mjs",
+      "policy": "managed",
+      "sha256": "506ea0dd3a5d6855317a7d28bdc4390b29ce95bf344068d88a6c4af7c81ab55d"
+    },
+    {
+      "path": "07 - System/04 - Scripts/Reset/README.md",
+      "src": "vault/07 - System/04 - Scripts/Reset/README.md",
+      "policy": "managed",
+      "sha256": "28eddd70d224df6ebc54f95b068e603d477978412c5708abe6d64ceb1252c499"
+    },
+    {
+      "path": "07 - System/04 - Scripts/Reset/rules.json",
+      "src": "vault/07 - System/04 - Scripts/Reset/rules.json",
+      "policy": "managed",
+      "sha256": "43ffceadc8cb8a32792e5e3bc65a8a8bfc2799eed797fa6d8b13385f75deeaff"
+    },
+    {
+      "path": "07 - System/04 - Scripts/SaveActivity.js",
+      "src": "vault/07 - System/04 - Scripts/SaveActivity.js",
+      "policy": "managed",
+      "sha256": "1afbcd9423001bd1d08285f7d236a67612d30a11c5fb79f29de74f4a86f00b43"
+    },
+    {
+      "path": "07 - System/04 - Scripts/TestActivity.js",
+      "src": "vault/07 - System/04 - Scripts/TestActivity.js",
+      "policy": "managed",
+      "sha256": "cc0e4535a0ae592be68ff022ba2c4afe7dd5bf7e769795c365a85b7e283efe8f"
+    },
+    {
+      "path": "07 - System/04 - Scripts/weekly-dashboard/view.js",
+      "src": "vault/07 - System/04 - Scripts/weekly-dashboard/view.js",
+      "policy": "managed",
+      "sha256": "b98dd7b26abcb6444c73aa9bc94d9825c774ee23c0e0e463f3b1ecf140b7844f"
+    },
+    {
+      "path": "07 - System/05 - Prompts/AI Usage Gatekeeper.md",
+      "src": "vault/07 - System/05 - Prompts/AI Usage Gatekeeper.md",
+      "policy": "managed",
+      "sha256": "a9eeac4b7c8b076c350300e075e74c39e3dbfb6de2ac44ccd99acf794bf97f86"
+    },
+    {
+      "path": "07 - System/05 - Prompts/Lecture Note Processor.md",
+      "src": "vault/07 - System/05 - Prompts/Lecture Note Processor.md",
+      "policy": "managed",
+      "sha256": "60acce86142a217d1b4dff10ce72087d317c3d37a8caa1d0bac29f3aa89fc931"
+    },
+    {
+      "path": "Kiomars Board.md",
+      "src": "vault/Kiomars Board.md",
+      "policy": "managed",
+      "sha256": "beb7e72710f0fd96f11f7149002409e09f241856520b58de19a5c6222cd4139e"
+    },
+    {
+      "path": "Kiomars Budget.md",
+      "src": "vault/Kiomars Budget.md",
+      "policy": "managed",
+      "sha256": "9b8631c455eb109007062a9efac61ef5e54f7fe83b510966cc49075e29a41c47"
+    },
+    {
+      "path": "Kiomars Calendar.md",
+      "src": "vault/Kiomars Calendar.md",
+      "policy": "managed",
+      "sha256": "96590a834bfdacea00224765425cbf15eb6ade54246a9c90c428780efe73e24d"
+    }
+  ],
+  "migrations": []
+}

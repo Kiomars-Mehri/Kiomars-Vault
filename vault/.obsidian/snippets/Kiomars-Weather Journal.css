@@ -1,0 +1,259 @@
+/*------------------------------------------------------------------------------
+  KIOMARS weather: seasons · months · weeks of the month
+  A second snippet that sits on top of journals-universal.css (keep both enabled).
+
+  Add classes to a note's  cssclasses  property, one from each group you want:
+
+      seasons   spring  summer  autumn  winter
+      months    january … december  (small letters, full names)
+      weeks     week-1  week-2  week-3  week-4
+      example   cssclasses: [weekly, week-3, october, autumn]
+
+  What each group controls
+      season  base colour, sky tint, a small creature/symbol before the title
+      month   its own colour, weather effect (snow, rain, wind, fog, leaves…),
+              two symbols before the title, a faint watermark on callouts
+      week    the weather of the week: week-1 clear dawn · week-2 cloud and breeze
+              · week-3 rain · week-4 starry night. Changes the sky effect and the
+              shape and line style of the section banners.
+
+  Colours re-tint weekly, monthly and quarterly notes. Daily notes keep their
+  weekday colour and receive the weather as a coloured band on the title, the
+  sky effect and the symbols. Yearly notes are left alone.
+  Seasons are for the northern hemisphere.
+------------------------------------------------------------------------------*/
+
+/*------------------------------------------------------------------------------
+  0. Reusable weather effects (drawn very faintly, they never touch the text)
+------------------------------------------------------------------------------*/
+:root {
+  --wx-fx-snow:
+    radial-gradient(circle at 8% 14%, rgba(255, 255, 255, 0.65) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 21% 62%, rgba(255, 255, 255, 0.5) 0 1px, transparent 2px),
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.6) 0 2px, transparent 3px),
+    radial-gradient(circle at 47% 80%, rgba(255, 255, 255, 0.45) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 58% 10%, rgba(255, 255, 255, 0.55) 0 1px, transparent 2px),
+    radial-gradient(circle at 69% 52%, rgba(255, 255, 255, 0.6) 0 2px, transparent 3px),
+    radial-gradient(circle at 81% 24%, rgba(255, 255, 255, 0.5) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 90% 74%, rgba(255, 255, 255, 0.55) 0 1px, transparent 2px),
+    linear-gradient(180deg, rgba(159, 216, 255, 0.1), transparent 40%);
+
+  --wx-fx-rain:
+    repeating-linear-gradient(105deg, transparent 0 16px, rgba(130, 180, 255, 0.07) 16px 17px),
+    linear-gradient(180deg, rgba(60, 90, 140, 0.14), transparent 45%);
+
+  --wx-fx-stars:
+    radial-gradient(circle at 7% 10%, rgba(255, 255, 255, 0.7) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 18% 38%, rgba(220, 210, 255, 0.55) 0 1px, transparent 2px),
+    radial-gradient(circle at 29% 16%, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 41% 6%, rgba(255, 255, 255, 0.7) 0 2px, transparent 3px),
+    radial-gradient(circle at 52% 30%, rgba(220, 210, 255, 0.5) 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 12%, rgba(255, 255, 255, 0.6) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 74% 44%, rgba(255, 255, 255, 0.5) 0 1px, transparent 2px),
+    radial-gradient(circle at 93% 22%, rgba(220, 210, 255, 0.6) 0 1.5px, transparent 2.5px),
+    radial-gradient(500px 300px at 86% 4%, rgba(185, 166, 255, 0.16), transparent 70%);
+
+  --wx-fx-clouds:
+    radial-gradient(420px 110px at 20% 8%, rgba(220, 235, 255, 0.1), transparent 70%),
+    radial-gradient(520px 130px at 70% 16%, rgba(220, 235, 255, 0.08), transparent 70%),
+    radial-gradient(380px 100px at 45% 3%, rgba(220, 235, 255, 0.09), transparent 70%);
+
+  --wx-fx-sun:
+    radial-gradient(620px 620px at 90% -8%, rgba(255, 190, 70, 0.2), transparent 65%),
+    linear-gradient(180deg, rgba(255, 179, 71, 0.08), transparent 35%);
+
+  --wx-fx-wind:
+    repeating-linear-gradient(8deg, transparent 0 42px, rgba(200, 255, 230, 0.05) 42px 44px);
+
+  --wx-fx-fog:
+    linear-gradient(180deg, rgba(190, 200, 210, 0.1), transparent 30%, rgba(190, 200, 210, 0.08) 70%, transparent);
+
+  --wx-fx-heat:
+    linear-gradient(0deg, rgba(255, 140, 50, 0.16), transparent 42%);
+
+  --wx-fx-leaves:
+    radial-gradient(circle at 10% 20%, rgba(255, 122, 47, 0.5) 0 3px, transparent 4px),
+    radial-gradient(circle at 26% 72%, rgba(200, 70, 40, 0.45) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 44% 34%, rgba(255, 170, 60, 0.45) 0 3px, transparent 4px),
+    radial-gradient(circle at 61% 84%, rgba(255, 122, 47, 0.4) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 18%, rgba(200, 70, 40, 0.45) 0 3px, transparent 4px),
+    radial-gradient(circle at 92% 58%, rgba(255, 170, 60, 0.4) 0 2.5px, transparent 3.5px);
+
+  --wx-fx-blossom:
+    radial-gradient(circle at 12% 24%, rgba(255, 159, 200, 0.5) 0 3px, transparent 4px),
+    radial-gradient(circle at 30% 70%, rgba(255, 200, 225, 0.45) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 52% 30%, rgba(255, 159, 200, 0.45) 0 3px, transparent 4px),
+    radial-gradient(circle at 70% 82%, rgba(255, 200, 225, 0.4) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 36%, rgba(255, 159, 200, 0.5) 0 3px, transparent 4px);
+}
+
+/*------------------------------------------------------------------------------
+  1. Seasons: base palette
+------------------------------------------------------------------------------*/
+.spring {
+  --wx-1: #7be0a8; --wx-2: #ffb3d1;
+  --wx-season-glyph: "🦋 ";
+  --wx-mark: "🌱";
+  --wx-anim: wx-float;
+  --wx-season-layer:
+    radial-gradient(700px 380px at 12% 0%, rgba(255, 179, 209, 0.13), transparent 70%),
+    radial-gradient(800px 420px at 90% 100%, rgba(123, 224, 168, 0.11), transparent 70%);
+}
+.summer {
+  --wx-1: #ffd23f; --wx-2: #38c6ff;
+  --wx-season-glyph: "🌊 ";
+  --wx-mark: "☀";
+  --wx-anim: wx-pulse;
+  --wx-season-layer:
+    radial-gradient(520px 520px at 92% -6%, rgba(255, 210, 63, 0.22), transparent 68%),
+    radial-gradient(900px 300px at 50% 108%, rgba(56, 198, 255, 0.11), transparent 70%);
+}
+.autumn {
+  --wx-1: #ff8a3d; --wx-2: #c0392b;
+  --wx-season-glyph: "🍄 ";
+  --wx-mark: "🍁";
+  --wx-anim: wx-sway;
+  --wx-season-layer:
+    radial-gradient(800px 460px at 85% -5%, rgba(255, 138, 61, 0.17), transparent 70%),
+    radial-gradient(700px 420px at 0% 100%, rgba(192, 57, 43, 0.13), transparent 70%);
+}
+.winter {
+  --wx-1: #9fd8ff; --wx-2: #e8f4ff;
+  --wx-season-glyph: "✨ ";
+  --wx-mark: "❄";
+  --wx-anim: wx-twinkle;
+  --wx-season-layer:
+    radial-gradient(900px 420px at 50% -10%, rgba(159, 216, 255, 0.17), transparent 72%),
+    radial-gradient(700px 400px at 100% 100%, rgba(232, 244, 255, 0.07), transparent 70%);
+}
+
+/* colours for weekly / monthly / quarterly notes (daily keeps its weekday colour) */
+:is(.weekly, .monthly, .quarterly).spring { --accent: var(--wx-1); --ink: #e4fff0; --accent-deep: #08241a; }
+:is(.weekly, .monthly, .quarterly).summer { --accent: var(--wx-1); --ink: #fff6cc; --accent-deep: #2b2203; }
+:is(.weekly, .monthly, .quarterly).autumn { --accent: var(--wx-1); --ink: #ffe3cf; --accent-deep: #2b1206; }
+:is(.weekly, .monthly, .quarterly).winter { --accent: var(--wx-1); --ink: #e6f6ff; --accent-deep: #08202e; }
+
+/*------------------------------------------------------------------------------
+  2. Months: each its own colour, effect and symbols (they override the season)
+------------------------------------------------------------------------------*/
+.january   { --wx-1: #8fd3ff; --wx-month-glyph: "❄ ⛄ "; --wx-mark: "❄"; --wx-anim: wx-twinkle; --wx-month-layer: var(--wx-fx-snow); }
+.february  { --wx-1: #b8c4ff; --wx-month-glyph: "❅ ☔ "; --wx-mark: "❅"; --wx-anim: wx-twinkle; --wx-month-layer: var(--wx-fx-rain); }
+.march     { --wx-1: #6fe3c1; --wx-month-glyph: "🌬 🌱 "; --wx-mark: "🌱"; --wx-anim: wx-float;  --wx-month-layer: var(--wx-fx-wind); }
+.april     { --wx-1: #62d2d8; --wx-month-glyph: "🌦 🌷 "; --wx-mark: "🌷"; --wx-anim: wx-float;  --wx-month-layer: var(--wx-fx-rain); }
+.may       { --wx-1: #ff9fc8; --wx-month-glyph: "🌸 🌿 "; --wx-mark: "🌸"; --wx-anim: wx-float;  --wx-month-layer: var(--wx-fx-blossom); }
+.june      { --wx-1: #ffe066; --wx-month-glyph: "☀ 🌻 ";  --wx-mark: "☀"; --wx-anim: wx-pulse;  --wx-month-layer: var(--wx-fx-sun); }
+.july      { --wx-1: #ff9a3d; --wx-month-glyph: "🌞 🏖 "; --wx-mark: "🌞"; --wx-anim: wx-pulse;  --wx-month-layer: var(--wx-fx-heat); }
+.august    { --wx-1: #ffb347; --wx-month-glyph: "🌾 ⛈ "; --wx-mark: "🌾"; --wx-anim: wx-pulse;  --wx-month-layer: var(--wx-fx-clouds); }
+.september { --wx-1: #d9b44a; --wx-month-glyph: "🍃 ☁ "; --wx-mark: "🍃"; --wx-anim: wx-sway;   --wx-month-layer: var(--wx-fx-fog); }
+.october   { --wx-1: #ff7a2f; --wx-month-glyph: "🍂 🎃 "; --wx-mark: "🍂"; --wx-anim: wx-sway;   --wx-month-layer: var(--wx-fx-leaves); }
+.november  { --wx-1: #9aa5b1; --wx-month-glyph: "🌫 ☔ "; --wx-mark: "🌫"; --wx-anim: wx-sway;   --wx-month-layer: var(--wx-fx-fog); }
+.december  { --wx-1: #a8d8ff; --wx-month-glyph: "❄ 🎄 "; --wx-mark: "🎄"; --wx-anim: wx-twinkle; --wx-month-layer: var(--wx-fx-snow); }
+
+:is(.weekly, .monthly, .quarterly).january   { --accent: var(--wx-1); --ink: #e2f5ff; --accent-deep: #072233; }
+:is(.weekly, .monthly, .quarterly).february  { --accent: var(--wx-1); --ink: #eceeff; --accent-deep: #14183a; }
+:is(.weekly, .monthly, .quarterly).march     { --accent: var(--wx-1); --ink: #e0fff5; --accent-deep: #072a21; }
+:is(.weekly, .monthly, .quarterly).april     { --accent: var(--wx-1); --ink: #dcfcff; --accent-deep: #062a2e; }
+:is(.weekly, .monthly, .quarterly).may       { --accent: var(--wx-1); --ink: #ffe6f1; --accent-deep: #3a0f22; }
+:is(.weekly, .monthly, .quarterly).june      { --accent: var(--wx-1); --ink: #fff7cf; --accent-deep: #2e2603; }
+:is(.weekly, .monthly, .quarterly).july      { --accent: var(--wx-1); --ink: #ffe0c2; --accent-deep: #2e1505; }
+:is(.weekly, .monthly, .quarterly).august    { --accent: var(--wx-1); --ink: #ffe7b8; --accent-deep: #2e1c05; }
+:is(.weekly, .monthly, .quarterly).september { --accent: var(--wx-1); --ink: #f6ecc4; --accent-deep: #2a2105; }
+:is(.weekly, .monthly, .quarterly).october   { --accent: var(--wx-1); --ink: #ffd9bd; --accent-deep: #2b1004; }
+:is(.weekly, .monthly, .quarterly).november  { --accent: var(--wx-1); --ink: #e6eaee; --accent-deep: #12181f; }
+:is(.weekly, .monthly, .quarterly).december  { --accent: var(--wx-1); --ink: #f0f8ff; --accent-deep: #08202e; }
+
+/*------------------------------------------------------------------------------
+  3. Weeks of the month: the weather of the week
+------------------------------------------------------------------------------*/
+.week-1 {   /* clear dawn */
+  --wx-week-glyph: "🌅 ";
+  --wx-week-layer: var(--wx-fx-sun);
+  --wx-rail: solid;  --wx-rail-color: #ffb347;  --wx-h3-radius: 4px 26px 26px 4px;
+}
+.week-2 {   /* cloud and breeze */
+  --wx-week-glyph: "⛅ ";
+  --wx-week-layer: var(--wx-fx-clouds);
+  --wx-rail: dashed; --wx-rail-color: #9ecbff;  --wx-h3-radius: 4px 12px 12px 4px;
+}
+.week-3 {   /* rain */
+  --wx-week-glyph: "🌧 ";
+  --wx-week-layer: var(--wx-fx-rain);
+  --wx-rail: double; --wx-rail-color: #4f8cff;  --wx-h3-radius: 0 14px 0 14px;
+}
+.week-4 {   /* starry night */
+  --wx-week-glyph: "🌙 ";
+  --wx-week-layer: var(--wx-fx-stars);
+  --wx-rail: dotted; --wx-rail-color: #b9a6ff;  --wx-h3-radius: 22px 6px 22px 6px;
+}
+
+/*------------------------------------------------------------------------------
+  4. Where the symbols appear
+------------------------------------------------------------------------------*/
+/* title: season creature + two month symbols (they simply do not render if no class is set) */
+:is(.daily, .weekly, .quarterly) :is(h1, .HyperMD-header.HyperMD-header-1)::before {
+  content: var(--wx-season-glyph, "") var(--wx-month-glyph, "");
+  display: inline-block;
+  font-size: 0.6em;
+  vertical-align: middle;
+  animation: var(--wx-anim, none) 4s ease-in-out infinite;
+}
+/* the monthly title already has ❖ before it: keep it and add the symbols */
+.monthly.monthly :is(h1, .HyperMD-header.HyperMD-header-1)::before {
+  content: var(--wx-season-glyph, "") var(--wx-month-glyph, "") "❖";
+}
+
+/* daily: a coloured season/month band on the title (weekday colour stays everywhere else) */
+.daily :is(h1, .HyperMD-header.HyperMD-header-1) {
+  border-top: var(--wx-bar, 1px) solid var(--wx-1, color-mix(in srgb, var(--accent) 70%, transparent));
+}
+:is(.spring, .summer, .autumn, .winter, .january, .february, .march, .april, .may, .june,
+    .july, .august, .september, .october, .november, .december) {
+  --wx-bar: 4px;
+}
+
+/* section headings: the month symbol before h2, the weather of the week before h3 */
+:is(.daily, .weekly, .monthly, .quarterly) :is(h2, .HyperMD-header.HyperMD-header-2)::before {
+  content: var(--wx-mark) " ";
+  font-size: 0.8em;
+}
+:is(.daily, .weekly, .monthly, .quarterly) :is(h3, .HyperMD-header.HyperMD-header-3)::before {
+  content: var(--wx-week-glyph);
+}
+
+/* ordinary callouts get a faint month / season watermark, like the suits on domain cards */
+:is(.daily, .weekly, .monthly, .quarterly) .callout:not([data-callout="body"], [data-callout="mind"], [data-callout="finance"], [data-callout="relationship"])::after {
+  content: var(--wx-mark);
+}
+
+/*------------------------------------------------------------------------------
+  5. Motion (off when your system asks for reduced motion)
+------------------------------------------------------------------------------*/
+@keyframes wx-float   { 0%, 100% { transform: translateY(0); }      50% { transform: translateY(-3px); } }
+@keyframes wx-pulse   { 0%, 100% { transform: scale(1); }           50% { transform: scale(1.12); } }
+@keyframes wx-sway    { 0%, 100% { transform: rotate(-6deg); }       50% { transform: rotate(6deg); } }
+@keyframes wx-twinkle { 0%, 100% { opacity: 1; }                     50% { opacity: 0.45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.daily, .weekly, .monthly, .quarterly) :is(h1, .HyperMD-header-1)::before {
+    animation: none !important;
+  }
+}
+
+/*------------------------------------------------------------------------------
+  Auto-classes with Templater. Paste into a template's properties.
+
+  Daily (date from the note title):
+      cssclasses:
+        - daily
+        - <% moment(tp.file.title, "YYYY-MM-DD-dddd").format("dddd") %>
+        - <% moment(tp.file.title, "YYYY-MM-DD-dddd").format("MMMM").toLowerCase() %>
+        - <% ["winter","winter","spring","spring","spring","summer","summer","summer","autumn","autumn","autumn","winter"][moment(tp.file.title, "YYYY-MM-DD-dddd").month()] %>
+        - week-<% Math.min(4, Math.ceil(moment(tp.file.title, "YYYY-MM-DD-dddd").date() / 7)) %>
+
+  Monthly (title starts with YYYY-MM): same, but with
+        moment(tp.file.title.slice(0, 7), "YYYY-MM")
+  and no week-N line.
+
+  Quarterly: <% ["winter","spring","summer","autumn"][Number(tp.file.title.slice(-1)) - 1] %>
+  Weekly:    use today's date, tp.date.now(), or type the month and week-N by hand.
+------------------------------------------------------------------------------*/

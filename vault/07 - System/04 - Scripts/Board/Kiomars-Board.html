@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiomars — The Life Campaign</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #08110d;
+            --surface: #0e1b15;
+            --surface-2: #111f18;
+            --line: #2f3a1c;
+            --line-soft: rgba(240, 193, 75, .16);
+            --gold: #f0c14b;
+            --gold-2: #f7dc8f;
+            --gold-dim: #b8892a;
+            --text: #e8e1cf;
+            --muted: #8d9a8f;
+            --spade: #dfe6ee;
+            --diamond: #f0c14b;
+            --club: #6fd3a2;
+            --heart: #ef5b6c;
+            --danger: #ef5b6c;
+            --ok: #6fd3a2;
+            --serif: "Cinzel", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            --body: "Inter", system-ui, -apple-system, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, monospace;
+            --rail: 330px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            font-family: var(--body);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse at 20% -10%, rgba(240, 193, 75, .07), transparent 45%),
+                radial-gradient(ellipse at 90% 110%, rgba(111, 211, 162, .05), transparent 45%);
+            color: var(--text);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2a3520;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-dim);
+        }
+
+        .app {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ============================ topbar ============================ */
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 14px 22px 12px;
+            border-bottom: 1px solid var(--line);
+            flex: 0 0 auto;
+        }
+
+        .wordmark {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex: 0 0 auto;
+        }
+
+        .wordmark h1 {
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: .34em;
+            color: var(--gold);
+            text-shadow: 0 0 22px rgba(240, 193, 75, .32);
+            line-height: 1;
+        }
+
+        .wordmark .sub {
+            font-family: var(--serif);
+            font-size: 8.5px;
+            letter-spacing: .38em;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+        }
+
+        .wordmark .motto {
+            font-size: 8px;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .rule-v {
+            width: 1px;
+            align-self: stretch;
+            background: linear-gradient(180deg, transparent, var(--line), transparent);
+            flex: 0 0 auto;
+        }
+
+        .capacity {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-width: 460px;
+        }
+
+        .capacity-line {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 10.5px;
+            color: var(--muted);
+            letter-spacing: .04em;
+            flex-wrap: wrap;
+        }
+
+        .capacity-line b {
+            font-family: var(--mono);
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .capacity-line .sep {
+            color: var(--line);
+        }
+
+        .meter {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            height: 6px;
+        }
+
+        .meter .lane {
+            position: relative;
+            background: #14201a;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .meter .lane i {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            border-radius: 3px;
+            transition: width .35s ease;
+        }
+
+        .meter .lane[data-suit="♠"] i {
+            background: var(--spade);
+        }
+
+        .meter .lane[data-suit="♦"] i {
+            background: var(--diamond);
+        }
+
+        .meter .lane[data-suit="♣"] i {
+            background: var(--club);
+        }
+
+        .meter .lane[data-suit="♥"] i {
+            background: var(--heart);
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+        }
+
+        .btn {
+            font-family: var(--body);
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: rgba(0, 0, 0, .28);
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 7px 11px;
+            cursor: pointer;
+            transition: .15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            color: var(--gold-2);
+            border-color: var(--gold-dim);
+            background: rgba(240, 193, 75, .07);
+        }
+
+        .btn.on {
+            color: #14100a;
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .pill-live {
+            font-size: 8.5px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            border-radius: 20px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+        }
+
+        .pill-live.live {
+            color: var(--ok);
+            border-color: rgba(111, 211, 162, .35);
+            background: rgba(111, 211, 162, .07);
+        }
+
+        /* ============================ layout ============================ */
+        .main {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) var(--rail);
+            gap: 18px;
+            padding: 16px 18px 0;
+        }
+
+        .stage {
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .rail {
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-bottom: 18px;
+            min-width: 0;
+        }
+
+        /* ============================ board ============================ */
+        .board-frame {
+            position: relative;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 10px;
+            background:
+                radial-gradient(140% 90% at 50% -20%, rgba(240, 193, 75, .09), transparent 55%),
+                radial-gradient(90% 70% at 50% 120%, rgba(0, 0, 0, .55), transparent 60%),
+                repeating-linear-gradient(90deg, rgba(255, 255, 255, .014) 0 1px, transparent 1px 3px),
+                linear-gradient(180deg, #0b1712, #070f0c);
+            box-shadow:
+                inset 0 0 0 1px rgba(240, 193, 75, .08),
+                inset 0 0 60px rgba(0, 0, 0, .55),
+                0 24px 60px rgba(0, 0, 0, .5);
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* the gold inlay, one line inside the frame */
+        .board-frame::before {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border: 1px solid rgba(240, 193, 75, .14);
+            border-radius: 10px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            position: relative;
+            padding: 2px;
+            background: #060d0a;
+            border: 1px solid rgba(240, 193, 75, .18);
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, .7), 0 0 0 1px rgba(0, 0, 0, .6);
+        }
+
+        .quad {
+            --tint: var(--gold);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            position: relative;
+            background:
+                radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--tint) 8%, transparent), transparent 62%),
+                #0a1410;
+        }
+
+        .ace {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 16%, #0b1512), #0a1310);
+            border-bottom: 1px solid color-mix(in srgb, var(--tint) 26%, transparent);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .04);
+            cursor: default;
+            min-height: 34px;
+        }
+
+        .ace .suit {
+            display: grid;
+            place-items: center;
+            width: 17px;
+            height: 17px;
+            font-size: 11px;
+            line-height: 1;
+            color: var(--tint);
+            border: 1px solid color-mix(in srgb, var(--tint) 40%, transparent);
+            border-radius: 4px;
+            background: rgba(0, 0, 0, .3);
+            box-shadow: inset 0 0 8px color-mix(in srgb, var(--tint) 18%, transparent);
+        }
+
+        .ace .name {
+            font-family: var(--serif);
+            font-size: 10.5px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .ace .sub {
+            font-size: 7.5px;
+            letter-spacing: .04em;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .ace .count {
+            font-family: var(--mono);
+            font-size: 8.5px;
+            color: var(--muted);
+            flex: 0 0 auto;
+        }
+
+        .focus-set {
+            display: flex;
+            align-items: center;
+            gap: 1px;
+            flex: 0 0 auto;
+            font-size: 12px;
+            line-height: 1;
+            color: var(--gold);
+            filter: drop-shadow(0 0 6px rgba(240, 193, 75, .45));
+        }
+
+        .focus-set:empty {
+            display: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            position: relative;
+        }
+
+        /* the suit watermark, drawn faintly over its own quadrant */
+        .grid::before {
+            content: attr(data-suit);
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font-family: var(--serif);
+            font-size: clamp(74px, 11vw, 142px);
+            line-height: 1;
+            color: var(--tint);
+            opacity: .04;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .sq {
+            position: relative;
+            aspect-ratio: 1;
+            border: 0;
+            padding: 0;
+            font: inherit;
+            color: inherit;
+            text-align: left;
+            background: transparent;
+            min-width: 0;
+        }
+
+        /* woven texture under the tone */
+        .sq::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 4px),
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, .035) 0 1px, transparent 1px 4px);
+        }
+
+        .sq.light {
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .015) 62%),
+                color-mix(in srgb, var(--tint) 16%, #17231a);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), inset 0 -1px 0 rgba(0, 0, 0, .42);
+        }
+
+        .sq.dark {
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0) 62%),
+                color-mix(in srgb, var(--tint) 6%, #0a1410);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025), inset 0 -1px 0 rgba(0, 0, 0, .55);
+        }
+
+        .sq::after {
+            content: attr(data-coord);
+            position: absolute;
+            right: 3px;
+            bottom: 2px;
+            font-family: var(--mono);
+            font-size: 6px;
+            letter-spacing: .04em;
+            color: rgba(240, 193, 75, .2);
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .sq[data-drop="1"] {
+            outline: 2px dashed var(--gold);
+            outline-offset: -3px;
+        }
+
+        /* ---------- pieces ---------- */
+        .piece {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 1px;
+            padding: 7px 2px 8px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: background .15s, transform .15s;
+        }
+
+        .piece:hover {
+            background: radial-gradient(80% 70% at 50% 40%, rgba(240, 193, 75, .14), transparent 75%);
+            transform: translateY(-1px);
+        }
+
+        .piece.is-selected {
+            background: rgba(240, 193, 75, .16);
+            box-shadow: inset 0 0 0 1px rgba(240, 193, 75, .55);
+        }
+
+        /* ---------- the drawn chess pieces ---------- */
+        .pc {
+            display: block;
+            width: clamp(23px, 2.9vw, 34px);
+            height: auto;
+            flex: 0 0 auto;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .8));
+        }
+
+        .pc .pc-body {
+            fill: var(--tint, currentColor);
+            stroke: rgba(0, 0, 0, .38);
+            stroke-width: .35;
+            paint-order: stroke;
+        }
+
+        .pc .pc-gloss {
+            fill: url(#pc-gloss);
+        }
+
+        .pc .pc-eye {
+            fill: rgba(0, 0, 0, .55);
+        }
+
+        .pc-mini {
+            width: 14px;
+            filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .7));
+        }
+
+        .piece[data-status="on-hold"] {
+            opacity: .45;
+        }
+
+        .piece[data-status="completed"] {
+            opacity: .35;
+        }
+
+        .stack {
+            display: grid;
+            grid-template-columns: repeat(var(--cols, 1), auto);
+            justify-content: center;
+            align-content: end;
+            justify-items: center;
+            gap: 1px;
+            width: 100%;
+            height: auto;
+            flex: 0 0 auto;
+        }
+
+        .ck {
+            width: var(--dot, 7px);
+            height: var(--dot, 7px);
+            border-radius: 50%;
+            background: radial-gradient(circle at 34% 28%, #fffdf4, #ded6bd 62%, #a9a087);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .9), inset 0 -1px 1px rgba(0, 0, 0, .3);
+            flex: 0 0 auto;
+            transition: background .2s, box-shadow .2s, transform .2s;
+        }
+
+        .ck.done {
+            background: #0d1712;
+            box-shadow: inset 0 0 0 1px rgba(240, 193, 75, .55);
+        }
+
+        .pips {
+            display: flex;
+            gap: 2px;
+            height: 8px;
+            align-items: center;
+            flex: 0 0 auto;
+        }
+
+        .pips i {
+            width: 3px;
+            height: 3px;
+            border-radius: 1px;
+            background: var(--tint);
+            opacity: .85;
+        }
+
+        .pips i.done {
+            background: transparent;
+            box-shadow: inset 0 0 0 1px var(--tint);
+            opacity: .35;
+        }
+
+        .cap {
+            font-size: 7px;
+            line-height: 1;
+            letter-spacing: .02em;
+            color: rgba(232, 225, 207, .72);
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            height: 9px;
+            flex: 0 0 auto;
+            padding-bottom: 1px;
+        }
+
+        body.no-captions .cap {
+            display: none;
+        }
+
+        body.no-captions .stack {
+            height: auto;
+        }
+
+        .flag {
+            position: absolute;
+            top: 2px;
+            right: 3px;
+            font-size: 7px;
+            color: var(--gold-dim);
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        /* ---------- focus markers (placed from the tray, never from notes) ---------- */
+        .sq.has-focus {
+            background-image:
+                radial-gradient(circle at 50% 46%, rgba(240, 193, 75, .17), transparent 62%),
+                linear-gradient(160deg, rgba(255, 255, 255, .04), transparent 60%);
+        }
+
+        .focus-mark {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+        }
+
+        .focus-mark .fm-ring {
+            position: absolute;
+            width: 66%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 1px solid rgba(240, 193, 75, .42);
+            box-shadow: 0 0 18px rgba(240, 193, 75, .18), inset 0 0 14px rgba(240, 193, 75, .1);
+            animation: focusPulse 3.4s ease-in-out infinite;
+        }
+
+        .focus-mark .pc {
+            width: clamp(22px, 2.9vw, 34px);
+            --tint: var(--gold);
+            position: relative;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .8)) drop-shadow(0 0 10px rgba(240, 193, 75, .45));
+        }
+
+        .focus-mark .fm-cap {
+            position: relative;
+            font-family: var(--mono);
+            font-size: 5.5px;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+        }
+
+        .focus-mark:hover .fm-ring {
+            border-color: var(--gold);
+            box-shadow: 0 0 26px rgba(240, 193, 75, .38), inset 0 0 16px rgba(240, 193, 75, .16);
+        }
+
+        .focus-mark:hover .pc {
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .8)) drop-shadow(0 0 16px rgba(240, 193, 75, .65));
+        }
+
+        @keyframes focusPulse {
+            0%, 100% { transform: scale(1); opacity: .8; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        body.focus-arming .board .sq {
+            cursor: crosshair;
+        }
+
+        body.focus-arming .board .sq:hover {
+            outline: 1px dashed rgba(240, 193, 75, .6);
+            outline-offset: -3px;
+        }
+
+        /* ---------- focus tray ---------- */
+        .focus-tray {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 4px 10px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background:
+                linear-gradient(180deg, rgba(240, 193, 75, .04), transparent 70%),
+                #0a1511;
+            box-shadow: inset 0 0 0 1px rgba(240, 193, 75, .04), 0 6px 16px rgba(0, 0, 0, .2);
+        }
+
+        .ft-copy {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .ft-k {
+            font-family: var(--serif);
+            font-size: 8.5px;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            color: var(--gold);
+            line-height: 1;
+            flex: 0 0 auto;
+        }
+
+        .ft-hint {
+            font-size: 8px;
+            line-height: 1.3;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+
+        .ft-chips {
+            margin-left: auto;
+            display: flex;
+            gap: 4px;
+            flex: 0 0 auto;
+        }
+
+        .ft-chip {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 8px 2px 5px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: rgba(0, 0, 0, .22);
+            color: var(--muted);
+            font: inherit;
+            cursor: pointer;
+            transition: border-color .15s, background .15s, box-shadow .15s;
+        }
+
+        .ft-chip .pc {
+            width: 16px;
+            --tint: var(--gold);
+        }
+
+        .ft-name {
+            font-family: var(--serif);
+            font-size: 8px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .ft-n {
+            font-family: var(--mono);
+            font-size: 6.5px;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .ft-chip:hover {
+            border-color: var(--gold-dim);
+        }
+
+        .ft-chip[data-armed="true"] {
+            border-color: var(--gold);
+            background: rgba(240, 193, 75, .1);
+            box-shadow: 0 0 0 1px rgba(240, 193, 75, .2), 0 0 14px rgba(240, 193, 75, .12);
+        }
+
+        .ft-chip[data-armed="true"] .ft-n {
+            color: var(--gold-2);
+        }
+
+        /* ---------- empty state ---------- */
+        .empty-note {
+            position: absolute;
+            inset: 0;
+            display: none;
+            place-items: center;
+            background: rgba(6, 14, 11, .82);
+            backdrop-filter: blur(3px);
+            z-index: 5;
+            padding: 24px;
+        }
+
+        .board-frame.is-empty .empty-note {
+            display: grid;
+        }
+
+        .empty-card {
+            max-width: 380px;
+            text-align: center;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 22px 24px;
+            background: linear-gradient(180deg, #101d16, #0b1512);
+            box-shadow: 0 0 0 3px #08110d, 0 0 0 4px rgba(240, 193, 75, .18);
+        }
+
+        .empty-card .k {
+            font-family: var(--serif);
+            font-size: 22px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .empty-card h3 {
+            font-family: var(--serif);
+            font-size: 12px;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .empty-card p {
+            font-size: 11px;
+            line-height: 1.65;
+            color: var(--muted);
+        }
+
+        .empty-card code {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--gold-2);
+            background: rgba(0, 0, 0, .35);
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+
+        /* ============================ trays ============================ */
+        .tray {
+            border-top: 1px solid var(--line);
+            padding-top: 10px;
+        }
+
+        .tray-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 9px;
+        }
+
+        .tray-head h2 {
+            font-family: var(--serif);
+            font-size: 10px;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            color: var(--gold-2);
+            font-weight: 700;
+        }
+
+        .tray-head .hint {
+            font-size: 8.5px;
+            letter-spacing: .06em;
+            color: var(--muted);
+        }
+
+        .tray-head .n {
+            font-family: var(--mono);
+            font-size: 9px;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 1px 7px;
+        }
+
+        .hand {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+            gap: 9px;
+        }
+
+        .card {
+            position: relative;
+            border: 1px solid var(--card-c, var(--gold-dim));
+            border-radius: 9px;
+            padding: 8px 9px 9px;
+            background: linear-gradient(180deg, #121f18, #0a130e);
+            cursor: pointer;
+            transition: .16s;
+            box-shadow: inset 0 0 0 2px #08110d, inset 0 0 0 3px color-mix(in srgb, var(--card-c, var(--gold-dim)) 26%, transparent);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-height: 96px;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: inset 0 0 0 2px #08110d, inset 0 0 0 3px var(--card-c, var(--gold-dim)), 0 10px 22px rgba(0, 0, 0, .55);
+        }
+
+        .card[data-suit="♠"] {
+            --card-c: var(--spade);
+        }
+
+        .card[data-suit="♦"] {
+            --card-c: var(--diamond);
+        }
+
+        .card[data-suit="♣"] {
+            --card-c: var(--club);
+        }
+
+        .card[data-suit="♥"] {
+            --card-c: var(--heart);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            line-height: 1;
+        }
+
+        .card-rank {
+            font-family: var(--serif);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--card-c);
+        }
+
+        .card-suit {
+            font-size: 11px;
+            color: var(--card-c);
+        }
+
+        .card h3 {
+            font-family: var(--serif);
+            font-size: 10.5px;
+            letter-spacing: .05em;
+            color: var(--text);
+            line-height: 1.3;
+            font-weight: 500;
+        }
+
+        .card p {
+            font-size: 8.5px;
+            line-height: 1.45;
+            color: var(--muted);
+            flex: 1 1 auto;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-foot {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border-top: 1px solid rgba(240, 193, 75, .12);
+            padding-top: 5px;
+            font-size: 8px;
+            color: var(--muted);
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .card-foot .g {
+            font-size: 12px;
+            color: var(--card-c);
+            letter-spacing: 0;
+        }
+
+        .rows {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 7px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 10px;
+            color: var(--text);
+            transition: background .12s;
+            border: 1px solid transparent;
+        }
+
+        .row:hover {
+            background: rgba(240, 193, 75, .06);
+            border-color: var(--line);
+        }
+
+        .row .suit {
+            font-size: 10px;
+            width: 12px;
+            text-align: center;
+            flex: 0 0 auto;
+        }
+
+        .row .nm {
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .row .meta {
+            font-family: var(--mono);
+            font-size: 8.5px;
+            color: var(--muted);
+            flex: 0 0 auto;
+        }
+
+        .row .g {
+            font-size: 12px;
+            color: var(--muted);
+            flex: 0 0 auto;
+        }
+
+        .nothing {
+            font-size: 9.5px;
+            color: var(--muted);
+            font-style: italic;
+            padding: 4px 2px;
+        }
+
+        /* ============================ rail panels ============================ */
+        .panel {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(14, 27, 21, .9), rgba(8, 17, 13, .9));
+            padding: 11px 12px;
+            box-shadow: inset 0 0 0 1px rgba(240, 193, 75, .05);
+        }
+
+        .panel h2 {
+            font-family: var(--serif);
+            font-size: 9.5px;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 9px;
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+        }
+
+        .panel h2 .hint {
+            font-family: var(--body);
+            font-size: 7.5px;
+            letter-spacing: .1em;
+            color: var(--muted);
+            text-transform: none;
+            font-weight: 400;
+        }
+
+        .cap-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 9.5px;
+            padding: 3px 0;
+        }
+
+        .cap-row .sg {
+            width: 11px;
+            text-align: center;
+            font-size: 10px;
+            flex: 0 0 auto;
+        }
+
+        .cap-row .dn {
+            width: 84px;
+            flex: 0 0 auto;
+            color: var(--text);
+        }
+
+        .cap-row .bar {
+            flex: 1 1 auto;
+            height: 4px;
+            border-radius: 2px;
+            background: #14201a;
+            overflow: hidden;
+        }
+
+        .cap-row .bar i {
+            display: block;
+            height: 100%;
+            border-radius: 2px;
+            transition: width .3s;
+        }
+
+        .cap-row .vl {
+            font-family: var(--mono);
+            font-size: 8.5px;
+            color: var(--muted);
+            width: 34px;
+            text-align: right;
+            flex: 0 0 auto;
+        }
+
+        .cap-row.is-focus .dn {
+            color: var(--gold);
+        }
+
+        .legend {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 9px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .legend .li {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+        }
+
+        .legend .glyph {
+            width: 13px;
+            text-align: center;
+            color: var(--gold-2);
+            flex: 0 0 auto;
+        }
+
+        .rank-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9px;
+        }
+
+        .rank-table td {
+            padding: 3px 0;
+            vertical-align: middle;
+            color: var(--muted);
+            line-height: 1.35;
+        }
+
+        .rank-table td:first-child {
+            width: 40px;
+            font-family: var(--mono);
+            color: var(--gold-2);
+            font-size: 9px;
+        }
+
+        .rank-table td:nth-child(2) {
+            width: 26px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        .rank-table .pc {
+            --tint: var(--gold-dim);
+            margin: 0 auto;
+        }
+
+        .rules {
+            counter-reset: r;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 9px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .rules p {
+            counter-increment: r;
+            display: flex;
+            gap: 7px;
+        }
+
+        .rules p::before {
+            content: counter(r);
+            font-family: var(--mono);
+            font-size: 8px;
+            color: var(--gold);
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            width: 14px;
+            height: 14px;
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            margin-top: 1px;
+        }
+
+        /* ============================ drawer ============================ */
+        .scrim {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 8, 6, .6);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s;
+            z-index: 40;
+        }
+
+        .scrim.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 400px;
+            max-width: 92vw;
+            background: linear-gradient(180deg, #0f1c16, #0a130e);
+            border-left: 1px solid var(--line);
+            box-shadow: -24px 0 60px rgba(0, 0, 0, .6);
+            transform: translateX(102%);
+            transition: transform .24s cubic-bezier(.4, 0, .2, 1);
+            z-index: 41;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drawer.show {
+            transform: none;
+        }
+
+        .drawer-head {
+            padding: 16px 18px 12px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .drawer-head .suit {
+            font-size: 20px;
+            line-height: 1;
+            margin-top: 2px;
+        }
+
+        .drawer-head .t {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .drawer-head h2 {
+            font-family: var(--serif);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        .drawer-head .m {
+            font-size: 9px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .x {
+            flex: 0 0 auto;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 13px;
+            line-height: 1;
+        }
+
+        .x:hover {
+            color: var(--gold);
+            border-color: var(--gold-dim);
+        }
+
+        .drawer-body {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            padding: 14px 18px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field > .lbl {
+            font-size: 8px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+        }
+
+        .field .val {
+            font-size: 11px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .chip {
+            font-family: var(--mono);
+            font-size: 8.5px;
+            letter-spacing: .04em;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            background: rgba(0, 0, 0, .25);
+            white-space: nowrap;
+        }
+
+        .chip.warn {
+            color: var(--gold);
+            border-color: var(--gold-dim);
+            background: rgba(240, 193, 75, .08);
+        }
+
+        .status-set {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+        }
+
+        .status-set button {
+            font-family: var(--body);
+            font-size: 8.5px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 7px 4px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            background: rgba(0, 0, 0, .25);
+            color: var(--muted);
+            cursor: pointer;
+            transition: .14s;
+        }
+
+        .status-set button:hover {
+            border-color: var(--gold-dim);
+            color: var(--gold-2);
+        }
+
+        .status-set button[aria-pressed="true"] {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #14100a;
+            font-weight: 600;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 6px 8px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: rgba(0, 0, 0, .2);
+            cursor: pointer;
+            font-size: 10.5px;
+            line-height: 1.45;
+            color: var(--text);
+            transition: .12s;
+        }
+
+        .step:hover {
+            border-color: var(--gold-dim);
+            background: rgba(240, 193, 75, .06);
+        }
+
+        .step .box {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            border: 1px solid var(--gold-dim);
+            flex: 0 0 auto;
+            margin-top: 1px;
+            display: grid;
+            place-items: center;
+            font-size: 8px;
+            color: #14100a;
+            background: #0b1512;
+        }
+
+        .step.done .box {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .step.done .txt {
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+
+        .step .txt {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .sq-pick {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .sq-pick input {
+            font-family: var(--mono);
+            font-size: 11px;
+            width: 62px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            background: rgba(0, 0, 0, .3);
+            color: var(--text);
+            text-transform: lowercase;
+            letter-spacing: .08em;
+        }
+
+        .sq-pick input:focus {
+            outline: none;
+            border-color: var(--gold-dim);
+        }
+
+        .sq-pick .hint {
+            font-size: 8.5px;
+            color: var(--muted);
+        }
+
+        .drawer-foot {
+            border-top: 1px solid var(--line);
+            padding: 10px 18px 16px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .link-btn {
+            font-size: 9px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: none;
+            border: 0;
+            cursor: pointer;
+            padding: 4px 0;
+        }
+
+        .link-btn:hover {
+            color: var(--gold);
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            transform: translate(-50%, 20px);
+            background: #101d16;
+            border: 1px solid var(--gold-dim);
+            color: var(--gold-2);
+            font-size: 10px;
+            letter-spacing: .08em;
+            padding: 9px 16px;
+            border-radius: 8px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .25s;
+            z-index: 60;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* ============================ responsive ============================ */
+        @media (max-width: 1080px) {
+            .main {
+                grid-template-columns: minmax(0, 1fr) 280px;
+            }
+
+            :root {
+                --rail: 280px;
+            }
+
+            .ace .sub {
+                display: none;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .main {
+                grid-template-columns: 1fr;
+            }
+
+            .rail {
+                display: none;
+            }
+
+            .board-frame {
+                padding: 6px;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .capacity {
+                order: 3;
+                flex-basis: 100%;
+                max-width: none;
+            }
+
+            .rule-v {
+                display: none;
+            }
+
+            .cap {
+                display: none;
+            }
+
+            .stack {
+                height: auto;
+            }
+
+            .focus-tray {
+                flex-wrap: wrap;
+                gap: 6px;
+                justify-content: center;
+            }
+
+            .ft-copy {
+                flex-direction: column;
+                align-items: center;
+                gap: 1px;
+                width: 100%;
+            }
+
+            .ft-hint {
+                white-space: normal;
+                text-align: center;
+                max-width: none;
+            }
+
+            .ft-chips {
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+        <defs>
+            <linearGradient id="pc-gloss" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".62" />
+                <stop offset=".42" stop-color="#fff" stop-opacity=".10" />
+                <stop offset=".72" stop-color="#000" stop-opacity=".10" />
+                <stop offset="1" stop-color="#000" stop-opacity=".55" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="app">
+        <header class="topbar">
+            <div class="wordmark">
+                <h1>Kiomars</h1>
+                <span class="sub">The Life Campaign</span>
+                <span class="motto">Plan · Build · Achieve · Evolve</span>
+            </div>
+
+            <div class="rule-v"></div>
+
+            <div class="capacity">
+                <div class="capacity-line">
+                    <b id="capPieces">0</b><span>/ 64 squares</span>
+                    <span class="sep">·</span>
+                    <b id="capSteps">0</b><span>steps outstanding</span>
+                    <span class="sep">·</span>
+                    <span id="capFocus">no focus set</span>
+                </div>
+                <div class="meter" id="capMeter"></div>
+            </div>
+
+            <div class="controls">
+                <span class="pill-live" id="conn">standalone</span>
+                <button class="btn" id="btnRefresh" title="Re-read the Orbit notes">↻ Refresh</button>
+                <button class="btn" id="btnCancelled" title="Show cancelled orbits">Cancelled</button>
+            </div>
+        </header>
+
+        <div class="main">
+            <section class="stage">
+                <div class="board-frame is-empty" id="boardFrame">
+                    <div class="board" id="board"></div>
+                    <div class="empty-note">
+                        <div class="empty-card">
+                            <div class="k">♚</div>
+                            <h3>No orbits found</h3>
+                            <p>Create a note in <code>03 - Orbit</code> from the Orbit template.
+                                The board reads <code>Rating</code>, <code>Domain</code> and
+                                <code>Orbit-Status</code> from the frontmatter, and its steps from the
+                                milestone checklist. <code>Domain</code> is the suit plus the name —
+                                <code>♠Body</code>, <code>♦Future</code>, <code>♣Mind</code>,
+                                <code>♥Relationships</code>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="focus-tray" id="focusTray">
+                    <div class="ft-copy">
+                        <span class="ft-k">Focus</span>
+                        <span class="ft-hint" id="focusHint">Arm a crown, then click a square.</span>
+                    </div>
+                    <div class="ft-chips" id="focusChips"></div>
+                </div>
+
+                <div class="tray">
+                    <div class="tray-head">
+                        <h2>The Hand</h2>
+                        <span class="hint">planned — click a card to put it on the board</span>
+                        <span class="n" id="handN">0</span>
+                    </div>
+                    <div class="hand" id="hand"></div>
+                </div>
+
+                <div class="tray" id="onholdTray" style="display:none">
+                    <div class="tray-head">
+                        <h2>On Hold</h2>
+                        <span class="hint">parked off the board</span>
+                        <span class="n" id="onholdN">0</span>
+                    </div>
+                    <div class="rows" id="onhold"></div>
+                </div>
+
+                <div class="tray" id="doneTray" style="display:none">
+                    <div class="tray-head">
+                        <h2>Completed</h2>
+                        <span class="hint">the piece is reset, the achievement stays</span>
+                        <span class="n" id="doneN">0</span>
+                    </div>
+                    <div class="rows" id="done"></div>
+                </div>
+            </section>
+
+            <aside class="rail" id="rail"></aside>
+        </div>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="drawer"></aside>
+    <div class="toast" id="toast"></div>
+
+    <script>
+        "use strict";
+
+        /* ============================================================
+           AELVYN — the board
+           Reads a payload from the vault bridge (Kiomars Board.md).
+           Runs standalone too: standalone keeps its own localStorage.
+           ============================================================ */
+
+        const HAS_PARENT = window.parent !== window;
+
+        const DOMAINS = [{
+                key: "♠Body",
+                suit: "♠",
+                name: "Body",
+                sub: "Health, Fitness, Physical Wellbeing",
+                files: ["a", "b", "c", "d"],
+                ranks: [8, 7, 6, 5],
+                tint: "#dfe6ee"
+            },
+            {
+                key: "♦Future",
+                suit: "♦",
+                name: "Future",
+                sub: "Career, Education, Long-term Goals",
+                files: ["e", "f", "g", "h"],
+                ranks: [8, 7, 6, 5],
+                tint: "#f0c14b"
+            },
+            {
+                key: "♣Mind",
+                suit: "♣",
+                name: "Mind",
+                sub: "Knowledge, Skills, Self-Mastery",
+                files: ["a", "b", "c", "d"],
+                ranks: [4, 3, 2, 1],
+                tint: "#6fd3a2"
+            },
+            {
+                key: "♥Relationships",
+                suit: "♥",
+                name: "Relationships",
+                sub: "Love, Family, Social Life",
+                files: ["e", "f", "g", "h"],
+                ranks: [4, 3, 2, 1],
+                tint: "#ef5b6c"
+            }
+        ];
+
+        const GLYPH = {
+            pawn: "♟",
+            knight: "♞",
+            bishop: "♝",
+            rook: "♜",
+            queen: "♛",
+            king: "♚"
+        };
+
+        const PIECE_NAME = {
+            pawn: "Pawn",
+            knight: "Knight",
+            bishop: "Bishop",
+            rook: "Rook",
+            queen: "Queen",
+            king: "King"
+        };
+
+        // Drawn silhouettes. Each entry is a list of paths sharing one fill,
+        // so the gloss gradient can light the whole piece from the same shape.
+        const PIECE_PATHS = {
+            pawn: [
+                "M12 1.9a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2Z",
+                "M9.6 8.1h4.8l1.2 7.2H8.4Z",
+                "M8.8 15.3h6.4l.6 1.9H8.2Z",
+                "M7.5 17.2h9a1.1 1.1 0 0 1 1.1 1.1v1.5H6.4v-1.5a1.1 1.1 0 0 1 1.1-1.1Z"
+            ],
+            rook: [
+                "M5.6 18.2h12.8a1 1 0 0 1 1 1v1.4H4.6v-1.4a1 1 0 0 1 1-1Z",
+                "M7.2 8.5h9.6l.7 9.7H6.5Z",
+                "M5.8 6.1h12.4v2.4H5.8Z",
+                "M6.3 2.7h2.7v3.4H6.3Z",
+                "M10.65 2.7h2.7v3.4h-2.7Z",
+                "M15 2.7h2.7v3.4H15Z"
+            ],
+            bishop: [
+                "M12 1.9a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z",
+                "M12 5.3c3.2 2.2 4.6 4.9 4.6 7.2 0 2.5-2 4.1-4.6 4.1S7.4 15 7.4 12.5c0-2.3 1.4-5 4.6-7.2Z",
+                "M8.7 16.8h6.6l.7 1.9H8Z",
+                "M7.2 18.9h9.6a1 1 0 0 1 1 1v1H6.2v-1a1 1 0 0 1 1-1Z"
+            ],
+            knight: [
+                "M6.0 11.0C6.4 9.2 7.6 7.2 9.4 5.0L10.4 2.2 11.7 5.1C13.4 5.2 15.4 7.2 16.9 10.6 17.6 12.2 18.0 14.0 18.0 15.8L18.1 20.8 8.0 20.8 9.2 15.2C9.6 13.6 9.9 12.6 9.8 12.2 8.6 11.8 7.2 11.5 6.0 11.0Z"
+            ],
+            queen: [
+                "M4.4 7.9a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Z",
+                "M19.6 7.9a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Z",
+                "M8.2 6.1a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Z",
+                "M15.8 6.1a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Z",
+                "M12 4.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z",
+                "M4.6 9.2l1.8 8.5h11.2l1.8-8.5-4.6 3.6-1.6-6.4h-4.4l-1.6 6.4Z",
+                "M7.6 17.9h8.8l.5 1.4H7.1Z",
+                "M5.9 19.5h12.2v1.9H5.9Z"
+            ],
+            king: [
+                "M11.2 1.8h1.6v2.1h2.1v1.6h-2.1v2.1h-1.6V5.5h-2.1V3.9h2.1Z",
+                "M5.0 9.4l1.9 7.8h10.2l1.9-7.8-4 3.1-1.7-5.2h-2.7l-1.7 5.2Z",
+                "M7.6 17.4h8.8l.5 1.5H7.1Z",
+                "M5.9 19.1h12.2v2H5.9Z"
+            ]
+        };
+
+        function pieceSvg(piece, extra) {
+            const paths = PIECE_PATHS[piece] || PIECE_PATHS.pawn;
+            const body = paths.map((d) => `<path d="${d}"/>`).join("");
+            const eye = piece === "knight" ? `<circle class="pc-eye" cx="9.7" cy="9.1" r=".55"/>` : "";
+            return `<svg class="pc${extra ? " " + extra : ""}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">` +
+                `<g class="pc-body">${body}</g><g class="pc-gloss">${body}</g>${eye}</svg>`;
+        }
+
+        const WEIGHT = {
+            rook: 4,
+            bishop: 3,
+            knight: 2,
+            pawn: 1
+        };
+
+        const STATUS_LABEL = {
+            planned: "Planned",
+            active: "Active",
+            "on-hold": "On-Hold",
+            completed: "Completed",
+            cancelled: "Cancelled"
+        };
+
+        const DEFAULT_DATA = {
+            focus: {
+                "♠Body": [],
+                "♦Future": [],
+                "♣Mind": [],
+                "♥Relationships": []
+            },
+            placement: {},
+            appSettings: {
+                showCancelled: false,
+                writeBack: true,
+                showCaptions: true
+            }
+        };
+
+        const S = {
+            orbits: [],
+            data: JSON.parse(JSON.stringify(DEFAULT_DATA)),
+            meta: {},
+            selected: null,
+            focusArm: null,
+            bootPhase: true,
+            localEdit: false,
+            standalone: !HAS_PARENT,
+            loadStartedAt: Date.now()
+        };
+
+        const $ = (sel) => document.querySelector(sel);
+
+        const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        } [c]));
+
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+        const domainOf = (key) => DOMAINS.find((d) => d.key === key) || DOMAINS[0];
+
+        /* ------------------------------------------------------------
+           vault bridge
+           ------------------------------------------------------------ */
+        function post(type, payload) {
+            if (!HAS_PARENT) return false;
+            try {
+                window.parent.postMessage(Object.assign({
+                    type
+                }, payload || {}), "*");
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function toast(msg) {
+            const el = $("#toast");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+        }
+
+        function saveData() {
+            S.localEdit = true;
+            persistFocusSquares();
+            try {
+                localStorage.setItem("aelvyn_board_data", JSON.stringify(S.data));
+            } catch (e) {}
+            post("AELVYN_STRAT_SAVE", {
+                payload: S.data
+            });
+        }
+
+        function patchNote(orbit, patch) {
+            if (!orbit) return;
+            if (!HAS_PARENT || S.data.appSettings.writeBack === false) {
+                toast("Standalone — change not written to the note");
+                return;
+            }
+            post("AELVYN_STRAT_PATCH_NOTE", {
+                path: orbit.path,
+                patch
+            });
+        }
+
+        function tickStep(orbit, index, done) {
+            if (!orbit) return;
+            if (!HAS_PARENT || S.data.appSettings.writeBack === false) {
+                toast("Standalone — change not written to the note");
+            }
+            post("AELVYN_STRAT_TICK", {
+                path: orbit.path,
+                index,
+                done
+            });
+        }
+
+        /* ------------------------------------------------------------
+           state intake
+           ------------------------------------------------------------ */
+        // Focus lives only in the board's JSON: [{token: "queen"|"king", square: "d4"}].
+        // Legacy shapes (["queen"], {queen: "d4"}) are folded into the same form.
+        function normalizeFocus(v) {
+            const out = [];
+            const push = (token, square) => {
+                const t = String(token || "").toLowerCase();
+                if (t !== "queen" && t !== "king") return;
+                if (out.some((e) => e.token === t)) return;
+                out.push({
+                    token: t,
+                    square: typeof square === "string" && /^[a-h][1-8]$/.test(square) ? square : null
+                });
+            };
+            if (Array.isArray(v)) {
+                v.forEach((x) => {
+                    if (typeof x === "string") push(x, null);
+                    else if (x && typeof x === "object") push(x.token, x.square);
+                });
+            } else if (v && typeof v === "object") {
+                Object.keys(v).forEach((k) => push(k, v[k]));
+            }
+            return out;
+        }
+
+        function mergeData(raw) {
+            const out = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            if (!raw || typeof raw !== "object") return out;
+            if (raw.focus && typeof raw.focus === "object") {
+                DOMAINS.forEach((d) => {
+                    // accept both the suit key ("♠Body") and the bare name ("Body")
+                    const v = raw.focus[d.key] ?? raw.focus[d.name];
+                    out.focus[d.key] = normalizeFocus(v);
+                });
+            }
+            if (raw.placement && typeof raw.placement === "object") out.placement = raw.placement;
+            if (raw.appSettings && typeof raw.appSettings === "object") out.appSettings = Object.assign(out.appSettings, raw.appSettings);
+            return out;
+        }
+
+        function applyLoad(payload) {
+            if (!payload) return;
+            if (S.bootPhase && S.localEdit) {
+                // a local edit was made before the vault answered — our copy is newer
+                saveData();
+                return;
+            }
+            S.bootPhase = false;
+            S.focusArm = null;
+            S.orbits = Array.isArray(payload.orbits) ? payload.orbits : [];
+            S.data = mergeData(payload.data);
+            S.meta = payload.meta || {};
+            document.body.classList.toggle("no-captions", S.data.appSettings.showCaptions === false);
+            render();
+        }
+
+        window.addEventListener("message", (event) => {
+            const d = event.data;
+            if (!d || !d.type) return;
+            if (d.type === "AELVYN_STRAT_LOAD") applyLoad(d.payload);
+        });
+
+        /* ------------------------------------------------------------
+           derived numbers
+           ------------------------------------------------------------ */
+        function stepsOf(o) {
+            if (o.piece === "pawn") return Math.max(1, o.steps || o.total || 1);
+            return o.total || 0;
+        }
+
+        function outstandingOf(o) {
+            return Math.max(0, stepsOf(o) - clamp(o.done, 0, stepsOf(o)));
+        }
+
+        function totalOutstanding() {
+            return S.orbits
+                .filter((o) => o.status === "active" || o.status === "planned" || o.status === "on-hold")
+                .reduce((sum, o) => sum + outstandingOf(o), 0);
+        }
+
+        function actives() {
+            return S.orbits.filter((o) => o.status === "active");
+        }
+
+        function visible(o) {
+            if (o.status === "cancelled" && !S.data.appSettings.showCancelled) return false;
+            return true;
+        }
+
+        /* ------------------------------------------------------------
+           placement
+           ------------------------------------------------------------ */
+        function squaresOf(domain) {
+            const out = [];
+            for (const rank of domain.ranks) {
+                for (const file of domain.files) out.push(file + rank);
+            }
+            return out;
+        }
+
+        function focusList(key) {
+            const v = S.data.focus && S.data.focus[key];
+            return Array.isArray(v) ? v : [];
+        }
+
+        // Squares already claimed by a placed crown, so projects never land on them.
+        function explicitFocusSquares() {
+            const set = new Set();
+            DOMAINS.forEach((d) => {
+                const order = squaresOf(d);
+                focusList(d.key).forEach((e) => {
+                    if (e.square && order.includes(e.square)) set.add(e.square);
+                });
+            });
+            return set;
+        }
+
+        // square -> {domain, token}. Explicit squares first; legacy entries without
+        // a square are given the first free one, and are moved into it on next save.
+        function focusSquares() {
+            const out = {};
+            const projectMap = placePieces().map;
+
+            DOMAINS.forEach((d) => {
+                const order = squaresOf(d);
+                focusList(d.key).forEach((e) => {
+                    if (e.square && order.includes(e.square) && !projectMap[e.square] && !out[e.square]) {
+                        out[e.square] = { domain: d, token: e.token };
+                    }
+                });
+            });
+
+            DOMAINS.forEach((d) => {
+                const order = squaresOf(d);
+                focusList(d.key).forEach((e) => {
+                    if (e.square && order.includes(e.square)) return;
+                    const free = order.find((sq) => !projectMap[sq] && !out[sq]);
+                    if (free) out[free] = { domain: d, token: e.token };
+                });
+            });
+
+            return out;
+        }
+
+        // Give legacy crowns (saved as "queen" with no square) the square they are
+        // drawn on, so the marker stops drifting between sessions.
+        function persistFocusSquares() {
+            const markers = focusSquares();
+            DOMAINS.forEach((d) => {
+                focusList(d.key).forEach((e) => {
+                    if (e.square) return;
+                    const sq = Object.keys(markers).find((s) => markers[s].domain.key === d.key && markers[s].token === e.token);
+                    if (sq) e.square = sq;
+                });
+            });
+        }
+
+        function placePieces() {
+            const map = {}; // square -> orbit
+            const overflow = [];
+            const reserved = explicitFocusSquares();
+
+            for (const domain of DOMAINS) {
+                const order = squaresOf(domain);
+                const mine = actives().filter((o) => o.domain === domain.key);
+
+                // 1. manual overrides win
+                const rest = [];
+                for (const o of mine) {
+                    const want = S.data.placement && S.data.placement[o.name];
+                    if (want && order.includes(want) && !map[want] && !reserved.has(want)) map[want] = o;
+                    else rest.push(o);
+                }
+
+                // 2. heaviest pieces toward the back rank, pawns fill outward
+                rest.sort((a, b) => {
+                    const weight = (WEIGHT[b.piece] || 1) - (WEIGHT[a.piece] || 1);
+                    if (weight !== 0) return weight;
+                    if (a.piece === "pawn" && b.piece === "pawn" && a.steps !== b.steps) return b.steps - a.steps;
+                    return String(a.name).localeCompare(String(b.name));
+                });
+
+                const free = order.filter((sq) => !map[sq] && !reserved.has(sq));
+                rest.forEach((o, i) => {
+                    if (free[i]) map[free[i]] = o;
+                    else overflow.push(o);
+                });
+            }
+
+            return {
+                map,
+                overflow
+            };
+        }
+
+        /* ------------------------------------------------------------
+           render — board
+           ------------------------------------------------------------ */
+        function pieceHtml(o, sq) {
+            const d = domainOf(o.domain);
+            const steps = stepsOf(o);
+            const done = clamp(o.done, 0, steps);
+            let body = pieceSvg(o.piece);
+
+            if (o.piece === "pawn") {
+                const dot = steps > 12 ? 4 : steps > 9 ? 5 : steps > 6 ? 6 : 7;
+                const cols = steps > 5 ? 2 : 1;
+                const cut = steps - done;
+                let dots = "";
+                for (let i = 0; i < steps; i++) {
+                    dots += `<i class="ck${i >= cut ? " done" : ""}"></i>`;
+                }
+                body += `<span class="stack" style="--cols:${cols};--dot:${dot}px">${dots}</span>`;
+            } else if (o.total > 0) {
+                let pips = "";
+                for (let i = 0; i < o.total; i++) pips += `<i class="${i < o.done ? "done" : ""}"></i>`;
+                body += `<span class="pips">${pips}</span>`;
+            } else {
+                body += `<span class="pips"></span>`;
+            }
+
+            const flag = o.mismatch ? `<span class="flag" title="Rating says ${steps} steps, the note has ${o.total} milestones">⚠</span>` :
+                o.inferred ? `<span class="flag" title="No Rating in the note — guessed from ${o.total} milestones">?</span>` :
+                o.noDomain ? `<span class="flag" title="No Domain in the note">?</span>` : "";
+
+            return `<button class="sq ${sq.tone}" data-coord="${sq.coord}" data-domain="${d.key}" style="--tint:${d.tint}">
+                ${flag}
+                <span class="piece" data-id="${esc(o.path)}" data-status="${esc(o.status)}" title="${esc(o.title)} — ${STATUS_LABEL[o.status] || o.status}">
+                    ${body}
+                    <span class="cap">${esc(o.title)}</span>
+                </span>
+            </button>`;
+        }
+
+        function focusHtml(f, sq) {
+            const label = PIECE_NAME[f.token] || "Focus";
+            return `<button class="sq ${sq.tone} has-focus" data-coord="${sq.coord}" data-domain="${f.domain.key}" style="--tint:${f.domain.tint}">
+                <span class="focus-mark" data-focus-marker data-token="${esc(f.token)}" data-coord="${sq.coord}" data-domain="${f.domain.key}" title="${label} — the focus of ${esc(f.domain.name)}. Click to lift it.">
+                    <span class="fm-ring"></span>
+                    ${pieceSvg(f.token)}
+                    <span class="fm-cap">focus</span>
+                </span>
+            </button>`;
+        }
+
+        function boardHtml() {
+            const {
+                map
+            } = placePieces();
+            const focuses = focusSquares();
+
+            return DOMAINS.map((domain) => {
+                const counter = actives().filter((o) => o.domain === domain.key).length;
+                const tokens = focusList(domain.key).map((e) => e.token);
+
+                let cells = "";
+                for (const rank of domain.ranks) {
+                    for (const file of domain.files) {
+                        const coord = file + rank;
+                        const fileIndex = "abcdefgh".indexOf(file);
+                        const tone = (fileIndex + rank) % 2 === 0 ? "dark" : "light";
+                        const o = map[coord];
+                        const f = focuses[coord];
+                        if (o) {
+                            cells += pieceHtml(o, {
+                                coord,
+                                tone
+                            });
+                        } else if (f && f.domain.key === domain.key) {
+                            cells += focusHtml(f, {
+                                coord,
+                                tone
+                            });
+                        } else {
+                            cells += `<button class="sq ${tone}" data-coord="${coord}" data-domain="${domain.key}" style="--tint:${domain.tint}"></button>`;
+                        }
+                    }
+                }
+
+                return `<div class="quad" style="--tint:${domain.tint}">
+                    <div class="ace">
+                        <span class="suit">${domain.suit}</span>
+                        <span class="name">${domain.name}</span>
+                        <span class="sub">${domain.sub}</span>
+                        <span class="focus-set" title="Focus placed in this domain">${tokens.map((t) => GLYPH[t] || "").join("")}</span>
+                        <span class="count">${counter}/16</span>
+                    </div>
+                    <div class="grid" data-suit="${domain.suit}">${cells}</div>
+                </div>`;
+            }).join("");
+        }
+
+        /* ------------------------------------------------------------
+           render — trays
+           ------------------------------------------------------------ */
+        const RANK_LABEL = (o) => {
+            if (o.rating) return o.rating;
+            return o.piece === "pawn" ? String(o.steps) : {
+                knight: "J",
+                bishop: "Q",
+                rook: "K"
+            } [o.piece] || "—";
+        };
+
+        function handHtml() {
+            const list = S.orbits.filter((o) => o.status === "planned" && visible(o))
+                .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+
+            $("#handN").textContent = String(list.length);
+
+            if (!list.length) {
+                return `<div class="nothing">Nothing waiting — every planned orbit is already on the board.</div>`;
+            }
+
+            return list.map((o) => {
+                const d = domainOf(o.domain);
+                const steps = stepsOf(o);
+                return `<article class="card" data-suit="${d.suit}" data-id="${esc(o.path)}" title="Click to put ${esc(o.title)} on the board">
+                    <div class="card-top">
+                        <span class="card-rank">${esc(RANK_LABEL(o))}</span>
+                        <span class="card-suit">${d.suit}</span>
+                    </div>
+                    <h3>${esc(o.title)}</h3>
+                    <p>${esc(o.objective || "No objective written yet.")}</p>
+                    <div class="card-foot">
+                        <span class="g">${pieceSvg(o.piece, "pc-mini")}</span>
+                        <span>${PIECE_NAME[o.piece] || "Pawn"}</span>
+                        ${o.piece === "pawn" ? `<span>· ${steps} step${steps===1?"":"s"}</span>` : ""}
+                        ${o.mismatch ? `<span style="margin-left:auto;color:var(--gold)">⚠</span>` : ""}
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        function rowsHtml(list, metaFn) {
+            if (!list.length) return `<div class="nothing">Nothing here.</div>`;
+            return list.map((o) => {
+                const d = domainOf(o.domain);
+                return `<div class="row" data-id="${esc(o.path)}">
+                    <span class="suit" style="color:${d.tint}">${d.suit}</span>
+                    <span class="g">${pieceSvg(o.piece, "pc-mini")}</span>
+                    <span class="nm">${esc(o.title)}</span>
+                    <span class="meta">${metaFn(o)}</span>
+                </div>`;
+            }).join("");
+        }
+
+        function traysHtml() {
+            const onhold = S.orbits.filter((o) => o.status === "on-hold" && visible(o));
+            const done = S.orbits.filter((o) => o.status === "completed" && visible(o));
+            const cancelled = S.orbits.filter((o) => o.status === "cancelled");
+
+            $("#hand").innerHTML = handHtml();
+
+            $("#onholdTray").style.display = onhold.length ? "" : "none";
+            $("#onholdN").textContent = String(onhold.length);
+            $("#onhold").innerHTML = rowsHtml(onhold, (o) => `${o.done}/${o.total || 0}`);
+
+            $("#doneTray").style.display = (done.length || (S.data.appSettings.showCancelled && cancelled.length)) ? "" : "none";
+            $("#doneN").textContent = String(done.length);
+            $("#done").innerHTML = rowsHtml(done.concat(S.data.appSettings.showCancelled ? cancelled : []), (o) =>
+                o.status === "completed" ? `${o.done}/${o.total || 0}` : "cancelled");
+        }
+
+        /* ------------------------------------------------------------
+           render — rail
+           ------------------------------------------------------------ */
+        function railHtml() {
+            const active = actives();
+            const { overflow } = placePieces();
+            const perDomain = DOMAINS.map((d) => {
+                const mine = active.filter((o) => o.domain === d.key);
+                return {
+                    domain: d,
+                    count: mine.length,
+                    steps: mine.reduce((sum, o) => sum + outstandingOf(o), 0),
+                    focus: focusList(d.key)
+                };
+            });
+
+            const focusSet = perDomain.filter((r) => r.focus.length);
+
+            const capRows = perDomain.map((r) => {
+                const pct = clamp((r.count / 16) * 100, 0, 100);
+                return `<div class="cap-row ${r.focus.length ? "is-focus" : ""}">
+                    <span class="sg" style="color:${r.domain.tint}">${r.domain.suit}</span>
+                    <span class="dn">${r.domain.name}</span>
+                    <span class="bar"><i style="width:${pct}%;background:${r.domain.tint}"></i></span>
+                    <span class="vl">${r.count}/16</span>
+                </div>`;
+            }).join("");
+
+            return `
+            <section class="panel">
+                <h2>Capacity <span class="hint">how much more will fit</span></h2>
+                ${capRows}
+                <div style="margin-top:8px;font-size:9px;color:var(--muted);line-height:1.6">
+                    ${focusSet.length
+                        ? focusSet.map(r => `<b style="color:var(--gold)">${r.focus.map(e => GLYPH[e.token]).join(" ")}</b> ${esc(r.domain.name)} is the focus`).join("<br>")
+                        : "No focus set — arm a crown in the Focus tray under the board."}
+                    <br>${totalOutstanding()} steps still standing across ${S.orbits.filter(o=>o.status!=="completed"&&o.status!=="cancelled").length} orbits.
+                    ${overflow.length?`<br><b style="color:var(--gold)">${overflow.length}</b> piece${overflow.length===1?"":"s"} have no free square — the domain is full.`:""}
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>The 4 Suits <span class="hint">domains</span></h2>
+                <div class="legend">
+                    ${DOMAINS.map(d=>`<div class="li"><span class="glyph" style="color:${d.tint}">${d.suit}</span><span><b style="color:var(--text)">${d.name}</b> — ${d.sub}</span></div>`).join("")}
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>The Pieces <span class="hint">what a card becomes</span></h2>
+                <table class="rank-table">
+                    <tr><td>2–10</td><td>${pieceSvg("pawn","pc-mini")}</td><td><b style="color:var(--text)">Pawn</b> — a project of N steps. N checkers sit beneath it; one comes off per finished step.</td></tr>
+                    <tr><td>J</td><td>${pieceSvg("knight","pc-mini")}</td><td><b style="color:var(--text)">Knight</b> — a project past ten steps.</td></tr>
+                    <tr><td>Q</td><td>${pieceSvg("bishop","pc-mini")}</td><td><b style="color:var(--text)">Bishop</b> — a larger project.</td></tr>
+                    <tr><td>K</td><td>${pieceSvg("rook","pc-mini")}</td><td><b style="color:var(--text)">Rook</b> — the largest project.</td></tr>
+                    <tr><td>A</td><td>—</td><td><b style="color:var(--text)">The domain card</b> — the Ace names the suit, not a project.</td></tr>
+                    <tr><td>♛ ♚</td><td>${pieceSvg("queen","pc-mini")}</td><td><b style="color:var(--text)">Focus</b> — never a project. Arm it in the Focus tray, then click a square. Board only, never written to a note.</td></tr>
+                </table>
+            </section>
+
+            <section class="panel">
+                <h2>How the board moves</h2>
+                <div class="rules">
+                    <p>The rank on the card decides the piece.</p>
+                    <p>A pawn's checkers are its steps — one for each milestone.</p>
+                    <p>Finish a step, lift a checker off the stack.</p>
+                    <p>No checkers left, the project completes and the piece resets.</p>
+                    <p>The Queen and King mark focus, not work — arm one in the tray, then click a square.</p>
+                    <p>Focus is board state: it lives in the JSON, never in an Orbit note.</p>
+                    <p>The board shows position. The notes hold the story.</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Reading a square</h2>
+                <div class="legend">
+                    <div class="li"><span class="glyph"><i class="ck" style="width:8px;height:8px;display:inline-block"></i></span><span>a checker still standing — a step left</span></div>
+                    <div class="li"><span class="glyph"><i class="ck done" style="width:8px;height:8px;display:inline-block"></i></span><span>a hollow checker — the step is done</span></div>
+                    <div class="li"><span class="glyph">♟</span><span>hover a piece for its name, click to open it</span></div>
+                    <div class="li"><span class="glyph" style="color:var(--gold)">⚠</span><span>the note disagrees with itself</span></div>
+                    <div class="li"><span class="glyph" style="color:var(--gold)">♛</span><span>a crown marks focus — click it on the board to lift it</span></div>
+                </div>
+            </section>`;
+        }
+
+        /* ------------------------------------------------------------
+           render — topbar + all
+           ------------------------------------------------------------ */
+        function updateTopbar() {
+            const active = actives();
+            const steps = totalOutstanding();
+            $("#capPieces").textContent = String(active.length);
+            $("#capSteps").textContent = String(steps);
+
+            const focusSet = DOMAINS.filter((d) => focusList(d.key).length);
+            $("#capFocus").textContent = focusSet.length ?
+                focusSet.map((d) => `${d.suit} ${d.name}`).join(" · ") :
+                "no focus set";
+
+            $("#capMeter").innerHTML = DOMAINS.map((d) => {
+                const n = active.filter((o) => o.domain === d.key).length;
+                return `<span class="lane" data-suit="${d.suit}"><i style="width:${clamp((n/16)*100,0,100)}%"></i></span>`;
+            }).join("");
+
+            $("#conn").textContent = HAS_PARENT ? "vault live" : "standalone";
+            $("#conn").classList.toggle("live", HAS_PARENT);
+            $("#btnCancelled").classList.toggle("on", !!S.data.appSettings.showCancelled);
+        }
+
+        function focusTrayHtml() {
+            const markers = focusSquares();
+            const where = {
+                queen: [],
+                king: []
+            };
+            Object.keys(markers).forEach((sq) => {
+                const m = markers[sq];
+                where[m.token].push(`${m.domain.name} ${sq}`);
+            });
+
+            return ["queen", "king"].map((token) => {
+                const armed = S.focusArm === token;
+                const list = where[token];
+                const note = list.length ? list.join(" · ") : "not placed";
+                return `<button class="ft-chip" data-arm="${token}" data-armed="${armed}" aria-pressed="${armed}"
+                    title="Arm the ${PIECE_NAME[token]}, then click a square">
+                    ${pieceSvg(token)}
+                    <span class="ft-name">${PIECE_NAME[token]}</span>
+                    <span class="ft-n">${note}</span>
+                </button>`;
+            }).join("");
+        }
+
+        function render() {
+            const hasOrbits = S.orbits.length > 0;
+            $("#boardFrame").classList.toggle("is-empty", !hasOrbits);
+            $("#board").innerHTML = boardHtml();
+            $("#focusChips").innerHTML = focusTrayHtml();
+            $("#focusHint").textContent = S.focusArm ?
+                `Now click a square to set the ${PIECE_NAME[S.focusArm]}.` :
+                "Arm a crown, then click a square — stored on the board only.";
+            document.body.classList.toggle("focus-arming", !!S.focusArm);
+            traysHtml();
+            $("#rail").innerHTML = railHtml();
+            updateTopbar();
+            if (S.selected) renderDrawer();
+        }
+
+        /* ------------------------------------------------------------
+           drawer
+           ------------------------------------------------------------ */
+        function orbitById(id) {
+            return S.orbits.find((o) => o.path === id) || null;
+        }
+
+        function squareOf(o) {
+            const {
+                map
+            } = placePieces();
+            return Object.keys(map).find((sq) => map[sq].path === o.path) || "";
+        }
+
+        function renderDrawer() {
+            const o = orbitById(S.selected);
+            const drawer = $("#drawer");
+            if (!o) {
+                drawer.classList.remove("show");
+                $("#scrim").classList.remove("show");
+                return;
+            }
+            const d = domainOf(o.domain);
+            const steps = stepsOf(o);
+
+            const chips = [];
+            if (o.rating) chips.push(`Rating ${o.rating}`);
+            else chips.push(`no rating`);
+            chips.push(`${PIECE_NAME[o.piece] || "Pawn"} ${GLYPH[o.piece] || ""}`);
+            if (o.piece === "pawn") chips.push(`${steps} step${steps===1?"":"s"}`);
+            if (o.inferred) chips.push("rating inferred");
+            if (o.mismatch) chips.push(`${o.total} milestones ≠ ${steps}`);
+            if (o.noDomain) chips.push("no domain");
+            if (o.parent) chips.push(`under ${o.parent}`);
+
+            const statusBtn = (s) =>
+                `<button data-set-status="${s}" aria-pressed="${o.status===s}">${STATUS_LABEL[s]}</button>`;
+
+            const stepRows = o.milestones.length ?
+                o.milestones.map((m, i) => `<div class="step ${m.done?"done":""}" data-tick-index="${i}">
+                        <span class="box">${m.done?"✓":""}</span>
+                        <span class="txt">${esc(m.text)}</span>
+                    </div>`).join("") :
+                `<div class="nothing">No milestones in the note. Add a <code>###### Milestones</code> checklist.</div>`;
+
+            const coord = squareOf(o);
+
+            drawer.innerHTML = `
+                <div class="drawer-head">
+                    <span class="suit" style="color:${d.tint}">${d.suit}</span>
+                    <div class="t">
+                        <h2>${esc(o.title)}</h2>
+                        <div class="m">${esc(d.suit + d.name)} · ${STATUS_LABEL[o.status] || o.status}${coord?" · "+coord:""}</div>
+                    </div>
+                    <button class="x" id="drawerClose" title="Close">✕</button>
+                </div>
+                <div class="drawer-body">
+                    <div class="field">
+                        <span class="lbl">On the card</span>
+                        <div class="chips">${chips.map(c=>`<span class="chip${/≠|no |inferred/.test(c)?" warn":""}">${esc(c)}</span>`).join("")}</div>
+                    </div>
+
+                    <div class="field">
+                        <span class="lbl">Status</span>
+                        <div class="status-set">${["planned","active","on-hold"].map(statusBtn).join("")}${["completed","cancelled"].map(statusBtn).join("")}</div>
+                    </div>
+
+                    <div class="field">
+                        <span class="lbl">Steps — ${o.done} of ${o.total || 0} done</span>
+                        <div class="steps">${stepRows}</div>
+                    </div>
+
+                    ${o.objective?`<div class="field"><span class="lbl">Objective</span><span class="val">${esc(o.objective)}</span></div>`:""}
+                    ${o.completion?`<div class="field"><span class="lbl">What completion looks like</span><span class="val">${esc(o.completion)}</span></div>`:""}
+
+                    <div class="field">
+                        <span class="lbl">Square</span>
+                        <div class="sq-pick">
+                            <input id="sqInput" value="${esc(coord)}" placeholder="d4" maxlength="2" />
+                            <span class="hint">type a square to pin this piece by hand</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="drawer-foot">
+                    <button class="link-btn" id="btnOpenNote">Open note ↗</button>
+                    <button class="link-btn" id="btnClearSq">Unpin square</button>
+                </div>`;
+
+            drawer.classList.add("show");
+            $("#scrim").classList.add("show");
+
+            $("#drawerClose").addEventListener("click", closeDrawer);
+            $("#btnOpenNote").addEventListener("click", () => {
+                try {
+                    window.open(`obsidian://open?path=${encodeURIComponent(o.path)}`, "_blank");
+                } catch (e) {
+                    toast("Could not open the note from here");
+                }
+            });
+            $("#btnClearSq").addEventListener("click", () => {
+                delete S.data.placement[o.name];
+                saveData();
+                render();
+            });
+
+            drawer.querySelectorAll("[data-set-status]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const next = btn.getAttribute("data-set-status");
+                    o.status = next;
+                    patchNote(o, {
+                        "Orbit-Status": STATUS_LABEL[next]
+                    });
+                    render();
+                });
+            });
+
+            drawer.querySelectorAll("[data-tick-index]").forEach((row) => {
+                row.addEventListener("click", () => {
+                    const index = Number(row.getAttribute("data-tick-index"));
+                    const m = o.milestones[index];
+                    if (!m) return;
+                    m.done = !m.done;
+                    o.done = o.milestones.filter((x) => x.done).length;
+                    tickStep(o, index, m.done);
+
+                    // last checker lifted — the project completes and the piece is reset
+                    if (m.done && o.milestones.length && o.done === o.milestones.length) {
+                        o.status = "completed";
+                        patchNote(o, {
+                            "Orbit-Status": "Completed"
+                        });
+                        toast(`${o.title} — complete. The piece resets.`);
+                    }
+                    render();
+                });
+            });
+
+            const sqInput = $("#sqInput");
+            if (sqInput) {
+                sqInput.addEventListener("change", () => {
+                    const v = sqInput.value.trim().toLowerCase();
+                    if (!v) {
+                        delete S.data.placement[o.name];
+                    } else if (/^[a-h][1-8]$/.test(v)) {
+                        if (explicitFocusSquares().has(v)) {
+                            toast("That square holds a focus crown — lift it first.");
+                            return;
+                        }
+                        S.data.placement[o.name] = v;
+                    } else {
+                        toast("Squares look like d4 or f7");
+                        return;
+                    }
+                    saveData();
+                    render();
+                });
+            }
+        }
+
+        function closeDrawer() {
+            S.selected = null;
+            $("#drawer").classList.remove("show");
+            $("#scrim").classList.remove("show");
+        }
+
+        /* ------------------------------------------------------------
+           focus — placed on the board, saved to the board JSON only
+           ------------------------------------------------------------ */
+        function placeFocus(coord) {
+            const token = S.focusArm;
+            if (!token) return;
+
+            const domain = DOMAINS.find((d) => squaresOf(d).includes(coord));
+            if (!domain) {
+                toast("That square is off the board.");
+                return;
+            }
+            if (placePieces().map[coord]) {
+                toast("That square already holds a project — pick an empty one.");
+                return;
+            }
+
+            const occupied = focusSquares()[coord];
+            if (occupied) {
+                if (occupied.token === token) {
+                    S.focusArm = null;
+                    render();
+                    toast(`The ${PIECE_NAME[token]} already marks that square.`);
+                } else {
+                    toast(`That square holds the ${PIECE_NAME[occupied.token]} — lift it first.`);
+                }
+                return;
+            }
+
+            const list = focusList(domain.key).slice();
+            const existing = list.find((e) => e.token === token);
+            if (existing) existing.square = coord;
+            else list.push({
+                token,
+                square: coord
+            });
+
+            S.data.focus[domain.key] = list;
+            S.focusArm = null;
+            saveData();
+            render();
+            toast(`${PIECE_NAME[token]} marks ${domain.suit} ${domain.name} at ${coord.toUpperCase()} — board state, not a note.`);
+        }
+
+        function liftFocus(domainKey, token) {
+            S.data.focus[domainKey] = focusList(domainKey).filter((e) => e.token !== token);
+            saveData();
+            render();
+            toast(`${PIECE_NAME[token] || "Focus"} lifted.`);
+        }
+
+        /* ------------------------------------------------------------
+           interaction
+           ------------------------------------------------------------ */
+        document.addEventListener("click", (e) => {
+            const focusMark = e.target.closest("[data-focus-marker]");
+            if (focusMark) {
+                liftFocus(focusMark.getAttribute("data-domain"), focusMark.getAttribute("data-token"));
+                return;
+            }
+
+            const armBtn = e.target.closest("[data-arm]");
+            if (armBtn) {
+                const token = armBtn.getAttribute("data-arm");
+                S.focusArm = S.focusArm === token ? null : token;
+                render();
+                return;
+            }
+
+            if (S.focusArm) {
+                const armedSq = e.target.closest(".sq[data-coord]");
+                if (armedSq) {
+                    placeFocus(armedSq.getAttribute("data-coord"));
+                    return;
+                }
+            }
+
+            const piece = e.target.closest(".piece");
+            if (piece) {
+                S.selected = piece.getAttribute("data-id");
+                renderDrawer();
+                return;
+            }
+
+            const card = e.target.closest(".card");
+            if (card) {
+                const o = orbitById(card.getAttribute("data-id"));
+                if (!o) return;
+                o.status = "active";
+                patchNote(o, {
+                    "Orbit-Status": "Active"
+                });
+                render();
+                toast(`${o.title} is on the board`);
+                return;
+            }
+
+            const row = e.target.closest(".row");
+            if (row) {
+                const o = orbitById(row.getAttribute("data-id"));
+                if (!o) return;
+                S.selected = o.path;
+                renderDrawer();
+                return;
+            }
+
+            if (e.target.id === "scrim") closeDrawer();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "Escape") return;
+            if (S.focusArm) {
+                S.focusArm = null;
+                render();
+                return;
+            }
+            closeDrawer();
+        });
+
+        $("#btnRefresh").addEventListener("click", () => {
+            if (HAS_PARENT) post("AELVYN_STRAT_REFRESH");
+            else toast("Refresh only works inside Obsidian");
+        });
+
+        $("#btnCancelled").addEventListener("click", () => {
+            S.data.appSettings.showCancelled = !S.data.appSettings.showCancelled;
+            saveData();
+            render();
+        });
+
+        /* ------------------------------------------------------------
+           demo (standalone only, open the file with #demo)
+           ------------------------------------------------------------ */
+        function demoOrbits() {
+            const mk = (title, domain, rating, status, steps) => {
+                const milestones = Array.from({
+                    length: steps
+                }, (_, i) => ({
+                    text: `Step ${i+1}`,
+                    done: i < Math.floor(steps / 3),
+                    line: 0
+                }));
+                const piece = /^(10|[2-9])$/.test(rating) ? "pawn" :
+                    rating === "J" ? "knight" : rating === "Q" ? "bishop" : "rook";
+                return {
+                    path: `demo/${title}.md`,
+                    name: title,
+                    title,
+                    domain,
+                    noDomain: false,
+                    rating,
+                    piece,
+                    steps: piece === "pawn" ? Number(rating) : 0,
+                    inferred: false,
+                    mismatch: false,
+                    status,
+                    parent: null,
+                    categories: [],
+                    tags: [],
+                    created: "2026-01-01",
+                    modified: Date.now(),
+                    milestones,
+                    done: milestones.filter((m) => m.done).length,
+                    total: milestones.length,
+                    objective: "A demo objective so the card has something to say.",
+                    completion: "A finish line worth naming."
+                };
+            };
+            return [
+                mk("Fitness & Health", "♠Body", "10", "active", 10),
+                mk("Nutrition", "♠Body", "6", "active", 6),
+                mk("Mental Energy", "♠Body", "3", "planned", 3),
+                mk("Work & Citizenship", "♦Future", "K", "active", 5),
+                mk("Personal Brand", "♦Future", "Q", "active", 4),
+                mk("University Admission", "♦Future", "J", "planned", 7),
+                mk("Philosophy & Stoicism", "♣Mind", "7", "active", 7),
+                mk("Meditation", "♣Mind", "2", "active", 2),
+                mk("Learning & Skills", "♣Mind", "9", "on-hold", 9),
+                mk("Dating & Connection", "♥Relationships", "7", "active", 7),
+                mk("Social Circle", "♥Relationships", "4", "active", 4),
+                mk("Marriage", "♥Relationships", "K", "planned", 3),
+                mk("Old Hobby", "♥Relationships", "5", "completed", 5)
+            ];
+        }
+
+        /* ------------------------------------------------------------
+           boot
+           ------------------------------------------------------------ */
+        function boot() {
+            if (!HAS_PARENT && location.hash.includes("demo")) {
+                S.orbits = demoOrbits();
+                S.data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                S.data.focus["♣Mind"] = [{
+                    token: "queen",
+                    square: "b2"
+                }];
+                S.data.focus["♠Body"] = [{
+                    token: "king",
+                    square: "d7"
+                }];
+                S.bootPhase = false;
+                render();
+                return;
+            }
+
+            if (!HAS_PARENT) {
+                try {
+                    const raw = localStorage.getItem("aelvyn_board_data");
+                    if (raw) S.data = mergeData(JSON.parse(raw));
+                } catch (e) {}
+                S.bootPhase = false;
+                render();
+                return;
+            }
+
+            render();
+            post("AELVYN_STRAT_READY");
+            setTimeout(() => {
+                S.bootPhase = false;
+            }, 1500);
+        }
+
+        boot();
+    </script>
+</body>
+
+</html>

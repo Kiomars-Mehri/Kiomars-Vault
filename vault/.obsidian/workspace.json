@@ -1,0 +1,187 @@
+{
+  "main": {
+    "id": "5324373015726ba8",
+    "type": "split",
+    "children": [
+      {
+        "id": "4509724f8bf84da7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e7a7b303c61786dc",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Kiomars Calendar.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "Kiomars Calendar"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "fb3cba8257e41045",
+    "type": "split",
+    "children": [
+      {
+        "id": "f00436e71c9722c6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "976303483ec6e132",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "466e0e833488a2bc",
+            "type": "leaf",
+            "state": {
+              "type": "journal-view:b9f3a1c2-0d4e-4f6a-8b1c-2d3e4f5a6b7c",
+              "state": {},
+              "icon": "calendar-days",
+              "title": "Calendar"
+            }
+          },
+          {
+            "id": "a05eb9dfaaee26a1",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": true,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 382.16796875
+  },
+  "right": {
+    "id": "a8364fe06d9e22dc",
+    "type": "split",
+    "children": [
+      {
+        "id": "7ff102752ba92729",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "16a65387dc02a7ad",
+            "type": "leaf",
+            "state": {
+              "type": "review-queue-list-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "review-queue-list-view"
+            }
+          },
+          {
+            "id": "fba259caee0e4e82",
+            "type": "leaf",
+            "state": {
+              "type": "copilot-agent-chat-view",
+              "state": {},
+              "icon": "copilot-agent",
+              "title": "Copilot Agent Chat"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 656.5,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "homepage:Open homepage": true,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": true,
+      "daily-notes:Open today's daily note": true,
+      "templates:Insert template": true,
+      "command-palette:Open command palette": true,
+      "bases:Create new base": true,
+      "templater-obsidian:Templater": true,
+      "obsidian-excalidraw-plugin:New drawing": false,
+      "pexels-banner:🚩 Pixel Banner Menu": true,
+      "copilot:Open Copilot Agent Chat": false,
+      "note-mover-shortcut:Advanced Note Mover": false,
+      "obsidian-spaced-repetition:Review flashcards": false
+    }
+  },
+  "active": "e7a7b303c61786dc",
+  "lastOpenFiles": [
+    "Kiomars Budget.md",
+    "Kiomars Board.md",
+    "99/Example - Archived project.md",
+    "06 - References/Example - How to Take Smart Notes (Video).md",
+    "06 - References/Example - Atomic Habits (Book).md",
+    "05 - Academic/Example - Derivatives (Math).md",
+    "05 - Academic/Example - Acid-Base Titration (Lab).md",
+    "04 - Matrix/02.Example - Guide Matrix.md",
+    "00/Example - Capture a thought.md",
+    "01 - Knowledge/Example - Spaced repetition.md",
+    "01 - Knowledge/Example - Forgetting curve.md",
+    "01 - Knowledge/Example - Active recall.md",
+    "02 - Inkstone/02 - Weekly/2026/2026-W51.md",
+    "02 - Inkstone/01 - Daily/2026/12-December/2026-12-12.md",
+    "02 - Inkstone/02 - Weekly/2026",
+    "02 - Inkstone/02 - Weekly",
+    "02 - Inkstone/01 - Daily/2026/12-December",
+    "02 - Inkstone/01 - Daily/2026",
+    "02 - Inkstone/Example - Weekly review.md",
+    "02 - Inkstone/Example - Daily reflection.md",
+    "02 - Inkstone/01 - Daily/2026/11-November/2026-11-02.md",
+    "02 - Inkstone/01 - Daily/2026/11-November/2026-11-01.md",
+    "03 - Orbit/Example - Run a 5K.md",
+    "03 - Orbit/Example - Reconnect with an old friend.md",
+    "03 - Orbit/Example - Learn German to B2.md",
+    "03 - Orbit/Dating & Connection.md",
+    "03 - Orbit/Work & Citizenship.md",
+    "04 - Matrix/00.Board Matrix.md",
+    "04 - Matrix/01.♦Future Matrix.md",
+    "04 - Matrix/01.♥Relationships Matrix.md",
+    "07 - System/02 - Bases/01.♦Future Matrix.base",
+    "07 - System/02 - Bases/01.♥Relationships Matrix.base",
+    "07 - System/02 - Bases/01.♣Mind Matrix.base",
+    "07 - System/02 - Bases/01.♠Body Matrix.base",
+    "07 - System/02 - Bases/sedZatHCV",
+    "07 - System/04 - Scripts/Board/Kiomars-Board.html",
+    "07 - System/06 - Assets/Yearly Notes/YearlyBanner.webp",
+    "07 - System/06 - Assets/Weekly Notes/WeeklyBanner4.webp",
+    "07 - System/06 - Assets/Weekly Notes/WeeklyBanner3.webp",
+    "07 - System/06 - Assets/Weekly Notes/WeeklyBanner2.webp",
+    "07 - System/06 - Assets/Weekly Notes/WeeklyBanner1.webp",
+    "07 - System/06 - Assets/Quarterly Notes/QuarterlyBanner4.webp",
+    "07 - System/06 - Assets/Quarterly Notes/QuarterlyBanner3.webp",
+    "07 - System/06 - Assets/Quarterly Notes/QuarterlyBanner1.webp",
+    "07 - System/06 - Assets/Monthly Notes/MonthlyBanner12.webp",
+    "07 - System/06 - Assets/Monthly Notes/MonthlyBanner11.webp"
+  ]
+}

@@ -1,0 +1,124 @@
+---
+Type: Reference
+Format: Manga
+Domain:
+categories:
+  - fiction
+Parent:
+author: "[[]]"
+genre:
+  - dark fantasy
+themes:
+pages:
+year:
+rating:
+reference-status:
+DATE: <% tp.date.now("YYYY-MM-DD") %>T<% tp.date.now("HH:mm") %>
+cssclasses:
+  - manga
+Tags:
+---
+
+# Name
+
+%% col-start %%
+
+%% col-break:b:primary %%
+
+Cover
+
+%% col-break:b:primary %%
+
+Where This manga will help you?
+
+%% col-end %%
+
+
+---
+
+## I. First Impression
+
+- Expectations:
+    
+- Initial impression:
+    
+
+---
+
+## II. Story and Setting
+
+- Premise:
+    
+- Setting / Worldbuilding:
+    
+- Main arcs / Plot overview:
+    
+- Major conflicts:
+    
+- Status / Ending:
+    
+
+---
+
+## III. Characters
+
+### Character —
+
+- Role in the story:
+    
+- Motivations & Goals:
+    
+- Character development / Arc:
+    
+- Relationships:
+    
+
+---
+
+## IV. Themes and Ideas
+
+### Theme —
+
+- What the manga explores:
+    
+- How it manifests in the story:
+    
+- Meaning / Message:
+    
+
+---
+
+## V. Art and Craft
+
+- Art style & visual storytelling:
+    
+- Pacing & paneling:
+    
+- Notable arcs or fights / scenes:
+    
+- Tone & mood:
+    
+
+---
+
+## VI. Recall
+
+- Story in my own words:
+    
+- Key characters and major events:
+    
+- Core themes:
+    
+- Memorable moments / quotes:
+    
+
+---
+
+## VII. Reflection
+
+- What stayed with me:
+    
+- Personal rating & thoughts:
+    
+- Questions left open:
+    

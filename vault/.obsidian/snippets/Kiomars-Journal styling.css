@@ -1,0 +1,696 @@
+/*------------------------------------------------------------------------------
+  KIOMARS journals: one snippet for  daily · weekly · monthly · quarterly · yearly
+  Inspired by CyanVoxel's Time Garden daily themes. Life as a deck of cards:
+      ♣ Body    ♠ Mind    ♦ Finance    ♥ Relationship
+
+  Notes need the matching class in their properties:
+      cssclasses: [daily, Saturday]   (weekday class)
+      cssclasses: [weekly]  |  [monthly]  |  [quarterly]  |  [yearly]
+  (daily template: see the note at the bottom of this file)
+
+  Neon-black design: every title is a glowing neon sign, every section a lit
+  banner, the SAVE button breathes, and each note has an ambient glow in its
+  own colour. Disable the older time-garden snippet.
+------------------------------------------------------------------------------*/
+
+:root {
+  /* fallback palette if a daily note has NO weekday class: electric lime (never grey).
+     If a daily note looks lime, its weekday class is missing. */
+  --highlight: #eaff9e;
+  --primary: #b6ff2e;
+  --dark: #1c2606;
+
+  /* four suits = four domains (same colours as the dashboard charts) */
+  --suit-body: #00ff4c;
+  --suit-mind: #4a9eff;
+  --suit-finance: #ffd700;
+  --suit-relationship: #ff6b9d;
+
+  /* shared surfaces */
+  --card-felt: #050508;
+  --glass: color-mix(in srgb, #000000 78%, transparent);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --shade: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 14px rgba(0, 0, 0, 0.5);
+
+  /* the "Name your Day/Week/Month…" input: change size here */
+  --name-input-width: 900px;
+  --name-input-height: 45px;
+  --name-input-font: 25px;
+}
+
+/*------------------------------------------------------------------------------
+  1. Identity of each journal  (--accent / --ink / --accent-deep)
+------------------------------------------------------------------------------*/
+.daily {
+  --accent: var(--primary);
+  --ink: var(--highlight);
+  --accent-deep: var(--dark);
+}
+
+/* weekday colours */
+.weekly {
+  --accent: #ffc83d;
+  --ink: #fff0c2;
+  --accent-deep: #261d03;
+}
+
+/* neon amber  */
+.monthly {
+  --accent: #00e5ff;
+  --ink: #c4f8ff;
+  --accent-deep: #00222b;
+}
+
+/* electric cyan */
+.quarterly {
+  --accent: #ff4d7a;
+  --ink: #ffd0dc;
+  --accent-deep: #2b0813;
+}
+
+/* neon rose   */
+.yearly {
+  --accent: #ffd23f;
+  --accent-2: #b45cff;
+  --ink: #f1e0ff;
+  --accent-deep: #1a0b33;
+}
+
+/* neon gold + violet */
+
+/* Daily weekday palettes: neon on black */
+.sunday,
+.Sunday {
+  --highlight: #e6a8ff;
+  --primary: #b84dff;
+  --dark: #1a0b26;
+}
+
+.monday,
+.Monday {
+  --highlight: #a8d2ff;
+  --primary: #4d9dff;
+  --dark: #08172b;
+}
+
+.tuesday,
+.Tuesday {
+  --highlight: #a8ffd8;
+  --primary: #1fe08f;
+  --dark: #06241a;
+}
+
+.wednesday,
+.Wednesday {
+  --highlight: #fff1a0;
+  --primary: #ffe14d;
+  --dark: #261f05;
+}
+
+.thursday,
+.Thursday {
+  --highlight: #ffc9a8;
+  --primary: #ff8a3d;
+  --dark: #2a1406;
+}
+
+.friday,
+.Friday {
+  --highlight: #ffadb3;
+  --primary: #ff3d55;
+  --dark: #2b0a10;
+}
+
+.saturday,
+.Saturday {
+  --highlight: #ffb3e0;
+  --primary: #ff4dc4;
+  --dark: #2a0a20;
+}
+
+/*------------------------------------------------------------------------------
+  2. Shared tokens: colours Obsidian itself reads
+------------------------------------------------------------------------------*/
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) {
+  --interactive-accent: var(--accent);
+  --text-accent: var(--accent);
+  --text-accent-hover: var(--ink);
+  --link-color: var(--accent);
+  --link-color-hover: var(--ink);
+  --hr-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  --blockquote-border-color: var(--accent);
+  --list-marker-color: var(--accent);
+  --checkbox-color: var(--accent);
+  --checkbox-marker-color: var(--accent-deep);
+  --collapse-icon-color-collapsed: var(--accent);
+  --code-background: color-mix(in srgb, black 60%, transparent);
+  --code-normal: var(--ink);
+  --table-border-color: var(--glass-edge);
+  --table-header-background: color-mix(in srgb, var(--accent) 20%, transparent);
+  --table-header-color: var(--ink);
+  --background-modifier-border-focus: var(--accent);
+  --glow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 22%, transparent);
+
+  /* heading colours: neon core for the title, then each level a step down */
+  --h1-color: color-mix(in srgb, var(--ink) 78%, #ffffff);
+  --h2-color: color-mix(in srgb, var(--accent) 55%, #ffffff);
+  --h3-color: color-mix(in srgb, var(--accent) 70%, #ffffff);
+  --h4-color: var(--accent-deep);
+  --h5-color: var(--accent);
+  --h6-color: var(--ink);
+  --inline-title-color: var(--accent);
+}
+
+/* body text: tinted toward each journal's ink (dark theme only) */
+.theme-dark :is(.weekly, .monthly, .quarterly, .yearly) {
+  --text-normal: color-mix(in srgb, var(--ink) 45%, #ececf1);
+  --text-muted: color-mix(in srgb, var(--ink) 35%, #b5b5c0);
+}
+
+/* DAILY: bright, saturated text and borders (was dim) */
+.daily {
+  --text-normal: color-mix(in srgb, var(--highlight) 55%, #ffffff);
+  --text-muted: var(--highlight);
+  --text-faint: color-mix(in srgb, var(--highlight) 80%, var(--primary));
+  --checklist-done-color: var(--highlight);
+  --metadata-label-text-color: var(--highlight);
+  --metadata-input-text-color: var(--highlight);
+  --checkbox-color-hover: var(--highlight);
+  --checkbox-border-color: var(--highlight);
+  --background-modifier-border: color-mix(in srgb, var(--primary) 70%, transparent);
+  --background-modifier-hover: color-mix(in srgb, var(--primary) 25%, transparent);
+  --pill-cover-hover: color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+/* weekly → yearly: the dashboard's chart cards read these two variables */
+:is(.weekly, .monthly, .quarterly, .yearly) {
+  --background-secondary: color-mix(in srgb, var(--card-felt) 92%, transparent);
+  --background-modifier-border: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* ambient glow behind each note, in that note's own colour */
+:is(.daily, .weekly, .monthly, .quarterly, .yearly):is(.markdown-preview-view, .markdown-source-view) {
+  background-image:
+    var(--wx-week-layer, none),
+    var(--wx-month-layer, none),
+    var(--wx-season-layer, none),
+    radial-gradient(900px 520px at 88% -8%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+    radial-gradient(760px 460px at -6% 108%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 72%);
+  background-attachment: fixed;
+}
+
+/*------------------------------------------------------------------------------
+  3. Headings
+     h1 = neon sign on a dark plate   h2 = glowing title   h3 = lit section banner
+------------------------------------------------------------------------------*/
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) :is(h1, .HyperMD-header.HyperMD-header-1) {
+  color: var(--h1-color) !important;
+  font-size: 40px;
+  text-shadow:
+    0 0 4px color-mix(in srgb, var(--accent) 90%, transparent),
+    0 0 12px color-mix(in srgb, var(--accent) 70%, transparent),
+    0 0 26px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 2px 4px rgba(0, 0, 0, 0.9);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  border-bottom: 3px solid var(--accent);
+  border-radius: 12px;
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--accent) 28%, transparent),
+    inset 0 0 26px color-mix(in srgb, var(--accent) 10%, transparent);
+  padding: 6px 16px !important;
+  animation: kiomars-breathe 5s ease-in-out infinite;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) :is(h2, .HyperMD-header.HyperMD-header-2) {
+  color: var(--h2-color) !important;
+  font-size: 28px;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent), 0 1px 3px rgba(0, 0, 0, 0.85);
+  padding: 0 !important;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) :is(h3, .HyperMD-header.HyperMD-header-3) {
+  color: var(--h3-color) !important;
+  font-size: 24px;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent), 0 1px 3px rgba(0, 0, 0, 0.85);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--wx-rail-color, var(--accent)) 24%, transparent), transparent 75%);
+  border-left: 5px var(--wx-rail, solid) var(--wx-rail-color, var(--accent));
+  border-radius: var(--wx-h3-radius, 4px 12px 12px 4px);
+  box-shadow: -4px 0 14px -4px color-mix(in srgb, var(--wx-rail-color, var(--accent)) 70%, transparent);
+  padding: 4px 14px !important;
+}
+
+/* Live Preview: the text lives in a span inside the heading line */
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .cm-header-1 {
+  color: var(--h1-color) !important;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .cm-header-2 {
+  color: var(--h2-color) !important;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .cm-header-3 {
+  color: var(--h3-color) !important;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .cm-header-4 {
+  color: var(--h4-color) !important;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .cm-header-5 {
+  color: var(--h5-color) !important;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .cm-header-6 {
+  color: var(--h6-color) !important;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .cm-formatting-header {
+  color: color-mix(in srgb, var(--accent) 60%, transparent) !important;
+}
+
+/* h5 / h6 (e.g. "Dream / Sleep Notes") */
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) :is(h5, .HyperMD-header.HyperMD-header-5) {
+  color: var(--h5-color) !important;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 50%, transparent), 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) :is(h6, .HyperMD-header.HyperMD-header-6) {
+  color: var(--h6-color) !important;
+}
+
+/* h4 = small card label */
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) :is(h4, .HyperMD-header.HyperMD-header-4) {
+  background-color: var(--accent);
+  color: var(--h4-color) !important;
+  font-weight: 900;
+  font-size: 20px;
+  width: fit-content;
+  margin-bottom: 0;
+  padding: 0 8px;
+  border-radius: 8px;
+  box-shadow: var(--glow);
+  word-wrap: normal;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) p {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* dividers: a neon line that fades out at both ends */
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) hr {
+  height: 2px;
+  border: 0 !important;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
+  margin-top: 20px !important;
+  margin-bottom: 20px !important;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) :is(a:hover, .cm-hmd-internal-link:hover) {
+  text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+/*------------------------------------------------------------------------------
+  4. Signature of each journal
+------------------------------------------------------------------------------*/
+
+/* DAILY: big weekday title, four suits shimmering in the four domain colours */
+.daily :is(h1, .HyperMD-header.HyperMD-header-1) {
+  font-size: 47px;
+}
+
+.daily :is(h1, .HyperMD-header.HyperMD-header-1)::after,
+.yearly :is(h1, .HyperMD-header.HyperMD-header-1)::after {
+  content: " ♣ ♠ ♦ ♥";
+  display: inline-block;
+  font-size: 0.38em;
+  letter-spacing: 0.25em;
+  margin-left: 0.6em;
+  vertical-align: middle;
+  background: linear-gradient(90deg, var(--suit-body), var(--suit-mind), var(--suit-finance), var(--suit-relationship), var(--suit-body));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: none;
+  animation: kiomars-shimmer 5s ease-in-out infinite alternate;
+}
+
+/* daily h2: italic with a neon underline that fades out */
+.daily :is(h2, .HyperMD-header.HyperMD-header-2) {
+  font-style: italic;
+  padding-bottom: 6px !important;
+  background: linear-gradient(90deg, var(--accent), transparent 85%) bottom / 100% 2px no-repeat;
+}
+
+.daily img {
+  display: block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* WEEKLY: italic title, ornament, h2 with a side bar */
+.weekly :is(h1, .HyperMD-header.HyperMD-header-1) {
+  font-style: italic;
+}
+
+.weekly :is(h1, .HyperMD-header.HyperMD-header-1)::after {
+  content: " ✧";
+  font-size: 0.6em;
+  margin-left: 0.4em;
+  opacity: 0.8;
+}
+
+.weekly :is(h2, .HyperMD-header.HyperMD-header-2) {
+  border-left: 4px solid var(--accent);
+  padding-left: 12px !important;
+}
+
+/* MONTHLY: a calendar page. Banded title, ribbon section banners, glow from the top centre */
+.monthly :is(h1, .HyperMD-header.HyperMD-header-1) {
+  text-align: center;
+  font-size: 50px;
+  letter-spacing: 0.08em;
+  border-top: 12px solid var(--accent);
+  border-radius: 6px 6px 24px 24px;
+}
+
+.monthly :is(h1, .HyperMD-header.HyperMD-header-1)::before,
+.monthly :is(h1, .HyperMD-header.HyperMD-header-1)::after {
+  content: "❖";
+  font-size: 0.5em;
+  vertical-align: middle;
+  margin: 0 0.6em;
+  opacity: 0.8;
+}
+
+.monthly :is(h2, .HyperMD-header.HyperMD-header-2) {
+  text-align: center;
+  border-bottom: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  padding-bottom: 4px !important;
+}
+
+.monthly :is(h3, .HyperMD-header.HyperMD-header-3) {
+  text-align: center;
+  border-left: 0;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 24%, transparent), transparent);
+  box-shadow: 0 0 14px -4px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.monthly:is(.markdown-preview-view, .markdown-source-view) {
+  background-image:
+    var(--wx-week-layer, none),
+    var(--wx-month-layer, none),
+    var(--wx-season-layer, none),
+    radial-gradient(1100px 460px at 50% -12%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+    radial-gradient(900px 420px at 50% 112%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 72%);
+}
+
+/* QUARTERLY: engraved capitals, double rule under h2 */
+.quarterly :is(h1, .HyperMD-header.HyperMD-header-1) {
+  font-size: 32px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.quarterly :is(h1, .HyperMD-header.HyperMD-header-1)::after {
+  content: " ◆";
+  font-size: 0.5em;
+  margin-left: 0.6em;
+  vertical-align: middle;
+}
+
+.quarterly :is(h2, .HyperMD-header.HyperMD-header-2) {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  border-bottom: 4px double color-mix(in srgb, var(--accent) 65%, transparent);
+  padding-bottom: 4px !important;
+}
+
+/* YEARLY: serif, gold and violet, framed like a face card */
+.yearly {
+  --h2-color: var(--accent-2);
+}
+
+.yearly :is(h1, .HyperMD-header.HyperMD-header-1, h2, .HyperMD-header.HyperMD-header-2) {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.yearly :is(h1, .HyperMD-header.HyperMD-header-1) {
+  font-size: 44px;
+  border: 3px double var(--accent);
+  text-align: center;
+}
+
+.yearly :is(h2, .HyperMD-header.HyperMD-header-2) {
+  font-style: italic;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--accent-2) 60%, transparent), 0 1px 3px rgba(0, 0, 0, 0.85);
+  border-top: 1px solid color-mix(in srgb, var(--accent-2) 50%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-2) 50%, transparent);
+  padding: 4px 0 !important;
+}
+
+/*------------------------------------------------------------------------------
+  5. Cards: every callout becomes a playing card
+------------------------------------------------------------------------------*/
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .callout {
+  position: relative;
+  border-radius: 14px;
+  border: 1.5px solid rgba(var(--callout-color), 0.6);
+  background:
+    linear-gradient(160deg, rgba(var(--callout-color), 0.14), rgba(var(--callout-color), 0.02) 60%),
+    var(--card-felt);
+  box-shadow:
+    0 0 14px rgba(var(--callout-color), 0.22),
+    0 4px 14px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 4px var(--card-felt),
+    inset 0 0 0 5px rgba(var(--callout-color), 0.35);
+}
+
+.yearly .callout {
+  border-style: double;
+  border-width: 4px;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .callout-title {
+  padding-left: 6px;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .callout::after {
+  position: absolute;
+  right: 14px;
+  bottom: -10px;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: rgb(var(--callout-color));
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* Domain cards:  > [!body]   > [!mind]   > [!finance]   > [!relationship] */
+.callout[data-callout="body"] {
+  --callout-color: 0, 255, 76;
+  --callout-icon: lucide-dumbbell;
+}
+
+.callout[data-callout="mind"] {
+  --callout-color: 74, 158, 255;
+  --callout-icon: lucide-brain;
+}
+
+.callout[data-callout="finance"] {
+  --callout-color: 255, 215, 0;
+  --callout-icon: lucide-coins;
+}
+
+.callout[data-callout="relationship"] {
+  --callout-color: 255, 107, 157;
+  --callout-icon: lucide-heart;
+}
+
+.callout[data-callout="body"]::after {
+  content: "♣";
+}
+
+.callout[data-callout="mind"]::after {
+  content: "♠";
+}
+
+.callout[data-callout="finance"]::after {
+  content: "♦";
+}
+
+.callout[data-callout="relationship"]::after {
+  content: "♥";
+}
+
+/*------------------------------------------------------------------------------
+  6. Things you touch every day: buttons, checkboxes, fields
+------------------------------------------------------------------------------*/
+/* Meta Bind buttons (your SAVE button) breathe so they are hard to walk past */
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .mb-button {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent-2, #ffffff))) !important;
+  color: var(--accent-deep) !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border: 0 !important;
+  border-radius: 10px;
+  padding: 8px 24px;
+  box-shadow: var(--glow);
+  transition: transform 0.12s ease;
+  animation: kiomars-pulse 2.8s ease-in-out infinite;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .mb-button:hover {
+  transform: translateY(-1px) scale(1.04);
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) .mb-button:active {
+  transform: scale(0.97);
+}
+
+/* ticked boxes light up */
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) input[type="checkbox"]:checked {
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+/* other Meta Bind fields (not the big name field below) */
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) :is(input[type="text"], input[type="number"], textarea):not(.custom-input) {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+:is(.daily, .weekly, .monthly, .quarterly, .yearly) :is(input[type="text"], input[type="number"], textarea):not(.custom-input):focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/*------------------------------------------------------------------------------
+  7. "Name your Day / Week / Month / Quarter / Year" input (Meta Bind, class custom-input)
+     Size: see the --name-input-* variables at the top.
+------------------------------------------------------------------------------*/
+:is(div, span).custom-input {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 4px 0 !important;
+}
+
+input.custom-input,
+.custom-input input {
+  width: 100% !important;
+  max-width: var(--name-input-width) !important;
+  height: var(--name-input-height) !important;
+  min-height: 0 !important;
+  padding: 2px 10px !important;
+  font-size: var(--name-input-font) !important;
+  line-height: 1.2 !important;
+  color: var(--ink, var(--text-normal)) !important;
+  background: color-mix(in srgb, #000 82%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--accent, #19f0c8) 55%, transparent) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent, #19f0c8) 22%, transparent) !important;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+input.custom-input:focus,
+.custom-input input:focus {
+  outline: none !important;
+  border-color: var(--accent, #19f0c8) !important;
+  box-shadow: 0 0 0 1px var(--accent, #19f0c8), 0 0 14px color-mix(in srgb, var(--accent, #19f0c8) 45%, transparent) !important;
+}
+
+input.custom-input::placeholder,
+.custom-input input::placeholder {
+  color: color-mix(in srgb, var(--ink, #ffffff) 40%, transparent);
+  font-style: italic;
+}
+
+/*------------------------------------------------------------------------------
+  8. Small extras
+------------------------------------------------------------------------------*/
+:is(.sunday, .Sunday, .monday, .Monday, .tuesday, .Tuesday, .wednesday, .Wednesday,
+  .thursday, .Thursday, .friday, .Friday, .saturday, .Saturday) svg {
+  color: var(--highlight);
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--primary) 70%, transparent));
+}
+
+.custom-progress-bar {
+  color: white;
+  background-color: color-mix(in srgb, var(--accent, var(--primary)) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent, var(--primary)) 45%, transparent);
+  border-radius: 8px;
+}
+
+/*------------------------------------------------------------------------------
+  9. Motion (all of it switches off if your system asks for reduced motion)
+------------------------------------------------------------------------------*/
+@keyframes kiomars-breathe {
+
+  0%,
+  100% {
+    text-shadow:
+      0 0 4px color-mix(in srgb, var(--accent) 90%, transparent),
+      0 0 12px color-mix(in srgb, var(--accent) 70%, transparent),
+      0 0 26px color-mix(in srgb, var(--accent) 45%, transparent),
+      0 2px 4px rgba(0, 0, 0, 0.9);
+  }
+
+  50% {
+    text-shadow:
+      0 0 6px var(--accent),
+      0 0 18px color-mix(in srgb, var(--accent) 90%, transparent),
+      0 0 38px color-mix(in srgb, var(--accent) 65%, transparent),
+      0 2px 4px rgba(0, 0, 0, 0.9);
+  }
+}
+
+@keyframes kiomars-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 14px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 90%, transparent), 0 0 30px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+}
+
+@keyframes kiomars-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  :is(.daily, .weekly, .monthly, .quarterly, .yearly) :is(h1, .mb-button, .HyperMD-header-1)::after,
+  :is(.daily, .weekly, .monthly, .quarterly, .yearly) :is(h1, .HyperMD-header-1, .mb-button) {
+    animation: none !important;
+  }
+}
+
+/*------------------------------------------------------------------------------
+  Daily template: so every daily note gets its weekday colour automatically,
+  put this in its properties (it reuses the title parsing you already have):
+
+      cssclasses:
+        - daily
+        - <% moment(tp.file.title, "YYYY-MM-DD-dddd").format("dddd") %>
+------------------------------------------------------------------------------*/
