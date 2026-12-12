@@ -29,21 +29,36 @@ Everything that updates, resets and publishes this vault lives in this folder:
 | `07 - System/03 - Charts` | Updated |
 | `07 - System/04 - Scripts` | Updated, including this folder. `User`: never. The calendar, budget and board data files: never |
 | `07 - System/05 - Prompts` | Root files updated. `User`: never |
-| `06 - Assets`, `07 - Attachments`, Excalidraw, Copilot | **Never** (see "Later") |
+| `06 - Assets`, `07 - Attachments`, Excalidraw, Copilot | First download only (never updated) |
 | `Kiomars Board.md`, `Kiomars Calendar.md`, `Kiomars Budget.md` | Updated |
 | `.obsidian/snippets` | `*.css` updated. `User.css`: never |
 | `.obsidian/hotkeys.json`, `workspace.json`, `workspaces.json` | Seeded once (only if missing), then **never overwritten** — your later edits win |
-| `.obsidian` plugins, themes, appearance/plugin settings · `.trash` · `.copilot` · `.opencode` | **Never** |
+| `.obsidian` plugins, themes, appearance/plugin settings | First download only (never updated) |
+| `.trash` · `.copilot` · `.opencode` · chat history | **Never** |
 
 The Board, Calendar and Budget apps all ship in the same release: their HTML (and the Budget project file) and root bridge
 notes update normally, while their `*-data.json` files never leave your vault.
 
-### Starter examples
+### Starter files (first download only)
 
-`rules.json → starter` is a third list, used only by `publish.mjs`. Those files are copied into the release's `vault/`
-folder (so a manual first download includes them) but **never written into `manifest.json`**. The updater therefore
-cannot install, overwrite, re-add or reset them — delete them whenever you like, and an update will never bring them back.
-They are also not allowed by `ZONES`, which is what keeps the guarantee honest.
+`rules.json → starter` is the third list, used only by `publish.mjs`. It is currently `**`: everything that is
+not `managed` or `seed` — examples, assets, plugins, themes, snippets, hotkeys and plugin settings —
+is copied into the release's `vault/` folder but **never written into `manifest.json`**. The updater therefore
+cannot install, overwrite, re-add or reset those files. Delete any of them whenever you like; an update will
+never bring them back. Your journal (`02 - Inkstone`) is excluded: dated pages are personal, and the Journals
+plugin creates them fresh.
+
+### Sanitizing the published copy
+
+`rules.json → sanitize` rewrites only the copy that goes into the repo. Your vault is never modified. It removes:
+
+- API keys, `userId` / keychain ids and absolute machine paths from plugin settings,
+- Note Mover history and Spaced Repetition schedules (they contain your note paths),
+- personal snippets from `appearance.json`, and
+- the `taskboneAPIkey` from Excalidraw.
+
+`publish.mjs` then refuses to publish if any key-like string or absolute home path survives in the packaged
+text files. The live vault keeps its keys and history, so your Copilot/Excalidraw setup keeps working.
 
 These limits are hard-coded in `kiomars.js` (the `ZONES` and `DENY` lists). A release cannot widen them, and `publish.mjs`
 refuses to publish anything the updater would refuse to install.
@@ -64,13 +79,17 @@ version of the others is saved in `Updates/<version>/` for you to merge by hand.
 
 1. Work in your vault as usual.
 2. Terminal, from anywhere:
-   `node "<vault>/07 - System/04 - Scripts/Reset/publish.mjs" <path-to-repo-folder> 0.2.0 --dry` — look, then run it without `--dry`.
-3. It prints the git commands. Commit, tag `v0.2.0`, push, then on GitHub: **Releases → Draft a new release → tag → Publish.**
-4. It also scans the files for secrets (calendar address, tokens, keys) and refuses to publish if it finds any.
+   `node "<vault>/07 - System/04 - Scripts/Reset/publish.mjs" <path-to-repo-folder> 0.3.0 --dry` — look, then run it without `--dry`.
+3. It prints the git commands. Commit, tag `v0.3.0`, push.
+4. Build the release zip from `<repo>/vault` with `vault/` at the zip root, attach it to the GitHub release,
+   and link `THIRD-PARTY.md` from the README.
+5. `publish.mjs` scans the **sanitized** copies for secrets and absolute home paths, and refuses to publish if any survive.
 
-## Later
+## Not shipped
 
-Parked decisions, **not shipped and not touched**: `06 - Assets` (placeholder images — check licences first),
-Excalidraw and Copilot folders, `.obsidian/*.json` (appearance, graph, plugin settings), `.copilot`, `.opencode`.
-Move a path out of `rules.json → later` and into `managed` (and allow it in `ZONES` in `kiomars.js`) only when you decide.
-Hotkeys and workspace layouts are already allowed, but only as `seed`: they install once and are never overwritten.
+`.trash`, `.copilot`, `.opencode` (and other tool caches), chat history, `Reset/Backups`, `Reset/Updates`,
+`Reset/state.json`, the `dev/` tests, `**/User/**` and `User.css`, and the calendar/budget/board
+`*-data.json` files. These are personal or operational. The apps create their data files on first use.
+
+Hotkeys and workspace layouts are `seed`: installed once, never overwritten. Plugin settings and themes are
+`starter`: included in the first download, then left entirely to you.

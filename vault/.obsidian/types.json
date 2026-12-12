@@ -1,0 +1,18 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "categories": "multitext",
+    "Domain": "multitext",
+    "author": "text",
+    "genre": "multitext",
+    "Themes": "multitext",
+    "pages": "number",
+    "year": "number",
+    "rating": "text",
+    "Creation-year": "number",
+    "C": "number",
+    "Lecture-Number": "number"
+  }
+}

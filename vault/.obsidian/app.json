@@ -1,0 +1,12 @@
+{
+  "promptDelete": false,
+  "alwaysUpdateLinks": true,
+  "readableLineLength": true,
+  "showInlineTitle": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "00",
+  "attachmentFolderPath": "07 - System/07 - Attachments",
+  "vimMode": false,
+  "trashOption": "local",
+  "showLineNumber": false
+}

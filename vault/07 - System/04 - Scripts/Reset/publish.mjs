@@ -5,6 +5,11 @@
 // Your vault is the source of truth. This copies the shipped parts of the vault (see rules.json) into
 // <repo-folder>/vault/ — an exact mirror, same paths — then writes <repo-folder>/manifest.json
 // (file list + SHA-256). Then you commit, tag and publish a GitHub release.
+//
+//   managed  updated on every update (with a backup if you edited the file)
+//   seed     installed once, never overwritten
+//   starter  first download only — in the mirror, never in manifest.json
+//   sanitize redacts only the PUBLISHED copy (keys, history); your vault is never modified
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
@@ -30,37 +35,78 @@ const rx = (g) => new RegExp("^" + g.replace(/[.+^${}()|[\]\\]/g, "\\$&")
   .replace(/\*\*\//g, "\u0001").replace(/\*\*/g, "\u0002").replace(/\*/g, "[^/]*")      // placeholders first, so the * inside .* is not rewritten again
   .replace(/\u0001/g, "(?:.*/)?").replace(/\u0002/g, ".*") + "$", "u");
 const any = (list) => { const r = list.map(rx); return (p) => r.some((x) => x.test(p)); };
-const isExcluded = any(RULES.exclude || []), isSeed = any(RULES.seed || []), isStarter = any(RULES.starter || []);
-const staticPrefix = (g) => { const segs = g.split("/"), out = []; for (const s of segs) { if (/[*]/.test(s)) break; out.push(s); } return out.join("/"); };
-const walk = (abs) => { if (!fs.existsSync(abs)) return []; const st = fs.statSync(abs); if (st.isFile()) return [abs]; return fs.readdirSync(abs, { withFileTypes: true }).flatMap((e) => e.name === ".git" ? [] : walk(path.join(abs, e.name))); };
+const isExcluded = any(RULES.exclude || []), isSeed = any(RULES.seed || []), isManaged = any(RULES.managed || []), isStarter = any(RULES.starter || []);
+const walk = (abs) => {
+  if (!fs.existsSync(abs)) return [];
+  const st = fs.lstatSync(abs);
+  if (st.isSymbolicLink()) return [];                    // never follow a link out of the vault
+  if (st.isFile()) return [abs];
+  return fs.readdirSync(abs, { withFileTypes: true }).flatMap((e) => e.name === ".git" ? [] : walk(path.join(abs, e.name)));
+};
 const rel = (abs) => path.relative(VAULT, abs).split(path.sep).join("/");
 
-/* 1. what the rules select */
+/* 1. what the rules select — seed beats managed beats starter, and exclude beats both */
 const chosen = new Map();
-for (const g of [...RULES.managed, ...(RULES.seed || []), ...(RULES.starter || [])]) {
-  const match = rx(g);
-  for (const f of walk(path.join(VAULT, staticPrefix(g)))) {
-    const p = rel(f);
-    if (match.test(p) && !(isExcluded(p) && !isSeed(p))) chosen.set(p, isSeed(p) ? "seed" : isStarter(p) ? "starter" : "managed");
-  }
+for (const f of walk(VAULT)) {
+  const p = rel(f);
+  if (isSeed(p)) chosen.set(p, "seed");
+  else if (isExcluded(p)) continue;
+  else if (isManaged(p)) chosen.set(p, "managed");
+  else if (isStarter(p)) chosen.set(p, "starter");
 }
 if (!chosen.size) die("No files matched rules.json — is this the right vault?");
 
-/* 2. nothing may ship that the updater itself would refuse to install.
+/* 2. redact the published copies only. Your vault is the source of truth and is never edited. */
+const sanitizers = Object.entries(RULES.sanitize || {}).map(([g, spec]) => [rx(g), spec]);
+const dropAt = (o, d) => {
+  const ks = d.split("."), last = ks.pop();
+  const t = ks.reduce((x, k) => (x && typeof x === "object" ? x[k] : undefined), o);
+  if (t && typeof t === "object") delete t[last];
+};
+const setAt = (o, d, v) => {
+  const ks = d.split("."), last = ks.pop();
+  let t = o;
+  for (const k of ks) { if (!t[k] || typeof t[k] !== "object") t[k] = {}; t = t[k]; }
+  t[last] = v;
+};
+const sanitize = (p, buf) => {
+  const hit = sanitizers.find(([r]) => r.test(p));
+  if (!hit) return buf;
+  let o;
+  try { o = JSON.parse(buf.toString("utf8")); } catch { die(`sanitize: ${p} is not valid JSON`); }
+  const spec = hit[1];
+  for (const d of spec.drop || []) dropAt(o, d);
+  for (const d of spec.empty || []) setAt(o, d, "");
+  for (const [d, v] of Object.entries(spec.set || {})) setAt(o, d, v);
+  return Buffer.from(JSON.stringify(o, null, 2) + "\n");
+};
+const buffers = new Map();
+for (const p of chosen.keys()) buffers.set(p, sanitize(p, fs.readFileSync(path.join(VAULT, p))));
+
+/* 3. nothing may ship that the updater itself would refuse to install.
       `starter` files are the exception: they go into the first download and the mirror,
       but never into manifest.json, so the updater can never install or touch them. */
 const refused = [...chosen.entries()].filter(([p, policy]) => policy !== "starter" && !ENGINE.isAllowed(p)).map(([p]) => p);
 if (refused.length) die("rules.json selects files the updater is not allowed to install (fix rules.json or move the files):\n  " + refused.join("\n  "));
 
-/* 3. never publish secrets */
+/* 4. never publish secrets — checked on the redacted copies, not on your vault */
 const SECRETS = [[/calendar\.google\.com\/calendar\/ical\//, "private Google Calendar address"], [/ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}/, "GitHub token"], [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, "private key"], [/AIza[0-9A-Za-z_-]{30,}/, "Google API key"], [/\bsk-[A-Za-z0-9_-]{20,}/, "API key (sk-…)"], [/xox[baprs]-[A-Za-z0-9-]{10,}/, "Slack token"]];
+const TEXT = /\.(json|md|base|txt|ya?ml)$/i, CODE = /\.(js|css|html)$/i;
 const leaks = [];
-for (const p of chosen.keys()) { const t = fs.readFileSync(path.join(VAULT, p), "utf8"); for (const [r, what] of SECRETS) if (r.test(t)) leaks.push(`${p}  →  ${what}`); }
+for (const [p, buf] of buffers) {
+  const t = buf.toString("utf8");
+  if (TEXT.test(p)) {
+    for (const [r, what] of SECRETS) if (r.test(t)) leaks.push(`${p}  →  ${what}`);
+    if (t.includes("/home/")) leaks.push(`${p}  →  absolute home path`);
+  } else if (CODE.test(p) && /calendar\.google\.com\/calendar\/ical\//.test(t)) {
+    leaks.push(`${p}  →  private Google Calendar address`);
+  }
+}
 if (leaks.length) die("Possible secrets found — nothing was published:\n  " + leaks.join("\n  "));
 
-/* 4. mirror + manifest */
+/* 5. mirror + manifest */
 const files = [...chosen.entries()].filter(([, policy]) => policy !== "starter").sort((a, b) => a[0].localeCompare(b[0])).map(([p, policy]) => {
-  const buf = fs.readFileSync(path.join(VAULT, p));
+  const buf = buffers.get(p);
   const e = { path: p, src: "vault/" + p, policy, sha256: crypto.createHash("sha256").update(buf).digest("hex") };
   if (p === "07 - System/04 - Scripts/Reset/Kiomars Config.md") e.id = "config";
   return e;
@@ -71,11 +117,12 @@ const manifest = { name: "Kiomars Vault", schema: 2, version, minScript: RULES.m
 
 console.log(`\nVault:    ${VAULT}\nRepo:     ${REPO}\nVersion:  ${version}${DRY ? "   (dry run — nothing written)" : ""}\n`);
 const count = (k) => [...chosen.values()].filter((v) => v === k).length;
-console.log(`  ${chosen.size} files  (${count("managed")} managed, ${count("seed")} seed, ${count("starter")} starter, first download only)   ${stale.length} stale file(s) removed from the mirror`);
+const cleaned = [...chosen.keys()].filter((p) => sanitizers.some(([r]) => r.test(p))).length;
+console.log(`  ${chosen.size} files  (${count("managed")} managed, ${count("seed")} seed, ${count("starter")} starter, first download only)   ${cleaned} sanitized   ${stale.length} stale file(s) removed from the mirror`);
 if (DRY) { for (const [p, policy] of [...chosen.entries()].sort((a, b) => a[0].localeCompare(b[0]))) console.log(`  ${policy.padEnd(8)} ${p}`); process.exit(0); }
 
 for (const p of stale) fs.rmSync(path.join(mirror, p));
-for (const p of chosen.keys()) { const to = path.join(mirror, p); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(VAULT, p), to); }
+for (const [p, buf] of buffers) { const to = path.join(mirror, p); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, buf); }
 fs.mkdirSync(REPO, { recursive: true });
 fs.writeFileSync(path.join(REPO, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 console.log(`\n✓ Done. Next:\n    cd "${REPO}"\n    git add -A && git commit -m "v${version}" && git tag v${version} && git push && git push --tags\n  then on GitHub: Releases → Draft a new release → choose tag v${version} → Publish.\n`);

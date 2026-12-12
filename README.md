@@ -128,31 +128,37 @@ The vault can update itself.
 2. Choose **Check for updates**, **Reset vault config**, **Restore system files**,
    **Restore from a backup**, or **Status**.
 
-Your own notes, your Orbit folder, your journal, your calendar/budget/board data are
-**never** touched by an update. If you edited a shipped file, the update asks before
-replacing it and keeps a backup.
+Your own notes, your Orbit folder, your journal, your plugin settings, your
+calendar/budget/board data and the bundled theme are **never** touched by an update.
+If you edited a shipped file, the update asks before replacing it and keeps a backup.
 
 ---
 
 ## Requirements
 
 - **Obsidian 1.9 or newer** (Bases support).
-- Community plugins (install from *Settings → Community plugins*):
-  - **Required:** QuickAdd, Templater, Dataview, Excalidraw, Copilot
-  - **Recommended:** Meta Bind, Charts, Spaced Repetition, LaTeX Suite,
-    Advanced Multi Column, Note Mover Shortcut, Attachment Management
-- Enable the `Kiomars-*.css` snippets in *Settings → Appearance → CSS snippets*.
-- The **OLED.Black** theme is what I use; the vault also works without it.
-- A starter `workspace.json` and hotkeys are included. They install once and are **never overwritten** — change them freely.
+- That is the only thing to install. The release ships the community plugins, their
+  settings, the **OLED.Black** theme and the `Kiomars-*.css` snippets.
+- The vault is tuned for **JetBrains Mono**; any monospace font works.
+
+Bundled plugins and versions are listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
 
 ## Install
 
-1. Install Obsidian and create a new vault.
-2. Copy the **contents of the release's `vault/` folder** into your vault root.
-3. Install the plugins above and enable the CSS snippets.
-4. Create the QuickAdd macro: *Manage macros → New macro → Add user script* →
-   `07 - System/04 - Scripts/Reset/kiomars.js`, then add it as a command.
-5. Open **Kiomars Board** and follow **Example - Guide Matrix** (linked at the top of the Board).
+1. Download the release zip and extract it.
+2. Copy the **contents of the `vault/` folder** into your vault root. This includes
+   `.obsidian`, so the plugins, theme, snippets and settings come with it.
+3. Open the vault, go to *Settings → Community plugins*, and turn off **Restricted mode**
+   (trust the vault). The plugins are already listed and enabled.
+4. `Ctrl + P` → **QuickAdd** → **Kiomars** → *Check for updates*. The macro is
+   preconfigured; if it is ever missing, add it from
+   `07 - System/04 - Scripts/Reset/kiomars.js` under *Manage macros*.
+5. Open **Kiomars Board** and follow **02.Example - Guide Matrix**.
+
+The bundled plugin settings, theme, snippets, hotkeys and workspace are a
+**first-download snapshot**: they are installed once and never overwritten by an update.
+Your own plugin configuration always wins. API keys and personal history are stripped
+from the release copy, so connect your own keys after installing.
 
 ---
 

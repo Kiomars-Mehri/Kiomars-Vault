@@ -1,0 +1,134 @@
+{
+  "settings": {
+    "triggers": {
+      "enablePeriodicMovement": false,
+      "periodicMovementInterval": 5,
+      "enableOnEditTrigger": true
+    },
+    "filters": {
+      "filter": [
+        {
+          "value": "path: 07 - System/08 - Excalidraw"
+        },
+        {
+          "value": "path: 07 - System/01 - Templates"
+        },
+        {
+          "value": ""
+        }
+      ]
+    },
+    "rulesV2": [
+      {
+        "name": "Knowledge ",
+        "destination": "01 - Knowledge",
+        "aggregation": "all",
+        "triggers": [
+          {
+            "criteriaType": "properties",
+            "operator": "contains",
+            "value": "Knowledge",
+            "propertyName": "Type",
+            "propertyType": "text"
+          }
+        ],
+        "active": true
+      },
+      {
+        "name": "Orbit",
+        "destination": "03 - Orbit",
+        "aggregation": "all",
+        "triggers": [
+          {
+            "criteriaType": "properties",
+            "operator": "contains",
+            "value": "Orbit",
+            "propertyName": "Type",
+            "propertyType": "text"
+          }
+        ],
+        "active": true
+      },
+      {
+        "name": "Matrix",
+        "destination": "04 - Matrix",
+        "aggregation": "all",
+        "triggers": [
+          {
+            "criteriaType": "properties",
+            "operator": "contains",
+            "value": "Matrix",
+            "propertyName": "Type",
+            "propertyType": "text"
+          }
+        ],
+        "active": true
+      },
+      {
+        "name": "References",
+        "destination": "06 - References",
+        "aggregation": "all",
+        "triggers": [
+          {
+            "criteriaType": "properties",
+            "operator": "contains",
+            "value": "Reference",
+            "propertyName": "Type",
+            "propertyType": "text"
+          }
+        ],
+        "active": true
+      },
+      {
+        "name": "Academic",
+        "destination": "05 - Academic",
+        "aggregation": "all",
+        "triggers": [
+          {
+            "criteriaType": "properties",
+            "operator": "contains",
+            "value": "Academic",
+            "propertyName": "Type",
+            "propertyType": "text"
+          }
+        ],
+        "active": true
+      },
+      {
+        "name": "New Rule",
+        "destination": "07 - System/02 - Bases",
+        "aggregation": "all",
+        "triggers": [
+          {
+            "criteriaType": "extension",
+            "operator": "contains",
+            "value": "base"
+          }
+        ],
+        "active": true
+      }
+    ],
+    "retentionPolicy": {
+      "value": 30,
+      "unit": "days"
+    },
+    "enableRuleEvaluationCache": true,
+    "enableVaultIndexCache": true,
+    "enablePerformanceDebug": false,
+    "createMissingDestinationFolders": true,
+    "showReleaseNotesOnUpdate": true,
+    "attachments": {
+      "moveWithNote": false,
+      "skipSharedAttachments": true,
+      "deleteEmptyAssetFolders": false
+    },
+    "conflictResolution": {
+      "strategy": "skip"
+    }
+  },
+  "conflictSkipCache": {
+    "entries": []
+  },
+  "lastSeenVersion": "1.3.1",
+  "schemaVersion": 1
+}

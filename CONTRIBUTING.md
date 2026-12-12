@@ -37,14 +37,24 @@ vault/                          ← the shipped part of the vault
 │   ├── 02 - Bases/
 │   ├── 04 - Scripts/
 │   └── 05 - Prompts/
-└── .obsidian/snippets/
+└── .obsidian/
+    ├── plugins/                ← plugins + their settings
+    ├── themes/                 ← OLED.Black
+    ├── snippets/               ← Kiomars-*.css
+    └── appearance.json, community-plugins.json, …
 manifest.json                   ← file list + hashes (written by publish.mjs)
+THIRD-PARTY.md                  ← plugin and theme credits
 ```
 
 **Please don't change `manifest.json` by hand.** It is generated and hash-checked.
 
-Your **own notes never ship** — `00`, `01`, `02`, `03`, `05`, `06`, `99`, `User/` folders,
-calendar/budget/board data files, plugins and themes are all excluded on purpose.
+Your **own notes never ship**: journal entries, Orbit projects, `05`/`06` notes and the
+calendar/budget/board `*-data.json` files are excluded on purpose. `00`, `01` and `99` contain
+starter examples only.
+
+The `.obsidian` setup is a **first-download snapshot**: plugins, theme, snippets and settings
+are included so a new vault works immediately, but an update never installs or overwrites them.
+`publish.mjs` strips API keys, machine paths and personal history from that published copy.
 
 ---
 

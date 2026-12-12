@@ -1,0 +1,51 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "[\"domain\":♣Mind]",
+      "color": {
+        "a": 1,
+        "rgb": 16711680
+      }
+    },
+    {
+      "query": "[\"domain:♠Body]",
+      "color": {
+        "a": 1,
+        "rgb": 16765818
+      }
+    },
+    {
+      "query": "[\"domain\":♦Future]",
+      "color": {
+        "a": 1,
+        "rgb": 12058368
+      }
+    },
+    {
+      "query": "[\"domain\":♥Relationships]",
+      "color": {
+        "a": 1,
+        "rgb": 13311
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.41198675951590646,
+  "close": true
+}

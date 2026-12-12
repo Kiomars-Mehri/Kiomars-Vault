@@ -1,7 +1,7 @@
 {
   "name": "Kiomars Vault",
   "schema": 2,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "minScript": "0.2.0",
   "files": [
     {
@@ -68,7 +68,7 @@
       "path": ".obsidian/workspace.json",
       "src": "vault/.obsidian/workspace.json",
       "policy": "seed",
-      "sha256": "26b2a6018004d448c296bf064c8cc499f524810995ff7b032e34fa91398fecdf"
+      "sha256": "d99d248a6b62e864001904314b371de09ed10cbccd20eb8ff16c7450bea7cae6"
     },
     {
       "path": "04 - Matrix/00.Board Matrix.md",
@@ -369,19 +369,19 @@
       "path": "07 - System/04 - Scripts/Reset/publish.mjs",
       "src": "vault/07 - System/04 - Scripts/Reset/publish.mjs",
       "policy": "managed",
-      "sha256": "506ea0dd3a5d6855317a7d28bdc4390b29ce95bf344068d88a6c4af7c81ab55d"
+      "sha256": "cd0d967e87d20067581a2d7740cd2e248ad94276cf59c8f1fb64cbcb370aefe9"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/README.md",
       "src": "vault/07 - System/04 - Scripts/Reset/README.md",
       "policy": "managed",
-      "sha256": "28eddd70d224df6ebc54f95b068e603d477978412c5708abe6d64ceb1252c499"
+      "sha256": "28329d720657753a10c20e323ffcd221e4bc45dbc13f6aec4f08f66b99a07753"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/rules.json",
       "src": "vault/07 - System/04 - Scripts/Reset/rules.json",
       "policy": "managed",
-      "sha256": "43ffceadc8cb8a32792e5e3bc65a8a8bfc2799eed797fa6d8b13385f75deeaff"
+      "sha256": "3c4cdf2cea9432a68c4e6fef10b000da8d362c453c0adfa8216df3e6c70652be"
     },
     {
       "path": "07 - System/04 - Scripts/SaveActivity.js",

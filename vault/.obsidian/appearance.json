@@ -1,0 +1,22 @@
+{
+  "cssTheme": "OLED.Black",
+  "theme": "obsidian",
+  "accentColor": "#285acc",
+  "interfaceFontFamily": "JetBrains Mono",
+  "textFontFamily": "JetBrains Mono",
+  "monospaceFontFamily": "JetBrains Mono",
+  "enabledCssSnippets": [
+    "Kiomars-Board",
+    "Kiomars-Folder-Map",
+    "Kiomars-Graphview",
+    "Kiomars-Image and Heading Centering",
+    "Kiomars-Journal styling",
+    "Kiomars-Minimal-Properties",
+    "Kiomars-Notebook",
+    "Kiomars-Notes",
+    "Kiomars-Weather Journal"
+  ],
+  "showViewHeader": true,
+  "showRibbon": true,
+  "nativeMenus": false
+}
