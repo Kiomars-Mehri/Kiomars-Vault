@@ -1,7 +1,7 @@
 {
   "name": "Kiomars Vault",
   "schema": 2,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "minScript": "0.2.0",
   "files": [
     {
@@ -68,7 +68,7 @@
       "path": ".obsidian/workspace.json",
       "src": "vault/.obsidian/workspace.json",
       "policy": "seed",
-      "sha256": "d99d248a6b62e864001904314b371de09ed10cbccd20eb8ff16c7450bea7cae6"
+      "sha256": "3fcf6832ad0bdf9e7ca036a31abd89c925431ca770c9eccd69977d1080cfa56d"
     },
     {
       "path": "04 - Matrix/00.Board Matrix.md",
@@ -363,7 +363,7 @@
       "path": "07 - System/04 - Scripts/Reset/kiomars.js",
       "src": "vault/07 - System/04 - Scripts/Reset/kiomars.js",
       "policy": "managed",
-      "sha256": "8cacef82077bff63e003235a49e7d7cc21b999ca75778febc07b727cfd242134"
+      "sha256": "aa9f79d8912378b14e1c636564e0a46ed796274ae2418c4aa7ea56fbec5adb69"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/publish.mjs",

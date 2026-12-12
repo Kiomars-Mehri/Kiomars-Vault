@@ -126,8 +126,8 @@ module.exports = async (params) => {
   const saveState = (s) => writeJSON(STATE_PATH, s);
   async function firstRun() {
     const repo = ((await qa.inputPrompt("GitHub repository (owner/name)", DEFAULT_REPO, DEFAULT_REPO)) || "").trim();
-    if (!okRepo(repo) || repo === DEFAULT_REPO) {
-      await qa.infoDialog("Kiomars", "Enter the repository as owner/name, for example  octocat/kiomars-vault.\n\n(To skip this question, set DEFAULT_REPO at the top of kiomars.js.)");
+    if (!okRepo(repo)) {
+      await qa.infoDialog("Kiomars", "Enter the repository as owner/name, for example  octocat/kiomars-vault.\n\nThe default is " + DEFAULT_REPO + " — press OK to use it.");
       return null;
     }
     return {repo, version: null, tag: null, files: {}, migrations: [], lastCheck: null, selfUpdate: true};
