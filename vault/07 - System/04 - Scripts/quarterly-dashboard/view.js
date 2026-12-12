@@ -1,7 +1,7 @@
-// KIOMARS charts — one script for weekly, monthly AND quarterly notes.
+// KIOMARS charts — one script for weekly, monthly, quarterly AND yearly notes.
 // Weekly note named YYYY-Www, quarterly note YYYY-Q# (e.g. 2026-Q4),
-// monthly note YYYY-MM… (e.g. 2026-10 or 2026-10-October):
-//   await dv.view("<folder of this file>", { chart: "sleep" });   // "sleep" | "habits" | "activity" | "wheel" | "habit-heat" | "project-heat"
+// monthly note YYYY-MM… (e.g. 2026-10 or 2026-10-October), yearly note YYYY (e.g. 2026):
+//   await dv.view("<folder of this file>", { chart: "sleep" });   // "sleep" | "habits" | "activity" | "wheel" | "habit-heat" | "project-heat" | "months"
 
 const CONFIG = {
   dailyBase: "02 - Inkstone/01 - Daily",   // then /YYYY/ then /MM-MMMM/ (matched by the MM prefix)
@@ -109,6 +109,14 @@ function monthRange(src) {
   return { start, end: start.clone().endOf("month").startOf("day") };
 }
 
+// Yearly notes: filename (or `year:` property) like 2026
+function yearRange(src) {
+  const m = /^(\d{4})$/.exec(String(src));
+  if (!m) return null;
+  const start = moment([+m[1], 0, 1]).startOf("day");
+  return { start, end: start.clone().endOf("year").startOf("day"), y: +m[1] };
+}
+
 const FIELD = /\[([A-Za-z][\w-]*)::\s*((?:\[\[[^\]]*\]\]|[^\]])*)\]/g;
 const WIKILINK = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/;
 
@@ -168,23 +176,25 @@ const wsOverride = fmCur["week-start"] ? moment(String(fmCur["week-start"]), "YY
 if (wsOverride && wsOverride.isValid()) range = { start: wsOverride.startOf("day"), end: wsOverride.clone().add(6, "days") };
 else if (/^\d{4}-W\d{1,2}$/.test(nm)) range = weekRange(nm);
 else if (/^\d{4}-Q[1-4]/i.test(String(fmCur.quarter || nm))) { period = "quarter"; range = quarterRange(fmCur.quarter || nm); }
+else if (/^\d{4}$/.test(String(fmCur.year || nm))) { period = "year"; range = yearRange(fmCur.year || nm); }
 else { period = "month"; range = monthRange(fmCur.month ? fmCur.month : nm); }
 if (!range) {
-  await dv.paragraph(`⚠️ “${nm}” is not a usable name. Weekly notes: \`2026-W43\` (or a \`week-start: YYYY-MM-DD\` property). Quarterly notes: \`2026-Q4\`. Monthly notes: start the name with \`YYYY-MM\` (or add a \`month: 2026-10\` property).`);
+  await dv.paragraph(`⚠️ “${nm}” is not a usable name. Weekly notes: \`2026-W43\` (or a \`week-start: YYYY-MM-DD\` property). Quarterly notes: \`2026-Q4\`. Monthly notes: start the name with \`YYYY-MM\` (or add a \`month: 2026-10\` property). Yearly notes: \`2026\` (or add a \`year: 2026\` property).`);
   return;
 }
 const { start, end } = range;
 const nDays = end.diff(start, "days") + 1;
-const rangeText = period === "month" ? `${start.format("MMMM YYYY")} · ${nDays} days`
+const rangeText = period === "year" ? `${start.format("YYYY")} · ${nDays} days`
+  : period === "month" ? `${start.format("MMMM YYYY")} · ${nDays} days`
   : period === "quarter" ? `Q${range.q} ${range.y} · ${start.format("D MMM")} → ${end.format("D MMM")} · ${nDays} days`
   : `${start.format("ddd D MMM")} → ${end.format("ddd D MMM YYYY")}`;
 
-const needActivities = kind === "activity" || kind === "wheel" || kind === "project-heat" || (input && input.returnModel);
+const needActivities = kind === "activity" || kind === "wheel" || kind === "project-heat" || kind === "months" || (input && input.returnModel);
 const days = [];
 for (let i = 0; i < nDays; i++) {
   const d = start.clone().add(i, "days");
   const file = findDaily(d);
-  const day = { ds: d.format("YYYY-MM-DD"), label: d.format(period === "month" ? "MM-DD" : "ddd MM-DD"), exists: !!file, path: file ? file.path : null, fm: {}, acts: [], badLines: 0 };
+  const day = { ds: d.format("YYYY-MM-DD"), label: d.format(period === "year" || period === "month" ? "MM-DD" : "ddd MM-DD"), exists: !!file, path: file ? file.path : null, fm: {}, acts: [], badLines: 0 };
   if (file) {
     day.fm = app.metadataCache.getFileCache(file)?.frontmatter || {};
     if (needActivities) {
@@ -424,6 +434,39 @@ try {
     note(el, names.map((d) => `${d} ${share(d)}%`).join(" · ") + " of tracked time");
   }
 
+  else if (kind === "months") {
+    const el = card("📊 Month by month", `${rangeText} · tracked time per month`);
+    if (period !== "year") return note(el, "This chart is for yearly notes.");
+    if (!acts.length) return note(el, "No activities recorded this year.");
+    const names = [...CONFIG.domains, ...(domainCounts[OTHER] ? [OTHER] : [])];
+    const byMonth = Array.from({ length: 12 }, () => Object.fromEntries(names.map((d) => [d, 0])));
+    for (const a of acts) {
+      const m = start.clone().add(a.di, "days").month();
+      if (byMonth[m][a.domain] !== undefined) byMonth[m][a.domain] += a.minutes;
+    }
+    const datasets = names.map((d) => ({
+      label: d,
+      data: byMonth.map((x) => +(x[d] / 60).toFixed(2)),
+      backgroundColor: DOMAIN_COLORS[d] + "cc",
+      borderColor: DOMAIN_COLORS[d],
+      borderWidth: 1,
+    }));
+    chartIn(el, {
+      type: "bar",
+      data: { labels: moment.monthsShort(), datasets },
+      options: {
+        plugins: { legend, tooltip: { callbacks: {
+          label: (c) => `${c.dataset.label}: ${fmtMin(c.parsed.y * 60)}`,
+        } } },
+        scales: {
+          x: { stacked: true, ticks: { color: TICK }, grid: { display: false } },
+          y: { stacked: true, beginAtZero: true, ticks: { color: TICK, callback: (v) => v + "h" }, grid: { color: GRID } },
+        },
+      },
+    });
+    note(el, `${(total / 60).toFixed(1)} h tracked across ${acts.length} ${acts.length === 1 ? "activity" : "activities"}.`);
+  }
+
   else if (kind === "habit-heat" || kind === "project-heat") {
     const habitMode = kind === "habit-heat";
     const el = card(habitMode ? "🔥 Habit heatmaps" : "🗺️ Project heatmaps",
@@ -474,7 +517,7 @@ try {
   }
 
   else {
-    await dv.paragraph("⚠️ Call this script with `{ chart: \"sleep\" }`, `{ chart: \"habits\" }` or `{ chart: \"activity\" }` or `{ chart: \"wheel\" }`.");
+    await dv.paragraph("⚠️ Call this script with `{ chart: \"sleep\" }`, `{ chart: \"habits\" }`, `{ chart: \"activity\" }`, `{ chart: \"wheel\" }`, `{ chart: \"habit-heat\" }`, `{ chart: \"project-heat\" }` or `{ chart: \"months\" }`.");
   }
 } catch (e) {
   console.error(e);

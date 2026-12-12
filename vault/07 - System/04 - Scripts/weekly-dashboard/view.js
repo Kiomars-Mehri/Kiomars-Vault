@@ -1,6 +1,6 @@
-w// KIOMARS weekly charts — one script, three charts.
+// KIOMARS weekly charts — one script, three charts.
 // In the weekly note (named YYYY-Www):
-//   await dv.view("07 - System/06 - Scripts/weekly-dashboard", { chart: "sleep" });    // or "habits" / "activity"
+//   await dv.view("07 - System/04 - Scripts/weekly-dashboard", { chart: "sleep" });    // or "habits" / "activity"
 
 const CONFIG = {
   dailyBase: "02 - Inkstone/01 - Daily",   // then /YYYY/ then /MM-MMMM/ (matched by the MM prefix)

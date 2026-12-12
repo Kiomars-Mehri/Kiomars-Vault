@@ -1,7 +1,7 @@
 {
   "name": "Kiomars Vault",
   "schema": 2,
-  "version": "0.3.1",
+  "version": "0.3.2",
   "minScript": "0.2.0",
   "files": [
     {
@@ -104,13 +104,13 @@
       "path": "07 - System/01 - Templates/Permanent/01.Daily.md",
       "src": "vault/07 - System/01 - Templates/Permanent/01.Daily.md",
       "policy": "managed",
-      "sha256": "3cb6acd466598ad81b7d82ea327ee8893d68c7dec7ca04e98b7176345fc15d4b"
+      "sha256": "0b6660946237a3261a4a80fba79b4dfb9c9a43839ce114832be7ee963d08603b"
     },
     {
       "path": "07 - System/01 - Templates/Permanent/02.Weekly.md",
       "src": "vault/07 - System/01 - Templates/Permanent/02.Weekly.md",
       "policy": "managed",
-      "sha256": "42637ce74fd227cbcea1a7f19e850a3181086bc3976df64ada2f82ea76f5dfe8"
+      "sha256": "037b3a5d8f0bdcfbab5f4348e217049d6a43b8f34a24ab1f3fcd22fb15fa2360"
     },
     {
       "path": "07 - System/01 - Templates/Permanent/03.Monthly.md",
@@ -128,7 +128,7 @@
       "path": "07 - System/01 - Templates/Permanent/05.Yearly.md",
       "src": "vault/07 - System/01 - Templates/Permanent/05.Yearly.md",
       "policy": "managed",
-      "sha256": "0a27a4b443930a35d8cdc2aecff7f7e124d2f81885adc4a8adb4ed2f9bd8f46a"
+      "sha256": "b9627efb3ba752ba40ae8bbd54c7e51868ef99624ae9de78550dae05d8b0f94e"
     },
     {
       "path": "07 - System/01 - Templates/Permanent/Knowledge Template.md",
@@ -350,7 +350,7 @@
       "path": "07 - System/04 - Scripts/quarterly-dashboard/view.js",
       "src": "vault/07 - System/04 - Scripts/quarterly-dashboard/view.js",
       "policy": "managed",
-      "sha256": "171a280928607548950a958b8451f4e69a7d3b2c43f986d246ac536cbb13ef64"
+      "sha256": "4c33f7ffab71884c5d5c0a8016a2687e853222bdfcbb7b37856ce7fa0eb44f97"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/Kiomars Config.md",
@@ -399,7 +399,13 @@
       "path": "07 - System/04 - Scripts/weekly-dashboard/view.js",
       "src": "vault/07 - System/04 - Scripts/weekly-dashboard/view.js",
       "policy": "managed",
-      "sha256": "b98dd7b26abcb6444c73aa9bc94d9825c774ee23c0e0e463f3b1ecf140b7844f"
+      "sha256": "03104f5f5949cd5455bd4a27b06652b122eedd5243545763ce9f3792b88a04e2"
+    },
+    {
+      "path": "07 - System/04 - Scripts/yearly-dashboard/view.js",
+      "src": "vault/07 - System/04 - Scripts/yearly-dashboard/view.js",
+      "policy": "managed",
+      "sha256": "d9f990377a209e5c105613f3bfc10d896d786512222a2507787fc60f822313c2"
     },
     {
       "path": "07 - System/05 - Prompts/AI Usage Gatekeeper.md",
