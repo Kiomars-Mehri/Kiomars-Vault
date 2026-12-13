@@ -110,8 +110,15 @@ version of the others is saved in `Updates/<version>/` for you to merge by hand.
 `rules.json → directories` names the folders that must be present even when empty and even if they are missing from the
 source (attachments, `User` folders, Charts). On top of that, every empty folder in the vault is kept automatically —
 so a folder you create today ships in the next release — while tool caches (`.trash`, `.copilot`, `07 - System/copilot`,
-`Reset/Backups`, `Reset/Updates`, `dev/`) are skipped. `publish.mjs` keeps them in git with a `.gitkeep` marker;
-`pack.mjs` writes the folder entries and leaves the markers out of the zip, so nobody sees them after unzipping.
+`Reset/Backups`, `Reset/Updates`, `dev/`) are skipped. `publish.mjs` keeps them in git with a `.gitkeep` marker and writes
+the same list into `manifest.json → directories`; `pack.mjs` writes the folder entries and leaves the markers out of the
+zip, so nobody sees them after unzipping.
+
+The updater creates any missing folder from `manifest.json → directories`. Creating an empty folder never writes a file
+inside it, so the hard rules stay intact: the updater can bring back `07 - System/07 - Attachments/IMG` or a `User`
+folder, but still never writes into `07 - Attachments` or `User`. Unsafe entries (absolute paths, `..`, hidden tool
+folders) are ignored. Missing folders are also restored on a same-version run, so a vault that already updated can catch
+up without waiting for the next release.
 
 ## Not shipped
 

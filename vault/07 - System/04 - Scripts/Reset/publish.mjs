@@ -164,10 +164,13 @@ const extraList = [...extras.entries()].sort((a, b) => a[0].localeCompare(b[0]))
   const buf = buffers.get(p);
   return { path: p, src: "vault/" + p, action, sha256: crypto.createHash("sha256").update(buf).digest("hex") };
 });
+/* empty leaf folders: the zip carries them as entries, and the manifest carries them so an UPDATE
+   can recreate a missing one too. Top-level, so older updaters simply ignore it. */
+const folderList = [...keeps].filter(cleanDir).sort();
 const mirror = path.join(REPO, "vault");
 const keepsAt = new Set(keeps.map((d) => d + "/.gitkeep"));
 const stale = fs.existsSync(mirror) ? walk(mirror).map((f) => path.relative(mirror, f).split(path.sep).join("/")).filter((p) => !chosen.has(p) && !extras.has(p) && !keepsAt.has(p)) : [];
-const manifest = { name: "Kiomars Vault", schema: 2, version, minScript: RULES.minScript || "0.2.0", files, ...(extraList.length ? { extras: extraList } : {}), migrations: RULES.migrations || [] };
+const manifest = { name: "Kiomars Vault", schema: 2, version, minScript: RULES.minScript || "0.2.0", files, ...(extraList.length ? { extras: extraList } : {}), ...(folderList.length ? { directories: folderList } : {}), migrations: RULES.migrations || [] };
 
 console.log(`\nVault:    ${VAULT}\nRepo:     ${REPO}\nVersion:  ${version}${DRY ? "   (dry run — nothing written)" : ""}\n`);
 const count = (k) => [...chosen.values()].filter((v) => v === k).length;

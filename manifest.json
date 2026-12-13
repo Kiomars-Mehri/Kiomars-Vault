@@ -1,7 +1,7 @@
 {
   "name": "Kiomars Vault",
   "schema": 2,
-  "version": "0.3.4",
+  "version": "0.3.5",
   "minScript": "0.2.0",
   "files": [
     {
@@ -375,7 +375,7 @@
       "path": "07 - System/04 - Scripts/Reset/kiomars.js",
       "src": "vault/07 - System/04 - Scripts/Reset/kiomars.js",
       "policy": "managed",
-      "sha256": "153361a4f8c5cd0b9a08fda30d855fac1215a24f444ae7b9823f04e123534d8b"
+      "sha256": "3368670378c6867a23fd05f6264ebca8892bd6642b7c51c8d7ac093de4ce4b91"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/pack.mjs",
@@ -387,13 +387,13 @@
       "path": "07 - System/04 - Scripts/Reset/publish.mjs",
       "src": "vault/07 - System/04 - Scripts/Reset/publish.mjs",
       "policy": "managed",
-      "sha256": "f9ea934f1c626453ccf203dc948961a18abe7eb5ab056338c04e811806b5dfdc"
+      "sha256": "6aa19b0bf98391bdabbce4215b53a207eda2831e237f8294882348392dc3e1cb"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/README.md",
       "src": "vault/07 - System/04 - Scripts/Reset/README.md",
       "policy": "managed",
-      "sha256": "c6c4516cca5ff6538ac49837c15a719fe1776560624d4586993a7b184ee33691"
+      "sha256": "e095b57e52b26e0e51192323d39ecc2cb95455bfdc1e382be2ada2ea97d32e9f"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/rules.json",
@@ -919,6 +919,20 @@
       "action": "install",
       "sha256": "f27aedfbb267a6aead41617709b79d9f693cb69660a1bcbde4983ab6f047033d"
     }
+  ],
+  "directories": [
+    "02 - Inkstone/01 - Daily/2026/12-December",
+    "02 - Inkstone/04 - Quarterly/2026",
+    "07 - System/01 - Templates/User",
+    "07 - System/03 - Charts",
+    "07 - System/04 - Scripts/User",
+    "07 - System/05 - Prompts/User",
+    "07 - System/06 - Assets/Later",
+    "07 - System/07 - Attachments/Audio",
+    "07 - System/07 - Attachments/IMG",
+    "07 - System/07 - Attachments/PDF",
+    "07 - System/07 - Attachments/Video",
+    "07 - System/07 - Attachments/Webp (NoteBook)"
   ],
   "migrations": []
 }

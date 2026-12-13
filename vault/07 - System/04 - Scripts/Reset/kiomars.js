@@ -16,7 +16,9 @@
      07 - System / 01 - Templates (Permanent, Usable) · 02 - Bases (the 4 matrix bases) ·
      03 - Charts · 04 - Scripts · 05 - Prompts (root files) · .obsidian/snippets (*.css) ·
      .obsidian/hotkeys.json and workspace(s).json (seeded once, then never overwritten) ·
-     bundled plugins and the core/community plugin switches, through the manifest's `extras` list
+     bundled plugins and the core/community plugin switches, through the manifest's `extras` list ·
+     the missing empty folders listed in the manifest's `directories` list (creating a folder never
+     writes a file inside it)
    Extras are additive only: a plugin file is written only when it is missing (your installed
    version and its settings are never overwritten), a core switch is only turned ON (never off),
    and a community plugin is only enabled when it is being installed for the first time.
@@ -88,6 +90,12 @@ function isExtraAllowed(p) {
   if (segs.some((s) => s.toLowerCase() === "user")) return false;
   return segs[0] === ".obsidian" && EXTRA_ZONES.some((re) => re.test(p));
 }
+/* An empty folder is safe to create anywhere as long as it is a normal, visible, relative path.
+   Directory creation never writes a file, so the hard file rules above stay exactly as they are. */
+function cleanDir(d) {
+  return typeof d === "string" && d && !d.startsWith(".") && !d.startsWith("/") && !d.includes("\\") && !d.includes("\0")
+    && !d.split("/").some((s) => !s || s === "." || s === "..");
+}
 
 module.exports = async (params) => {
   const {app, quickAddApi: qa, obsidian} = params;
@@ -144,6 +152,8 @@ module.exports = async (params) => {
           throw new Error("The manifest has a malformed extra: " + JSON.stringify(e));
       }
     }
+    if (m.directories !== undefined && (!Array.isArray(m.directories) || m.directories.some((d) => typeof d !== "string")))
+      throw new Error("The manifest's directory list is malformed.");
     return m;
   }
 
@@ -201,6 +211,17 @@ module.exports = async (params) => {
     return {plan, refused};
   }
 
+  /* ------------------------- empty folders from the manifest ------------------------- */
+  async function buildDirPlan(manifest) {
+    const list = Array.isArray(manifest.directories) ? manifest.directories : [];
+    const plan = [];
+    for (const d of list) {
+      if (!cleanDir(d)) continue;                    // no absolute paths, no "..", no hidden tool folders
+      if (!(await ad.exists(d))) plan.push(d);       // a file with the same name is left alone
+    }
+    return plan;
+  }
+
   /* --------------------- extras: bundled plugins + switches --------------------- */
   const EXTRA_ACTIONS = new Set(["enable", "addIds", "install"]);
   async function buildExtrasPlan(repo, tag, manifest) {
@@ -246,8 +267,9 @@ module.exports = async (params) => {
     const extras = await buildExtrasPlan(state.repo, tag, manifest);
     const extrasToWrite = extras.filter((e) => e.action === "add" || e.action === "merge");
     const extraRefused = extras.filter((e) => e.action === "refused").map((e) => e.extra.path);
+    const folders = await buildDirPlan(manifest);
     const upToDate = state.version && cmp(manifest.version, state.version) <= 0;
-    if (upToDate && !extrasToWrite.length) {
+    if (upToDate && !extrasToWrite.length && !folders.length) {
       if (extraRefused.length) { await qa.infoDialog("Kiomars — update refused", "This release wants to write where the script does not allow:\n\n" + extraRefused.slice(0, 15).join("\n") + (extraRefused.length > 15 ? "\n…" : "") + "\n\nNothing was changed."); return; }
       await qa.infoDialog("Kiomars", `You are up to date (version ${state.version}).`);
       state.lastCheck = new Date().toISOString(); await saveState(state); return;
@@ -270,6 +292,7 @@ module.exports = async (params) => {
       `Replaced (yours):  ${replace.length}   — backed up first`,
       `Kept as yours:     ${keepMine.length + by("keep-edited").length}`,
       `Already current:   ${by("adopt").length + by("keep").length}`,
+      `New empty folders: ${folders.length}`,
       `New plugin/config: ${extrasToWrite.length}   (plugins only if missing, switches only turned on)`,
       ``,
       `Script files in this update: ${toWrite.filter((p) => isScript(p.path)).length}  (they run inside Obsidian — you trust this repository)`,
@@ -299,6 +322,7 @@ module.exports = async (params) => {
     backupRoot = null;
     for (const p of toWrite) await backupFile(p.path);
     for (const e of extrasToWrite) if (e.action === "merge") await backupFile(e.extra.path);
+    for (const d of folders) await ensureDir(d);
     for (const p of toWrite) await writeBin(p.path, incoming.get(p.path));
     for (const p of keepMine) await writeBin(`${RESET_DIR}/Updates/${manifest.version}/${p.path}`, incoming.get(p.path));
     for (const e of extrasToWrite) {
@@ -329,6 +353,7 @@ module.exports = async (params) => {
     await qa.infoDialog("Kiomars", `Updated to ${manifest.version}.` +
       (selfFiles.length ? `\n\nThe updater itself changed. Close this and run the Kiomars command again (restart Obsidian if the old version still opens).\nIf the new updater ever misbehaves, your previous copy is in ${backupRoot}.` : "") +
       (extrasToWrite.length ? `\n\n${extrasToWrite.length} bundled plugin/config item(s) were applied. If a new plugin does not appear, turn it on in Settings → Community plugins.` : "") +
+      (folders.length ? `\n\n${folders.length} missing empty folder(s) were created (attachments, User folders, Charts…).` : "") +
       (upToDate && extrasToWrite.length ? "" : `\n\nTurn the CSS snippets off and on (Settings → Appearance) to see style changes.`) +
       (backupRoot && !selfFiles.length ? `\n\nBackup: ${backupRoot}` : "") +
       (keepMine.length ? `\n\nNew versions of ${keepMine.length} file(s) you edited are in ${RESET_DIR}/Updates/${manifest.version}/ for you to merge by hand.` : "") +
