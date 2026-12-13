@@ -6,7 +6,7 @@
               humanities  language
    Academic base: academic  (library baseline; subjects layer on top)
    Orbit    : orbit
-   Reference: article  video  podcast  documentary  fiction  nonfiction  manga
+   Reference: article  video  podcast  documentary  fiction  nonfiction  manga  anime
    Humanities subjects: history  geography  economics  politics   (+ psychology under Academic)
    Hub      : matrix   (Map of Content: engraved chart with embedded bases)
 
@@ -168,6 +168,15 @@
   --n-accent2: #bdbdbd;
 }
 
+/* Anime — midnight screening room: electric cyan, neon magenta */
+.theme-dark .anime {
+  --n-bg: #070a14;
+  --n-surface: #0e1322;
+  --n-line: #223055;
+  --n-accent: #5ee7ff;
+  --n-accent2: #ff8ad8;
+}
+
 
 /* Hub — Map of Content: ink chart, aged gold, verdigris */
 .theme-dark .matrix {
@@ -261,7 +270,7 @@
    --------------------------------------------------------------------- */
 
 /* Palette -> Obsidian variables */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) {
   --n-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --n-grid: color-mix(in srgb, var(--n-accent) 7%, transparent);
   --n-glow: color-mix(in srgb, var(--n-accent) 14%, transparent);
@@ -304,17 +313,17 @@
 }
 
 /* Page background */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe):is(.markdown-source-view, .markdown-preview-view) {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe):is(.markdown-source-view, .markdown-preview-view) {
   background-color: var(--n-bg);
 }
 
 /* H2 gets a thin rule; H6 is the small "card label" used above your columns */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) :is(h2, .HyperMD-header-2) {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) :is(h2, .HyperMD-header-2) {
   border-bottom: 1px solid var(--n-line);
   padding-bottom: 0.2em;
 }
 
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) :is(h6, .HyperMD-header-6) {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) :is(h6, .HyperMD-header-6) {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   border-left: 3px solid var(--n-accent);
@@ -322,7 +331,7 @@
 }
 
 /* Properties panel = a card header */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) .metadata-container {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) .metadata-container {
   background: var(--n-surface);
   border: 1px solid var(--n-line);
   border-left: 3px solid var(--n-accent);
@@ -332,13 +341,13 @@
 }
 
 /* Hand this note's colours to the standalone properties panel (minimal-properties.css) */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) .metadata-container {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) .metadata-container {
   --prop-accent: var(--n-accent);
   --prop-ref: var(--n-bg);
 }
 
 /* Dividers fade out from the accent */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) hr {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) hr {
   border: 0;
   height: 1px;
   background: linear-gradient(90deg, var(--n-accent), transparent);
@@ -346,15 +355,15 @@
 }
 
 /* Tables = chessboard: diagonal squares are lightly tinted */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) th {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) th {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.8em;
   border-bottom: 2px solid var(--n-accent);
 }
 
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) tbody tr:nth-child(odd) td:nth-child(odd),
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) tbody tr:nth-child(even) td:nth-child(even) {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) tbody tr:nth-child(odd) td:nth-child(odd),
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) tbody tr:nth-child(even) td:nth-child(even) {
   background: var(--n-tint);
 }
 
@@ -815,6 +824,56 @@
 .theme-dark .manga .metadata-container {
   border: 2px solid var(--n-accent);
   border-radius: 2px;
+}
+
+/* ANIME — a screen, not paper: spotlight glow, faint scanlines, neon title.
+   Cyan and magenta; cel-shaded, no halftone, no sprockets. */
+.theme-dark .anime:is(.markdown-source-view, .markdown-preview-view) {
+  background-image:
+    radial-gradient(ellipse 900px 460px at 50% -12%, rgba(94, 231, 255, 0.10), transparent 70%),
+    radial-gradient(ellipse 760px 420px at 100% 108%, rgba(255, 138, 216, 0.08), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(0, 0, 0, 0.5) 100%);
+  background-size: 100% 100%, 100% 100%, 100% 3px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+}
+
+/* Title: a neon gradient, like a logo card */
+.theme-dark .anime :is(h1, .HyperMD-header-1) {
+  background: linear-gradient(92deg, var(--n-accent), var(--n-accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.01em;
+  filter: drop-shadow(0 0 12px var(--n-glow));
+}
+
+/* Section rule: cyan fading into magenta */
+.theme-dark .anime :is(h2, .HyperMD-header-2) {
+  border-bottom: 0;
+  background-image: linear-gradient(90deg, var(--n-accent), var(--n-accent2) 55%, transparent 95%);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  padding-bottom: 0.3em;
+}
+
+/* Properties: a glowing slate, like an on-screen info panel */
+.theme-dark .anime .metadata-container {
+  border: 1px solid var(--n-line);
+  border-left: 3px solid var(--n-accent);
+  border-radius: 10px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--n-accent) 6%, var(--n-surface)), var(--n-surface));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--n-accent) 14%, transparent),
+    0 10px 30px -18px var(--n-accent);
+}
+
+/* Embeds and callouts sit on the screen with a soft glow */
+.theme-dark .anime :is(.callout, .markdown-embed, .internal-embed) {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--n-line), 0 8px 26px -18px var(--n-accent2);
 }
 
 /* ---------------------------------------------------------------------

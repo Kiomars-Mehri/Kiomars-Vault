@@ -1,7 +1,7 @@
 /*------------------------------------------------------------------------------
   KIOMARS journals: one snippet for  daily · weekly · monthly · quarterly · yearly
   Inspired by CyanVoxel's Time Garden daily themes. Life as a deck of cards:
-      ♣ Body    ♠ Mind    ♦ Finance    ♥ Relationship
+      ♣ Body    ♠ Mind    ♦ Future    ♥ Relationship
 
   Notes need the matching class in their properties:
       cssclasses: [daily, Saturday]   (weekday class)
@@ -23,7 +23,7 @@
   /* four suits = four domains (same colours as the dashboard charts) */
   --suit-body: #00ff4c;
   --suit-mind: #4a9eff;
-  --suit-finance: #ffd700;
+  --suit-future: #ffd700;
   --suit-relationship: #ff6b9d;
 
   /* shared surfaces */
@@ -332,7 +332,7 @@
   letter-spacing: 0.25em;
   margin-left: 0.6em;
   vertical-align: middle;
-  background: linear-gradient(90deg, var(--suit-body), var(--suit-mind), var(--suit-finance), var(--suit-relationship), var(--suit-body));
+  background: linear-gradient(90deg, var(--suit-body), var(--suit-mind), var(--suit-future), var(--suit-relationship), var(--suit-body));
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;

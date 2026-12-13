@@ -19,7 +19,7 @@ const description = String(fm["activity-description"] ?? "")
   .replace(/\s+/g, " ")
   .trim();
 
-if (!["Body", "Mind", "Finance", "Relationship"].includes(domain)) {
+if (!["Body", "Mind", "Future", "Relationship"].includes(domain)) {
   new Notice("Choose a valid domain.");
   return;
 }

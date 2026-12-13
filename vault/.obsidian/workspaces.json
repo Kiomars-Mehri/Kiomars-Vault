@@ -1,0 +1,400 @@
+{
+  "workspaces": {
+    "Board": {
+      "main": {
+        "id": "5324373015726ba8",
+        "type": "split",
+        "children": [
+          {
+            "id": "6d42ad4ef7d36f1d",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "8859a62d86cb027e",
+                "type": "leaf",
+                "state": {
+                  "type": "markdown",
+                  "state": {
+                    "file": "04 - Matrix/00.Board Matrix.md",
+                    "mode": "source",
+                    "source": false,
+                    "backlinks": false
+                  },
+                  "icon": "lucide-file",
+                  "title": "00.Board Matrix"
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical"
+      },
+      "left": {
+        "id": "fb3cba8257e41045",
+        "type": "split",
+        "children": [
+          {
+            "id": "f00436e71c9722c6",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "976303483ec6e132",
+                "type": "leaf",
+                "state": {
+                  "type": "file-explorer",
+                  "state": {
+                    "sortOrder": "alphabetical",
+                    "autoReveal": false,
+                    "showSearch": false,
+                    "searchQuery": ""
+                  },
+                  "icon": "lucide-folder-closed",
+                  "title": "Files"
+                }
+              },
+              {
+                "id": "a05eb9dfaaee26a1",
+                "type": "leaf",
+                "state": {
+                  "type": "search",
+                  "state": {
+                    "query": "",
+                    "matchingCase": true,
+                    "explainSearch": false,
+                    "collapseAll": false,
+                    "extraContext": false,
+                    "sortOrder": "alphabetical"
+                  },
+                  "icon": "lucide-search",
+                  "title": "Search"
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "horizontal",
+        "width": 382.16796875
+      },
+      "right": {
+        "id": "a8364fe06d9e22dc",
+        "type": "split",
+        "children": [],
+        "direction": "horizontal",
+        "width": 376.5390625,
+        "collapsed": true
+      },
+      "left-ribbon": {
+        "hiddenItems": {
+          "graph:Open graph view": false,
+          "canvas:Create new canvas": true,
+          "daily-notes:Open today's daily note": true,
+          "templates:Insert template": true,
+          "command-palette:Open command palette": true,
+          "bases:Create new base": true,
+          "templater-obsidian:Templater": false,
+          "obsidian-excalidraw-plugin:New drawing": false,
+          "pexels-banner:🚩 Pixel Banner Menu": false,
+          "copilot:Open Copilot Agent Chat": false,
+          "note-mover-shortcut:Advanced Note Mover": false,
+          "obsidian-spaced-repetition:Review flashcards": false,
+          "homepage:Open homepage": false,
+          "workspaces:Manage workspace layouts": false
+        }
+      },
+      "active": "8859a62d86cb027e",
+      "mtime": "2026-12-13T14:31:47+04:30",
+      "workspaces-plus:settings-v1": {}
+    },
+    "Inkstone": {
+      "main": {
+        "id": "5324373015726ba8",
+        "type": "split",
+        "children": [
+          {
+            "id": "6d42ad4ef7d36f1d",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "8859a62d86cb027e",
+                "type": "leaf",
+                "state": {
+                  "type": "empty",
+                  "state": {},
+                  "icon": "lucide-file",
+                  "title": "New tab"
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical"
+      },
+      "left": {
+        "id": "fb3cba8257e41045",
+        "type": "split",
+        "children": [
+          {
+            "id": "f00436e71c9722c6",
+            "type": "tabs",
+            "dimension": 68.24034334763948,
+            "children": [
+              {
+                "id": "976303483ec6e132",
+                "type": "leaf",
+                "state": {
+                  "type": "file-explorer",
+                  "state": {
+                    "sortOrder": "alphabetical",
+                    "autoReveal": false,
+                    "showSearch": false,
+                    "searchQuery": ""
+                  },
+                  "icon": "lucide-folder-closed",
+                  "title": "Files"
+                }
+              },
+              {
+                "id": "a05eb9dfaaee26a1",
+                "type": "leaf",
+                "state": {
+                  "type": "search",
+                  "state": {
+                    "query": "",
+                    "matchingCase": true,
+                    "explainSearch": false,
+                    "collapseAll": false,
+                    "extraContext": false,
+                    "sortOrder": "alphabetical"
+                  },
+                  "icon": "lucide-search",
+                  "title": "Search"
+                }
+              }
+            ]
+          },
+          {
+            "id": "f0b5eca51193fc13",
+            "type": "tabs",
+            "dimension": 31.759656652360512,
+            "children": [
+              {
+                "id": "f8f582f1070e7eaa",
+                "type": "leaf",
+                "state": {
+                  "type": "journal-view:b9f3a1c2-0d4e-4f6a-8b1c-2d3e4f5a6b7c",
+                  "state": {},
+                  "icon": "calendar-days",
+                  "title": "Calendar"
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "horizontal",
+        "width": 382.16796875
+      },
+      "right": {
+        "id": "a8364fe06d9e22dc",
+        "type": "split",
+        "children": [],
+        "direction": "horizontal",
+        "width": 376.5390625,
+        "collapsed": true
+      },
+      "left-ribbon": {
+        "hiddenItems": {
+          "graph:Open graph view": false,
+          "canvas:Create new canvas": true,
+          "daily-notes:Open today's daily note": true,
+          "templates:Insert template": true,
+          "command-palette:Open command palette": true,
+          "bases:Create new base": true,
+          "templater-obsidian:Templater": false,
+          "obsidian-excalidraw-plugin:New drawing": false,
+          "pexels-banner:🚩 Pixel Banner Menu": false,
+          "copilot:Open Copilot Agent Chat": false,
+          "note-mover-shortcut:Advanced Note Mover": false,
+          "obsidian-spaced-repetition:Review flashcards": false,
+          "homepage:Open homepage": false,
+          "workspaces:Manage workspace layouts": false
+        }
+      },
+      "active": "976303483ec6e132",
+      "mtime": "2026-12-13T14:31:28+04:30",
+      "workspaces-plus:settings-v1": {}
+    },
+    "DeepWork": {
+      "main": {
+        "id": "5324373015726ba8",
+        "type": "split",
+        "children": [
+          {
+            "id": "e3ce86de0c934d9a",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "69e5c825e54baa04",
+                "type": "leaf",
+                "state": {
+                  "type": "empty",
+                  "state": {},
+                  "icon": "lucide-file",
+                  "title": "New tab"
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical"
+      },
+      "left": {
+        "id": "fb3cba8257e41045",
+        "type": "split",
+        "children": [
+          {
+            "id": "f00436e71c9722c6",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "976303483ec6e132",
+                "type": "leaf",
+                "state": {
+                  "type": "file-explorer",
+                  "state": {
+                    "sortOrder": "alphabetical",
+                    "autoReveal": false,
+                    "showSearch": false,
+                    "searchQuery": ""
+                  },
+                  "icon": "lucide-folder-closed",
+                  "title": "Files"
+                }
+              },
+              {
+                "id": "e7b18772d754d255",
+                "type": "leaf",
+                "state": {
+                  "type": "localgraph",
+                  "state": {
+                    "options": {
+                      "collapse-filter": true,
+                      "search": "",
+                      "localJumps": 1,
+                      "localBacklinks": true,
+                      "localForelinks": true,
+                      "localInterlinks": false,
+                      "showTags": false,
+                      "showAttachments": false,
+                      "hideUnresolved": false,
+                      "collapse-color-groups": true,
+                      "colorGroups": [],
+                      "collapse-display": true,
+                      "showArrow": false,
+                      "textFadeMultiplier": 0,
+                      "nodeSizeMultiplier": 1,
+                      "lineSizeMultiplier": 1,
+                      "collapse-forces": true,
+                      "centerStrength": 0.518713248970312,
+                      "repelStrength": 10,
+                      "linkStrength": 1,
+                      "linkDistance": 250,
+                      "scale": 1,
+                      "close": true
+                    }
+                  },
+                  "icon": "lucide-git-fork",
+                  "title": "Local graph"
+                }
+              },
+              {
+                "id": "a05eb9dfaaee26a1",
+                "type": "leaf",
+                "state": {
+                  "type": "search",
+                  "state": {
+                    "query": "",
+                    "matchingCase": true,
+                    "explainSearch": false,
+                    "collapseAll": false,
+                    "extraContext": false,
+                    "sortOrder": "alphabetical"
+                  },
+                  "icon": "lucide-search",
+                  "title": "Search"
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "horizontal",
+        "width": 382.16796875
+      },
+      "right": {
+        "id": "a8364fe06d9e22dc",
+        "type": "split",
+        "children": [
+          {
+            "id": "eb74f62f3a15b85f",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "601c92d2c05b4d3c",
+                "type": "leaf",
+                "pinned": true,
+                "state": {
+                  "type": "copilot-agent-chat-view",
+                  "state": {},
+                  "pinned": true,
+                  "icon": "copilot-agent",
+                  "title": "Copilot Agent Chat"
+                }
+              },
+              {
+                "id": "4f2d56512555c130",
+                "type": "leaf",
+                "pinned": true,
+                "state": {
+                  "type": "markdown",
+                  "state": {
+                    "file": "Kiomars Calendar.md",
+                    "mode": "source",
+                    "source": false,
+                    "backlinks": false
+                  },
+                  "pinned": true,
+                  "icon": "lucide-file",
+                  "title": "Kiomars Calendar"
+                }
+              }
+            ],
+            "currentTab": 1
+          }
+        ],
+        "direction": "horizontal",
+        "width": 546.4453125
+      },
+      "left-ribbon": {
+        "hiddenItems": {
+          "graph:Open graph view": false,
+          "canvas:Create new canvas": true,
+          "daily-notes:Open today's daily note": true,
+          "templates:Insert template": true,
+          "command-palette:Open command palette": true,
+          "bases:Create new base": true,
+          "templater-obsidian:Templater": false,
+          "obsidian-excalidraw-plugin:New drawing": false,
+          "pexels-banner:🚩 Pixel Banner Menu": false,
+          "copilot:Open Copilot Agent Chat": false,
+          "note-mover-shortcut:Advanced Note Mover": false,
+          "obsidian-spaced-repetition:Review flashcards": false,
+          "homepage:Open homepage": false,
+          "workspaces:Manage workspace layouts": false
+        }
+      },
+      "active": "69e5c825e54baa04",
+      "mtime": "2026-12-13T14:40:03+04:30",
+      "workspaces-plus:settings-v1": {}
+    }
+  },
+  "active": "Board"
+}

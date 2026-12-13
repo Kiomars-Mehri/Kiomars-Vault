@@ -56,6 +56,34 @@ for (const f of walk(VAULT)) {
 }
 if (!chosen.size) die("No files matched rules.json — is this the right vault?");
 
+/* 1b. folders that must survive the trip even when they hold no files.
+      Git and zip both forget empty directories, so the mirror gets a .gitkeep marker
+      (never shipped, never in the manifest) and pack.mjs adds the real folder entry. */
+const cleanDir = (d) => typeof d === "string" && d && !d.startsWith(".") && !d.includes("\\")
+  && !d.split("/").some((s) => !s || s === "." || s === "..");
+const dirs = new Set();
+const addParents = (p) => { const s = p.split("/"); for (let i = 1; i < s.length; i++) dirs.add(s.slice(0, i).join("/")); };
+const wantedDirs = (RULES.directories || []).filter(cleanDir);
+for (const d of wantedDirs) addParents(d), dirs.add(d);
+for (const p of chosen.keys()) addParents(p);
+/* Every folder you keep (even a brand-new empty one) should reach the download, but tool caches never do. */
+const SKIP_SCAN = [/^\./, /^07 - System\/copilot(?:\/|$)/, /^07 - System\/04 - Scripts\/Reset\/(?:Backups|Updates|dev)(?:\/|$)/, /(?:^|\/)node_modules(?:\/|$)/];
+const scanDirs = (abs, r) => {
+  for (const e of fs.readdirSync(abs, { withFileTypes: true })) {
+    if (e.name === ".git") continue;
+    const child = r ? r + "/" + e.name : e.name;
+    if (SKIP_SCAN.some((re) => re.test(child))) continue;
+    const a = path.join(abs, e.name);
+    if (!fs.lstatSync(a).isDirectory()) continue;
+    dirs.add(child);
+    scanDirs(a, child);
+  }
+};
+scanDirs(VAULT, "");
+const dirHasFile = new Set([...chosen.keys()].map((p) => p.split("/").slice(0, -1).join("/")));
+const dirHasChild = new Set([...dirs].map((d) => d.split("/").slice(0, -1).join("/")));
+const keeps = [...dirs].filter((d) => !dirHasFile.has(d) && !dirHasChild.has(d));   // leaf folders that would otherwise vanish
+
 /* 2. redact the published copies only. Your vault is the source of truth and is never edited. */
 const sanitizers = Object.entries(RULES.sanitize || {}).map(([g, spec]) => [rx(g), spec]);
 const dropAt = (o, d) => {
@@ -112,17 +140,21 @@ const files = [...chosen.entries()].filter(([, policy]) => policy !== "starter")
   return e;
 });
 const mirror = path.join(REPO, "vault");
-const stale = fs.existsSync(mirror) ? walk(mirror).map((f) => path.relative(mirror, f).split(path.sep).join("/")).filter((p) => !chosen.has(p)) : [];
+const keepsAt = new Set(keeps.map((d) => d + "/.gitkeep"));
+const stale = fs.existsSync(mirror) ? walk(mirror).map((f) => path.relative(mirror, f).split(path.sep).join("/")).filter((p) => !chosen.has(p) && !keepsAt.has(p)) : [];
 const manifest = { name: "Kiomars Vault", schema: 2, version, minScript: RULES.minScript || "0.2.0", files, migrations: RULES.migrations || [] };
 
 console.log(`\nVault:    ${VAULT}\nRepo:     ${REPO}\nVersion:  ${version}${DRY ? "   (dry run — nothing written)" : ""}\n`);
 const count = (k) => [...chosen.values()].filter((v) => v === k).length;
 const cleaned = [...chosen.keys()].filter((p) => sanitizers.some(([r]) => r.test(p))).length;
 console.log(`  ${chosen.size} files  (${count("managed")} managed, ${count("seed")} seed, ${count("starter")} starter, first download only)   ${cleaned} sanitized   ${stale.length} stale file(s) removed from the mirror`);
+console.log(`  ${wantedDirs.length} folder(s) always present in a download (${keeps.length} kept with a .gitkeep marker, never shipped)`);
 if (DRY) { for (const [p, policy] of [...chosen.entries()].sort((a, b) => a[0].localeCompare(b[0]))) console.log(`  ${policy.padEnd(8)} ${p}`); process.exit(0); }
 
 for (const p of stale) fs.rmSync(path.join(mirror, p));
+for (const d of dirs) fs.mkdirSync(path.join(mirror, d), { recursive: true });
 for (const [p, buf] of buffers) { const to = path.join(mirror, p); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, buf); }
+for (const d of keeps) fs.writeFileSync(path.join(mirror, d, ".gitkeep"), "");
 fs.mkdirSync(REPO, { recursive: true });
 fs.writeFileSync(path.join(REPO, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
-console.log(`\n✓ Done. Next:\n    cd "${REPO}"\n    git add -A && git commit -m "v${version}" && git tag v${version} && git push && git push --tags\n  then on GitHub: Releases → Draft a new release → choose tag v${version} → Publish.\n`);
+console.log(`\n✓ Done. Next:\n    cd "${REPO}"\n    git add -A && git commit -m "v${version}" && git tag v${version} && git push && git push --tags\n    node "${path.join(HERE, "pack.mjs")}" "${REPO}" ${version}\n  then on GitHub: Releases → Draft a new release → choose tag v${version} → attach the zip → Publish.\n`);

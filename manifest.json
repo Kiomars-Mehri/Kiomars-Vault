@@ -1,14 +1,14 @@
 {
   "name": "Kiomars Vault",
   "schema": 2,
-  "version": "0.3.2",
+  "version": "0.3.3",
   "minScript": "0.2.0",
   "files": [
     {
       "path": ".obsidian/hotkeys.json",
       "src": "vault/.obsidian/hotkeys.json",
       "policy": "seed",
-      "sha256": "fa9dfed3d4d873b34cbc5a34dd1cf89267c3e03315ae9fc38e276543d068342f"
+      "sha256": "b5c0129540068e5580b17275f46d1137cde1350f2080f09f2028d22716682556"
     },
     {
       "path": ".obsidian/snippets/Kiomars-Board.css",
@@ -38,7 +38,7 @@
       "path": ".obsidian/snippets/Kiomars-Journal styling.css",
       "src": "vault/.obsidian/snippets/Kiomars-Journal styling.css",
       "policy": "managed",
-      "sha256": "17afb080248b04787a7b921407716322909592ca7881e2e36da73db0fe5b2750"
+      "sha256": "96f324946c58716522c5efb77f032beefd062947f4c7804662e8d869b5a155ed"
     },
     {
       "path": ".obsidian/snippets/Kiomars-Minimal-Properties.css",
@@ -56,7 +56,7 @@
       "path": ".obsidian/snippets/Kiomars-Notes.css",
       "src": "vault/.obsidian/snippets/Kiomars-Notes.css",
       "policy": "managed",
-      "sha256": "e3c25e0bb449a316355f16c8ecf3373bc7cc8085e31ab13f73c73a556881c81c"
+      "sha256": "3fe8dc9f3fda4aea82e39a8ebdde082cecd62216121054bd4a2cf09cdfeef2f0"
     },
     {
       "path": ".obsidian/snippets/Kiomars-Weather Journal.css",
@@ -68,7 +68,13 @@
       "path": ".obsidian/workspace.json",
       "src": "vault/.obsidian/workspace.json",
       "policy": "seed",
-      "sha256": "3fcf6832ad0bdf9e7ca036a31abd89c925431ca770c9eccd69977d1080cfa56d"
+      "sha256": "2725fda3807c437b9cf08d0117be88d25b9c59ce5e9503bccd55da84410cc709"
+    },
+    {
+      "path": ".obsidian/workspaces.json",
+      "src": "vault/.obsidian/workspaces.json",
+      "policy": "seed",
+      "sha256": "8c663d2d441385d9a383f0d0987d88c820a051a12fe139fe08b26c19382ffaac"
     },
     {
       "path": "04 - Matrix/00.Board Matrix.md",
@@ -104,7 +110,7 @@
       "path": "07 - System/01 - Templates/Permanent/01.Daily.md",
       "src": "vault/07 - System/01 - Templates/Permanent/01.Daily.md",
       "policy": "managed",
-      "sha256": "0b6660946237a3261a4a80fba79b4dfb9c9a43839ce114832be7ee963d08603b"
+      "sha256": "d14307854d66d31faa76d733d620f9a364f702dfecd5328cc5e713cf5a77aa69"
     },
     {
       "path": "07 - System/01 - Templates/Permanent/02.Weekly.md",
@@ -153,6 +159,12 @@
       "src": "vault/07 - System/01 - Templates/Permanent/Reference Template.md",
       "policy": "managed",
       "sha256": "a11d02b8f732c8afa95988571bfc27236e2bfed296e5a0192740b086511db89e"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Anime Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Anime Template.md",
+      "policy": "managed",
+      "sha256": "4b8a217ab0d86ffca4d48cba05ef04e8d480e867da1ba48f7b94ff7c2a2fbff2"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Article Template.md",
@@ -326,7 +338,7 @@
       "path": "07 - System/04 - Scripts/Budget/Kiomars-Budget.html",
       "src": "vault/07 - System/04 - Scripts/Budget/Kiomars-Budget.html",
       "policy": "managed",
-      "sha256": "861dd87a48fd44a9e3f5a7b21651a8e67becc27df85efe46dd11c3fc5cfde35e"
+      "sha256": "5be00656e189a384805e8813ce5877cc2470e705184aa307840d97ed901e1f39"
     },
     {
       "path": "07 - System/04 - Scripts/Budget/PROJECT.md",
@@ -344,13 +356,13 @@
       "path": "07 - System/04 - Scripts/monthly-dashboard/view.js",
       "src": "vault/07 - System/04 - Scripts/monthly-dashboard/view.js",
       "policy": "managed",
-      "sha256": "1587a34fdb81b339cc3b00a89e05561bb3148c9aab96442642a4696ca1e0a01b"
+      "sha256": "e7ae99878a4f543ad18af803c7ce884422553c70499c1769301b7199f354d5e8"
     },
     {
       "path": "07 - System/04 - Scripts/quarterly-dashboard/view.js",
       "src": "vault/07 - System/04 - Scripts/quarterly-dashboard/view.js",
       "policy": "managed",
-      "sha256": "4c33f7ffab71884c5d5c0a8016a2687e853222bdfcbb7b37856ce7fa0eb44f97"
+      "sha256": "25a9ee991ee4c2d91feac2be77f7cc3e7f7ddb67b7d5a7756b46bfea2af1141f"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/Kiomars Config.md",
@@ -366,28 +378,34 @@
       "sha256": "aa9f79d8912378b14e1c636564e0a46ed796274ae2418c4aa7ea56fbec5adb69"
     },
     {
+      "path": "07 - System/04 - Scripts/Reset/pack.mjs",
+      "src": "vault/07 - System/04 - Scripts/Reset/pack.mjs",
+      "policy": "managed",
+      "sha256": "4e4bc2b0f42d34825c75599b9716419deb4de6b256316d72a4cbb27240af05b0"
+    },
+    {
       "path": "07 - System/04 - Scripts/Reset/publish.mjs",
       "src": "vault/07 - System/04 - Scripts/Reset/publish.mjs",
       "policy": "managed",
-      "sha256": "cd0d967e87d20067581a2d7740cd2e248ad94276cf59c8f1fb64cbcb370aefe9"
+      "sha256": "5b22ced43ff945a667c20122be222b07331d1279aa6520b234bb4bfce1be6272"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/README.md",
       "src": "vault/07 - System/04 - Scripts/Reset/README.md",
       "policy": "managed",
-      "sha256": "28329d720657753a10c20e323ffcd221e4bc45dbc13f6aec4f08f66b99a07753"
+      "sha256": "5425fa99cfefeb42ba8e5c7bc4c3a11b54aa54f443fec9551b988c6a100aa457"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/rules.json",
       "src": "vault/07 - System/04 - Scripts/Reset/rules.json",
       "policy": "managed",
-      "sha256": "3c4cdf2cea9432a68c4e6fef10b000da8d362c453c0adfa8216df3e6c70652be"
+      "sha256": "95d9533196006c55b8d5a21f26e7d67962a209710a9f8e8c4c902240b8b8c10c"
     },
     {
       "path": "07 - System/04 - Scripts/SaveActivity.js",
       "src": "vault/07 - System/04 - Scripts/SaveActivity.js",
       "policy": "managed",
-      "sha256": "1afbcd9423001bd1d08285f7d236a67612d30a11c5fb79f29de74f4a86f00b43"
+      "sha256": "1df94e2c3931717e3fd4fffeac6fe02497260ba2d1204935977222364958a6ae"
     },
     {
       "path": "07 - System/04 - Scripts/TestActivity.js",
@@ -399,7 +417,7 @@
       "path": "07 - System/04 - Scripts/weekly-dashboard/view.js",
       "src": "vault/07 - System/04 - Scripts/weekly-dashboard/view.js",
       "policy": "managed",
-      "sha256": "03104f5f5949cd5455bd4a27b06652b122eedd5243545763ce9f3792b88a04e2"
+      "sha256": "a47886893ea8559121ca9724c69e67f982c8815dd747e7e114d2353e703d340f"
     },
     {
       "path": "07 - System/04 - Scripts/yearly-dashboard/view.js",

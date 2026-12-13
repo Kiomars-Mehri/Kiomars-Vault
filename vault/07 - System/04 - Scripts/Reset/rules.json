@@ -30,6 +30,20 @@
   "starter": [
     "**"
   ],
+  "_directories_about": "Folders that must exist in a download even when they contain no files. Empty folders cannot travel in git or a zip by themselves, so publish.mjs keeps a .gitkeep marker in the repo and pack.mjs turns them into real folder entries (the marker itself is never shipped).",
+  "directories": [
+    "02 - Inkstone/04 - Quarterly/2026",
+    "07 - System/01 - Templates/User",
+    "07 - System/03 - Charts",
+    "07 - System/04 - Scripts/User",
+    "07 - System/05 - Prompts/User",
+    "07 - System/06 - Assets/Later",
+    "07 - System/07 - Attachments/IMG",
+    "07 - System/07 - Attachments/PDF",
+    "07 - System/07 - Attachments/Audio",
+    "07 - System/07 - Attachments/Video",
+    "07 - System/07 - Attachments/Webp (NoteBook)"
+  ],
   "sanitize": {
     ".obsidian/workspace.json": {
       "set": {
@@ -95,6 +109,7 @@
     "07 - System/04 - Scripts/Reset/dev/**",
     "**/node_modules/**",
     "**/.DS_Store",
+    "**/*.bak",
     "07 - System/04 - Scripts/Calendar/*calendar-data.json",
     "07 - System/04 - Scripts/Budget/*budget-data.json",
     "07 - System/04 - Scripts/Board/*board-data.json",

@@ -14,42 +14,50 @@
         "attachFormat": "${originalname}"
       },
       {
-        "extension": "",
+        "extension": "png|jpg",
         "attachmentRoot": "",
         "saveAttE": "obsFolder",
-        "attachmentPath": "${notename}",
-        "attachFormat": "IMG-${date}"
+        "attachmentPath": "IMG",
+        "attachFormat": "${originalname}"
       },
       {
-        "extension": "",
+        "extension": "mp4|mkv",
         "attachmentRoot": "",
         "saveAttE": "obsFolder",
-        "attachmentPath": "${notename}",
-        "attachFormat": "IMG-${date}"
+        "attachmentPath": "Video",
+        "attachFormat": "${originalname}"
       },
       {
-        "extension": "",
+        "extension": "webp",
         "attachmentRoot": "",
         "saveAttE": "obsFolder",
-        "attachmentPath": "${notename}",
-        "attachFormat": "IMG-${date}"
+        "attachmentPath": "Webp (NoteBook)",
+        "attachFormat": "${originalname}"
       },
       {
-        "extension": "",
+        "extension": "mp3",
         "attachmentRoot": "",
         "saveAttE": "obsFolder",
-        "attachmentPath": "${notename}",
-        "attachFormat": "IMG-${date}"
+        "attachmentPath": "Audio",
+        "attachFormat": "${originalname}"
       }
     ]
   },
   "dateFormat": "YYYYMMDDHHmmssSSS",
   "excludeExtensionPattern": "",
   "autoRenameAttachment": false,
-  "excludedPaths": "",
-  "excludePathsArray": [],
+  "excludedPaths": "07 - System;06 - Assets",
+  "excludePathsArray": [
+    "07 - System",
+    "06 - Assets"
+  ],
   "excludeSubpaths": false,
-  "originalNameStorage": [],
+  "originalNameStorage": [
+    {
+      "n": "3749-purple-aesthetic",
+      "md5": "D2A3C17D20BC23BBB8D6C12B36704E87"
+    }
+  ],
   "overridePath": {},
   "disableNotification": false
 }

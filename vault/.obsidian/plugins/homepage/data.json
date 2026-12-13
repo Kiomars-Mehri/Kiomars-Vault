@@ -2,8 +2,8 @@
   "version": 5,
   "homepages": {
     "Main Homepage": {
-      "value": "04 - Matrix/00.Board Matrix.md",
-      "kind": "File",
+      "value": "Board",
+      "kind": "Workspace",
       "openOnStartup": true,
       "openMode": "Replace all open notes",
       "manualOpenMode": "Keep open notes",

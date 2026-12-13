@@ -7,7 +7,8 @@ Everything that updates, resets and publishes this vault lives in this folder:
 | --- | --- |
 | `kiomars.js` | The QuickAdd command. Update, reset, restore, status. **It can update itself.** |
 | `rules.json` | Which parts of the vault ship in a release (used by `publish.mjs`): `managed`, `seed`, `starter`. |
-| `publish.mjs` | Maintainer tool: copies the shipped parts of this vault into the GitHub repo folder and writes `manifest.json`. |
+| `publish.mjs` | Maintainer tool: copies the shipped parts of this vault into the GitHub repo folder and writes `manifest.json`. Keeps a `.gitkeep` in empty folders so git remembers them. |
+| `pack.mjs` | Maintainer tool: builds the release zip from `<repo>/vault`, with a real entry for every folder so empty ones survive unzipping. Strips the `.gitkeep` markers. |
 | `Kiomars Config.md` | Settings the Board reads (folders, calendar file, sleep target). Never overwritten by an update. |
 | `dev/run-tests.mjs` | Offline test of all of the above against pretend vaults. Not published. |
 | `Backups/`, `Updates/`, `state.json` | Made by the script. Not published. |
@@ -68,7 +69,7 @@ version of the others is saved in `Updates/<version>/` for you to merge by hand.
 
 ## Updating the updater
 
-`kiomars.js`, `rules.json` and `publish.mjs` ship like everything else. Safeguards:
+`kiomars.js`, `rules.json`, `publish.mjs` and `pack.mjs` ship like everything else. Safeguards:
 
 - A new `kiomars.js` is syntax-checked **before** anything is written, and the Reset folder is always written **last**.
 - The old copy goes to `Backups/<time>/` first. If a new updater ever misbehaves, copy it back by hand.
@@ -81,15 +82,23 @@ version of the others is saved in `Updates/<version>/` for you to merge by hand.
 2. Terminal, from anywhere:
    `node "<vault>/07 - System/04 - Scripts/Reset/publish.mjs" <path-to-repo-folder> 0.3.0 --dry` — look, then run it without `--dry`.
 3. It prints the git commands. Commit, tag `v0.3.0`, push.
-4. Build the release zip from `<repo>/vault` with `vault/` at the zip root, attach it to the GitHub release,
-   and link `THIRD-PARTY.md` from the README.
+4. Build the release zip:
+   `node "<vault>/07 - System/04 - Scripts/Reset/pack.mjs" <path-to-repo-folder> 0.3.0`
+   It writes `Kiomars-Vault-v0.3.0.zip` next to the repo folder (`vault/` at the zip root, empty folders included).
+   Attach that zip to the GitHub release and link `THIRD-PARTY.md` from the README.
 5. `publish.mjs` scans the **sanitized** copies for secrets and absolute home paths, and refuses to publish if any survive.
+
+`rules.json → directories` names the folders that must be present even when empty and even if they are missing from the
+source (attachments, `User` folders, Charts). On top of that, every empty folder in the vault is kept automatically —
+so a folder you create today ships in the next release — while tool caches (`.trash`, `.copilot`, `07 - System/copilot`,
+`Reset/Backups`, `Reset/Updates`, `dev/`) are skipped. `publish.mjs` keeps them in git with a `.gitkeep` marker;
+`pack.mjs` writes the folder entries and leaves the markers out of the zip, so nobody sees them after unzipping.
 
 ## Not shipped
 
 `.trash`, `.copilot`, `.opencode` (and other tool caches), chat history, `Reset/Backups`, `Reset/Updates`,
-`Reset/state.json`, the `dev/` tests, `**/User/**` and `User.css`, and the calendar/budget/board
-`*-data.json` files. These are personal or operational. The apps create their data files on first use.
+`Reset/state.json`, the `dev/` tests, `**/User/**` and `User.css`, plugin backup files (`*.bak`), and the
+calendar/budget/board `*-data.json` files. These are personal or operational. The apps create their data files on first use.
 
 Hotkeys and workspace layouts are `seed`: installed once, never overwritten. Plugin settings and themes are
 `starter`: included in the first download, then left entirely to you.

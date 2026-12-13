@@ -1969,7 +1969,10 @@
             if (t.id === 'periodStart' || t.id === 'periodEnd') {
                 const p = periodForActive();
                 const v = t.value;
-                if (!v) { render({ resetScroll: false }); return; }
+                if (!v) {                               // cleared or incomplete: put the stored date back, keep the field alive
+                    t.value = t.id === 'periodStart' ? p.start : p.end;
+                    return;
+                }
                 if (t.id === 'periodStart') {
                     p.start = v;
                     if (p.end < v) p.end = v;
@@ -1980,7 +1983,14 @@
                 const tk = todayKey();
                 if (tk < p.start || tk > p.end) activeDate = parseKey(p.start);
                 commit();
-                render({ resetScroll: false });
+                // Never re-render the whole view here: replacing innerHTML destroys the date input
+                // the user is typing in, so the browser accepts only one segment per click.
+                const sibling = $('#' + (t.id === 'periodStart' ? 'periodEnd' : 'periodStart'));
+                if (sibling) sibling.value = t.id === 'periodStart' ? p.end : p.start;
+                applyChrome(p);
+                renderWatchlist(p);
+                const periodNote = $('.panel-period');
+                if (periodNote) periodNote.textContent = lastLabel(p);
                 return;
             }
 

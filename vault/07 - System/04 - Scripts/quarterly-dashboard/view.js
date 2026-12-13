@@ -7,7 +7,7 @@ const CONFIG = {
   dailyBase: "02 - Inkstone/01 - Daily",   // then /YYYY/ then /MM-MMMM/ (matched by the MM prefix)
   weekStartsOn: 6,                          // 6 = Saturday
   activityHeading: "Activity Log",
-  domains: ["Body", "Mind", "Finance", "Relationship"],
+  domains: ["Body", "Mind", "Future", "Relationship"],
   sleep: { bedtime: "sleep-bedtime", wake: "sleep-waketime", quality: "sleep-quality", energy: "sleep-energy" },
   qualityLabels: ["Poor", "Fair", "Good"],
   energyLabels: ["Tired", "Normal", "Fresh"],
@@ -44,7 +44,7 @@ const PROJECT_PALETTES = [  // projects, biggest first
   ["#011627", "#0d7377", "#21c3a8"],   // Night Owl Teal
 ];
 const OTHER = "Other / invalid";
-const DOMAIN_COLORS = { Body: "#00FF4C", Mind: "#4A9EFF", Finance: "#FFD700", Relationship: "#FF6B9D", [OTHER]: "#888888" };
+const DOMAIN_COLORS = { Body: "#00FF4C", Mind: "#4A9EFF", Future: "#FFD700", Relationship: "#FF6B9D", [OTHER]: "#888888" };
 
 // ---------- helpers ----------
 const fmtMin = (m) => {
