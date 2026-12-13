@@ -1,7 +1,7 @@
 {
   "name": "Kiomars Vault",
   "schema": 2,
-  "version": "0.3.3",
+  "version": "0.3.4",
   "minScript": "0.2.0",
   "files": [
     {
@@ -375,7 +375,7 @@
       "path": "07 - System/04 - Scripts/Reset/kiomars.js",
       "src": "vault/07 - System/04 - Scripts/Reset/kiomars.js",
       "policy": "managed",
-      "sha256": "aa9f79d8912378b14e1c636564e0a46ed796274ae2418c4aa7ea56fbec5adb69"
+      "sha256": "153361a4f8c5cd0b9a08fda30d855fac1215a24f444ae7b9823f04e123534d8b"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/pack.mjs",
@@ -387,19 +387,19 @@
       "path": "07 - System/04 - Scripts/Reset/publish.mjs",
       "src": "vault/07 - System/04 - Scripts/Reset/publish.mjs",
       "policy": "managed",
-      "sha256": "5b22ced43ff945a667c20122be222b07331d1279aa6520b234bb4bfce1be6272"
+      "sha256": "f9ea934f1c626453ccf203dc948961a18abe7eb5ab056338c04e811806b5dfdc"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/README.md",
       "src": "vault/07 - System/04 - Scripts/Reset/README.md",
       "policy": "managed",
-      "sha256": "5425fa99cfefeb42ba8e5c7bc4c3a11b54aa54f443fec9551b988c6a100aa457"
+      "sha256": "c6c4516cca5ff6538ac49837c15a719fe1776560624d4586993a7b184ee33691"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/rules.json",
       "src": "vault/07 - System/04 - Scripts/Reset/rules.json",
       "policy": "managed",
-      "sha256": "95d9533196006c55b8d5a21f26e7d67962a209710a9f8e8c4c902240b8b8c10c"
+      "sha256": "45829fff3528e61e24f2a9535f6e26c7fb5e519b85b94d4a29c9d5e62199adc7"
     },
     {
       "path": "07 - System/04 - Scripts/SaveActivity.js",
@@ -454,6 +454,470 @@
       "src": "vault/Kiomars Calendar.md",
       "policy": "managed",
       "sha256": "96590a834bfdacea00224765425cbf15eb6ade54246a9c90c428780efe73e24d"
+    }
+  ],
+  "extras": [
+    {
+      "path": ".obsidian/community-plugins.json",
+      "src": "vault/.obsidian/community-plugins.json",
+      "action": "addIds",
+      "sha256": "3d9bcab760d631a3fc8ee45c2975699c67d281942b04986534e1cb174c3207ca"
+    },
+    {
+      "path": ".obsidian/core-plugins.json",
+      "src": "vault/.obsidian/core-plugins.json",
+      "action": "enable",
+      "sha256": "9ef5d1923d5a8dcd4023d4089b7909563f4b3be1c5b548b116adf856d8547fe8"
+    },
+    {
+      "path": ".obsidian/plugins/advanced-multi-column/main.js",
+      "src": "vault/.obsidian/plugins/advanced-multi-column/main.js",
+      "action": "install",
+      "sha256": "15b1b7016846846c14cb726e294ba712b0b431cc863312834c77b46b53bbeccb"
+    },
+    {
+      "path": ".obsidian/plugins/advanced-multi-column/manifest.json",
+      "src": "vault/.obsidian/plugins/advanced-multi-column/manifest.json",
+      "action": "install",
+      "sha256": "44bae5c0ee83bb2489523c0cfbfefccbd82941c4f0872184b9c26f26313c5455"
+    },
+    {
+      "path": ".obsidian/plugins/advanced-multi-column/styles.css",
+      "src": "vault/.obsidian/plugins/advanced-multi-column/styles.css",
+      "action": "install",
+      "sha256": "19906d699e1eb8765ed8068dc3fcdc33e3804746f56a08b89df4aaffe7e49bc8"
+    },
+    {
+      "path": ".obsidian/plugins/attachment-management/data.json",
+      "src": "vault/.obsidian/plugins/attachment-management/data.json",
+      "action": "install",
+      "sha256": "eb1d83c163256a5abf6291bd15f05b3b1da29ee5b591fa4c7cdb2feffb8d2c67"
+    },
+    {
+      "path": ".obsidian/plugins/attachment-management/main.js",
+      "src": "vault/.obsidian/plugins/attachment-management/main.js",
+      "action": "install",
+      "sha256": "c41d7db7aefc2d278ba85e4d82011664a3d886df377752daaff54491d2bd8f28"
+    },
+    {
+      "path": ".obsidian/plugins/attachment-management/manifest.json",
+      "src": "vault/.obsidian/plugins/attachment-management/manifest.json",
+      "action": "install",
+      "sha256": "c7f160a09ea9c5de1988509c5b899bbe1bcab613988d5a433b9675cf209d753b"
+    },
+    {
+      "path": ".obsidian/plugins/attachment-management/styles.css",
+      "src": "vault/.obsidian/plugins/attachment-management/styles.css",
+      "action": "install",
+      "sha256": "bd872cf63fddf751ea0514b9154eafdb1d6caae862903fca1e534159f44cf5a4"
+    },
+    {
+      "path": ".obsidian/plugins/contribution-graph/main.js",
+      "src": "vault/.obsidian/plugins/contribution-graph/main.js",
+      "action": "install",
+      "sha256": "236d0d95ad2b34afea7d324f07a1c31ea96cd9db919c0a38afafbc8ff590e860"
+    },
+    {
+      "path": ".obsidian/plugins/contribution-graph/manifest.json",
+      "src": "vault/.obsidian/plugins/contribution-graph/manifest.json",
+      "action": "install",
+      "sha256": "28916890b896180fbcac2eb2460a26ba8d00bd5ac4efea6d9361b83005e6c83d"
+    },
+    {
+      "path": ".obsidian/plugins/contribution-graph/styles.css",
+      "src": "vault/.obsidian/plugins/contribution-graph/styles.css",
+      "action": "install",
+      "sha256": "984efd829147b7fc213c45f65f52e6f7bf5d10807ec282db4369b95c23a1f8a6"
+    },
+    {
+      "path": ".obsidian/plugins/copilot/data.json",
+      "src": "vault/.obsidian/plugins/copilot/data.json",
+      "action": "install",
+      "sha256": "5c3f962b9dbc4622600c7bb97bebb329002ae533994e629567bd3a4dc6f26acc"
+    },
+    {
+      "path": ".obsidian/plugins/copilot/main.js",
+      "src": "vault/.obsidian/plugins/copilot/main.js",
+      "action": "install",
+      "sha256": "6113c85cb2025b5eef8e6fd034ab0ed32640e949f48e2144cd75aaa4a6319994"
+    },
+    {
+      "path": ".obsidian/plugins/copilot/manifest.json",
+      "src": "vault/.obsidian/plugins/copilot/manifest.json",
+      "action": "install",
+      "sha256": "9a8c50ae36002f62dbae707a02dd0f8261556e1d57d6da02a4b9e7e4e124e450"
+    },
+    {
+      "path": ".obsidian/plugins/copilot/styles.css",
+      "src": "vault/.obsidian/plugins/copilot/styles.css",
+      "action": "install",
+      "sha256": "b383655764011325efd7143d2b78b8c9e42b347e3704e6be32ca164dd85bde65"
+    },
+    {
+      "path": ".obsidian/plugins/dataview/data.json",
+      "src": "vault/.obsidian/plugins/dataview/data.json",
+      "action": "install",
+      "sha256": "63f34cade75a28a40cca9c593638b714a5c9c433da35b168e81db45c2c5d583b"
+    },
+    {
+      "path": ".obsidian/plugins/dataview/main.js",
+      "src": "vault/.obsidian/plugins/dataview/main.js",
+      "action": "install",
+      "sha256": "bcdb7a7882051a30427a3fa370533c1052019591e7551bcc12611bb9a726bbb3"
+    },
+    {
+      "path": ".obsidian/plugins/dataview/manifest.json",
+      "src": "vault/.obsidian/plugins/dataview/manifest.json",
+      "action": "install",
+      "sha256": "9235db47112da81b85591c79ecb9ae2574e5e72207056e976472f90616286185"
+    },
+    {
+      "path": ".obsidian/plugins/dataview/styles.css",
+      "src": "vault/.obsidian/plugins/dataview/styles.css",
+      "action": "install",
+      "sha256": "3306dd9032e00f989ba7233a37fd255bc4d3f4340cee661762e952f3f6aa1de9"
+    },
+    {
+      "path": ".obsidian/plugins/excalidraw-extras/main.js",
+      "src": "vault/.obsidian/plugins/excalidraw-extras/main.js",
+      "action": "install",
+      "sha256": "067a89e70b4a01a24eaf8cf16adc2f17c1a0d5c855cf3d0017ba8b1288858f42"
+    },
+    {
+      "path": ".obsidian/plugins/excalidraw-extras/manifest.json",
+      "src": "vault/.obsidian/plugins/excalidraw-extras/manifest.json",
+      "action": "install",
+      "sha256": "6d931e6d8baebc4b27d8fc5b9cebe0b1de64020799833f6e9b6a7741c2d29a42"
+    },
+    {
+      "path": ".obsidian/plugins/excalidraw-extras/styles.css",
+      "src": "vault/.obsidian/plugins/excalidraw-extras/styles.css",
+      "action": "install",
+      "sha256": "3de04a6882b3e43b48f81231962c5f52afbd7146cc986fb0c86631ac5de30eda"
+    },
+    {
+      "path": ".obsidian/plugins/homepage/data.json",
+      "src": "vault/.obsidian/plugins/homepage/data.json",
+      "action": "install",
+      "sha256": "4aeecbda225b990327731e6df708fddcfbcde59a5eac827cfc3435e5f8af2340"
+    },
+    {
+      "path": ".obsidian/plugins/homepage/main.js",
+      "src": "vault/.obsidian/plugins/homepage/main.js",
+      "action": "install",
+      "sha256": "eedec88d19fa7bb03a64abdff8da8de8c2cfa04d4bf6c7d4040ca993caee16f7"
+    },
+    {
+      "path": ".obsidian/plugins/homepage/manifest.json",
+      "src": "vault/.obsidian/plugins/homepage/manifest.json",
+      "action": "install",
+      "sha256": "519783c5a913d4e3591b1cc9896d84bc8d5e4a210cf032d92fabe0ceaf6d731c"
+    },
+    {
+      "path": ".obsidian/plugins/homepage/styles.css",
+      "src": "vault/.obsidian/plugins/homepage/styles.css",
+      "action": "install",
+      "sha256": "bf346def46e6626446c54983f7e6ce4775b84b01159cd046301e9be5c3407589"
+    },
+    {
+      "path": ".obsidian/plugins/journals/data.json",
+      "src": "vault/.obsidian/plugins/journals/data.json",
+      "action": "install",
+      "sha256": "6528fd645c67fd41d466729ce8e2e35beb668b9cb8feaddcb1902ec5aa413437"
+    },
+    {
+      "path": ".obsidian/plugins/journals/main.js",
+      "src": "vault/.obsidian/plugins/journals/main.js",
+      "action": "install",
+      "sha256": "93094001085a317462d8afd66026bac9dca9ac3255321a039e334ace5ee4a26c"
+    },
+    {
+      "path": ".obsidian/plugins/journals/manifest.json",
+      "src": "vault/.obsidian/plugins/journals/manifest.json",
+      "action": "install",
+      "sha256": "4bce05556c400d6e7b43d88d63e8db06e2c792e5868d7514c9054ce18abf2b3d"
+    },
+    {
+      "path": ".obsidian/plugins/journals/styles.css",
+      "src": "vault/.obsidian/plugins/journals/styles.css",
+      "action": "install",
+      "sha256": "ccc758f802b56772f3296ba97c2a21b092a64451ef85f4b324166ae5893fdab6"
+    },
+    {
+      "path": ".obsidian/plugins/js-engine/main.js",
+      "src": "vault/.obsidian/plugins/js-engine/main.js",
+      "action": "install",
+      "sha256": "e00e57acf01cc40bb88c5b687306b413be44096d19e7f264fe0b10e24b4d19d2"
+    },
+    {
+      "path": ".obsidian/plugins/js-engine/manifest.json",
+      "src": "vault/.obsidian/plugins/js-engine/manifest.json",
+      "action": "install",
+      "sha256": "ceda8901bf452c340310f8753b336e85216e42cc0f37ee99de7be764493b4894"
+    },
+    {
+      "path": ".obsidian/plugins/js-engine/styles.css",
+      "src": "vault/.obsidian/plugins/js-engine/styles.css",
+      "action": "install",
+      "sha256": "b1b15a00e6f49cd67747548bfca12d89a158237a8312af6e05f6cec36f24016d"
+    },
+    {
+      "path": ".obsidian/plugins/note-mover-shortcut/data.json",
+      "src": "vault/.obsidian/plugins/note-mover-shortcut/data.json",
+      "action": "install",
+      "sha256": "ca9639952c7deda7071f269097190e901cd1d7d9a4d1d789478ba3027b183def"
+    },
+    {
+      "path": ".obsidian/plugins/note-mover-shortcut/main.js",
+      "src": "vault/.obsidian/plugins/note-mover-shortcut/main.js",
+      "action": "install",
+      "sha256": "676b6d79b8c29356cc18a2445b8030743146706497645197132160f6833c5c35"
+    },
+    {
+      "path": ".obsidian/plugins/note-mover-shortcut/manifest.json",
+      "src": "vault/.obsidian/plugins/note-mover-shortcut/manifest.json",
+      "action": "install",
+      "sha256": "7adfd47c9c60343d0a640435c009736a815d8613ffdb1190be9bae6808541757"
+    },
+    {
+      "path": ".obsidian/plugins/note-mover-shortcut/styles.css",
+      "src": "vault/.obsidian/plugins/note-mover-shortcut/styles.css",
+      "action": "install",
+      "sha256": "c3b46239e08a0097a1689ff14528d7ffdeb4dace27711cb7a62ccb4544407d51"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-charts/main.js",
+      "src": "vault/.obsidian/plugins/obsidian-charts/main.js",
+      "action": "install",
+      "sha256": "c160e73eac344e8ba0030186ce7a16895c39061639f5a8e65b90bf7e892365b3"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-charts/manifest.json",
+      "src": "vault/.obsidian/plugins/obsidian-charts/manifest.json",
+      "action": "install",
+      "sha256": "582e59ad457b7964e8ef9f74b6b8e398924d0b78780801231315feeb4051ab39"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-charts/styles.css",
+      "src": "vault/.obsidian/plugins/obsidian-charts/styles.css",
+      "action": "install",
+      "sha256": "fb86a2acfaa390a8f1c5cac76231e0fc788835859a08fa4d72b57aedbe041d4a"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-excalidraw-plugin/data.json",
+      "src": "vault/.obsidian/plugins/obsidian-excalidraw-plugin/data.json",
+      "action": "install",
+      "sha256": "e7aa5c1fffd18224cfa0ae67f14d2fda6e68c8d7bd522679906eac938f8b7a10"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-excalidraw-plugin/main.js",
+      "src": "vault/.obsidian/plugins/obsidian-excalidraw-plugin/main.js",
+      "action": "install",
+      "sha256": "86027c9f881d70069f40d1fdf63d38868c606c8000169d730cc68c62a6978a77"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-excalidraw-plugin/manifest.json",
+      "src": "vault/.obsidian/plugins/obsidian-excalidraw-plugin/manifest.json",
+      "action": "install",
+      "sha256": "4880b885c50643ef848d31cea829776ca2e96747353aee334d71e875f79d31c0"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-excalidraw-plugin/styles.css",
+      "src": "vault/.obsidian/plugins/obsidian-excalidraw-plugin/styles.css",
+      "action": "install",
+      "sha256": "173e9c161a01c53b3c173344e023de4d327fd0658e476961b46b0e6a93117ded"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-latex-suite/data.json",
+      "src": "vault/.obsidian/plugins/obsidian-latex-suite/data.json",
+      "action": "install",
+      "sha256": "1796adf9c04b70d0d42fbeec56416ba9f89ba8b56d867355a564d03809e55290"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-latex-suite/main.js",
+      "src": "vault/.obsidian/plugins/obsidian-latex-suite/main.js",
+      "action": "install",
+      "sha256": "fd93824a87a1a2ccd6804c2270296d76dbe009b0c226d9806a6dfec5cdb13151"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-latex-suite/manifest.json",
+      "src": "vault/.obsidian/plugins/obsidian-latex-suite/manifest.json",
+      "action": "install",
+      "sha256": "3201a8d5d2a01859dacdaf985d6d56545880a38f999c2147e5df2edb0a469365"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-latex-suite/styles.css",
+      "src": "vault/.obsidian/plugins/obsidian-latex-suite/styles.css",
+      "action": "install",
+      "sha256": "a2e2ef4dea479e9c2377f0a9883fe539fc2b129b244863424309f8f92c1dc814"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-meta-bind-plugin/data.json",
+      "src": "vault/.obsidian/plugins/obsidian-meta-bind-plugin/data.json",
+      "action": "install",
+      "sha256": "148f17648dddb3ef36c746a99eea1acb3f2e1799f5a6c48c9cbc452fe462e1a5"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-meta-bind-plugin/main.js",
+      "src": "vault/.obsidian/plugins/obsidian-meta-bind-plugin/main.js",
+      "action": "install",
+      "sha256": "bc9a9234bd62bbf76889298b03eaab226efc4b3d1bc75bb766b61b8203bd5323"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-meta-bind-plugin/manifest.json",
+      "src": "vault/.obsidian/plugins/obsidian-meta-bind-plugin/manifest.json",
+      "action": "install",
+      "sha256": "3c1dff1e36a17811851f3c7446b875cf901288b73261caea61bc0d440d3c4325"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-meta-bind-plugin/styles.css",
+      "src": "vault/.obsidian/plugins/obsidian-meta-bind-plugin/styles.css",
+      "action": "install",
+      "sha256": "97069e183224c55428fe0b983d42435aa2cd4ac14d0f50186138b4751ad55d61"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-spaced-repetition/data.json",
+      "src": "vault/.obsidian/plugins/obsidian-spaced-repetition/data.json",
+      "action": "install",
+      "sha256": "eff1abeeef937e11143ea479ee7ebac2cd1926d6cecaf1a5b9987934eded4b83"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-spaced-repetition/main.js",
+      "src": "vault/.obsidian/plugins/obsidian-spaced-repetition/main.js",
+      "action": "install",
+      "sha256": "e46f3172a9dc4968de3dad5fa45eea7c20c52ea4f5760bd88444043495652cea"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-spaced-repetition/manifest.json",
+      "src": "vault/.obsidian/plugins/obsidian-spaced-repetition/manifest.json",
+      "action": "install",
+      "sha256": "6b4bf78256cd0ef8816fa2cf4f00248c01b18066f8e69fee969d48a3791bcd65"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian-spaced-repetition/styles.css",
+      "src": "vault/.obsidian/plugins/obsidian-spaced-repetition/styles.css",
+      "action": "install",
+      "sha256": "c62ae5fab547d74d8446e05aa20cb55efebbfa7cd0e0743c951dcc2b77b49abd"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian42-brat/brat-migrations.json",
+      "src": "vault/.obsidian/plugins/obsidian42-brat/brat-migrations.json",
+      "action": "install",
+      "sha256": "d2d9c548604fe56da36282d50fa074179754217fb16094bdcd46e5d69beff528"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian42-brat/main.js",
+      "src": "vault/.obsidian/plugins/obsidian42-brat/main.js",
+      "action": "install",
+      "sha256": "44956ba123c4d1a1ed841931654490027f19822d7927f4077f64d2d22bf1e892"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian42-brat/manifest.json",
+      "src": "vault/.obsidian/plugins/obsidian42-brat/manifest.json",
+      "action": "install",
+      "sha256": "42fc033124eada81cbda727061b22e9cc0588bf993366cd9c23ba72fd8e81e01"
+    },
+    {
+      "path": ".obsidian/plugins/obsidian42-brat/styles.css",
+      "src": "vault/.obsidian/plugins/obsidian42-brat/styles.css",
+      "action": "install",
+      "sha256": "47bbeb6e1692083e7ac668e87759c76fce7c3085265808b3d3d365742191d5f9"
+    },
+    {
+      "path": ".obsidian/plugins/pexels-banner/data.json",
+      "src": "vault/.obsidian/plugins/pexels-banner/data.json",
+      "action": "install",
+      "sha256": "d5560bd05cf2d1543495f2f73523bc5258aeb1d6df47f8de9642486930169557"
+    },
+    {
+      "path": ".obsidian/plugins/pexels-banner/main.js",
+      "src": "vault/.obsidian/plugins/pexels-banner/main.js",
+      "action": "install",
+      "sha256": "9b6d569ad6cf40825086e807db68a1a1b424d35345bfc027e78dcef945806a24"
+    },
+    {
+      "path": ".obsidian/plugins/pexels-banner/manifest.json",
+      "src": "vault/.obsidian/plugins/pexels-banner/manifest.json",
+      "action": "install",
+      "sha256": "84102fd23e8780cc5bc3a13f30cd7b9ccf156546553791fe6ccfc6911ba605f8"
+    },
+    {
+      "path": ".obsidian/plugins/pexels-banner/styles.css",
+      "src": "vault/.obsidian/plugins/pexels-banner/styles.css",
+      "action": "install",
+      "sha256": "2469481bd61fefb09833b4ec68f13d628913e3bb4049ecd6b305225c301fc1ef"
+    },
+    {
+      "path": ".obsidian/plugins/quickadd/data.json",
+      "src": "vault/.obsidian/plugins/quickadd/data.json",
+      "action": "install",
+      "sha256": "a4eba3d9ac154a9b5c8643f5e7f3960e8dce4ea8984576ded8415468773b91b3"
+    },
+    {
+      "path": ".obsidian/plugins/quickadd/main.js",
+      "src": "vault/.obsidian/plugins/quickadd/main.js",
+      "action": "install",
+      "sha256": "40fa3a1f0435e6e1ae8800bc5d3a234005a972f6cc2f9436c58e8e0727a75bed"
+    },
+    {
+      "path": ".obsidian/plugins/quickadd/manifest.json",
+      "src": "vault/.obsidian/plugins/quickadd/manifest.json",
+      "action": "install",
+      "sha256": "c045df3bf9601eef8a8f84335f65cd5c424cecee61ac3b3819f994a9a3aece6c"
+    },
+    {
+      "path": ".obsidian/plugins/quickadd/styles.css",
+      "src": "vault/.obsidian/plugins/quickadd/styles.css",
+      "action": "install",
+      "sha256": "349a2972e2e274fbe6293a4479200114c5057a148c8f3edf3716d437ff89d39e"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/data.json",
+      "src": "vault/.obsidian/plugins/templater-obsidian/data.json",
+      "action": "install",
+      "sha256": "a2f973e577643f5cdfdac6f3a04ef335df75ffe293860be32a1b2be3d6e7adfa"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/main.js",
+      "src": "vault/.obsidian/plugins/templater-obsidian/main.js",
+      "action": "install",
+      "sha256": "c41ea9f4990934faa8efacabeda12222714d1d4c823e22724c8cc14789fa834e"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/manifest.json",
+      "src": "vault/.obsidian/plugins/templater-obsidian/manifest.json",
+      "action": "install",
+      "sha256": "91c9fa8510082fffa0b3d022aac4986e3b392295b1126e847ead7ed7289169b8"
+    },
+    {
+      "path": ".obsidian/plugins/templater-obsidian/styles.css",
+      "src": "vault/.obsidian/plugins/templater-obsidian/styles.css",
+      "action": "install",
+      "sha256": "67a6dd2d1d6dedca1287c334ca884ec4196433f71ca47388a0bd3eac14cf8b5f"
+    },
+    {
+      "path": ".obsidian/plugins/workspaces-plus/data.json",
+      "src": "vault/.obsidian/plugins/workspaces-plus/data.json",
+      "action": "install",
+      "sha256": "f828a31bf830ce462c180b230a28f150d9421169e397d40cc772b38275d3ddb1"
+    },
+    {
+      "path": ".obsidian/plugins/workspaces-plus/main.js",
+      "src": "vault/.obsidian/plugins/workspaces-plus/main.js",
+      "action": "install",
+      "sha256": "ed1d9dd4cf4b445929e81036a36c94412f070fdd4ecb60a5f2607d2cc4400f54"
+    },
+    {
+      "path": ".obsidian/plugins/workspaces-plus/manifest.json",
+      "src": "vault/.obsidian/plugins/workspaces-plus/manifest.json",
+      "action": "install",
+      "sha256": "a029d0619c21f32477a5064041c27c59bc522aa3ff1695ca0797be51ce75d8c6"
+    },
+    {
+      "path": ".obsidian/plugins/workspaces-plus/styles.css",
+      "src": "vault/.obsidian/plugins/workspaces-plus/styles.css",
+      "action": "install",
+      "sha256": "f27aedfbb267a6aead41617709b79d9f693cb69660a1bcbde4983ab6f047033d"
     }
   ],
   "migrations": []

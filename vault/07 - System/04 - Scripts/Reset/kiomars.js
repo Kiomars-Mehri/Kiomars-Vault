@@ -15,13 +15,17 @@
      Kiomars Board.md · Kiomars Calendar.md · Kiomars Budget.md · the 5 system notes in 04 - Matrix ·
      07 - System / 01 - Templates (Permanent, Usable) · 02 - Bases (the 4 matrix bases) ·
      03 - Charts · 04 - Scripts · 05 - Prompts (root files) · .obsidian/snippets (*.css) ·
-     .obsidian/hotkeys.json and workspace(s).json (seeded once, then never overwritten)
+     .obsidian/hotkeys.json and workspace(s).json (seeded once, then never overwritten) ·
+     bundled plugins and the core/community plugin switches, through the manifest's `extras` list
+   Extras are additive only: a plugin file is written only when it is missing (your installed
+   version and its settings are never overwritten), a core switch is only turned ON (never off),
+   and a community plugin is only enabled when it is being installed for the first time.
    Never, whatever a release says:
      00, 01, 02, 03, 05, 06, 99 · every "User" folder and User.css · the calendar, budget and board data files ·
-     06 - Assets, 07 - Attachments, Excalidraw, Copilot · plugins, themes, app settings, .trash …
+     06 - Assets, 07 - Attachments, Excalidraw, Copilot · themes, app settings, your plugin switches, .trash …
    ===================================================================== */
 
-const SCRIPT_VERSION = "0.2.0";
+const SCRIPT_VERSION = "0.3.0";
 const DEFAULT_REPO = "Kiomars-Mehri/Kiomars-Vault";                      // owner/name of the public repository
 const RESET_DIR = "07 - System/04 - Scripts/Reset";
 const STATE_PATH = `${RESET_DIR}/state.json`;
@@ -68,6 +72,21 @@ function isAllowed(p) {
   if (!ALLOWED_EXT.has(p.split(".").pop().toLowerCase())) return false;
   if (DENY.some((f) => f(segs, p))) return false;
   return ZONES.some((z) => z.re.test(p));
+}
+/* The narrow second door for `manifest.extras`: the two plugin-switch files and plugin root files.
+   It is separate from isAllowed on purpose, so an ordinary manifest `file` still cannot touch .obsidian. */
+const EXTRA_ZONES = [
+  /^\.obsidian\/core-plugins\.json$/,
+  /^\.obsidian\/community-plugins\.json$/,
+  /^\.obsidian\/plugins\/[^/]+\/[^/]+$/
+];
+function isExtraAllowed(p) {
+  if (typeof p !== "string" || !p || p.startsWith("/") || p.includes("\\") || p.includes("\0")) return false;
+  const segs = p.split("/");
+  if (segs.some((s) => !s || s === "." || s === "..")) return false;
+  if (!ALLOWED_EXT.has(p.split(".").pop().toLowerCase())) return false;
+  if (segs.some((s) => s.toLowerCase() === "user")) return false;
+  return segs[0] === ".obsidian" && EXTRA_ZONES.some((re) => re.test(p));
 }
 
 module.exports = async (params) => {
@@ -117,6 +136,13 @@ module.exports = async (params) => {
     for (const f of m.files) {
       if (!f || typeof f.path !== "string" || typeof f.src !== "string" || !["managed", "seed"].includes(f.policy) || !/^[a-f0-9]{64}$/.test(f.sha256 || ""))
         throw new Error("The manifest has a malformed entry: " + JSON.stringify(f));
+    }
+    if (m.extras !== undefined) {
+      if (!Array.isArray(m.extras)) throw new Error("The manifest's extras list is malformed.");
+      for (const e of m.extras) {
+        if (!e || typeof e.path !== "string" || typeof e.src !== "string" || !["enable", "addIds", "install"].includes(e.action) || !/^[a-f0-9]{64}$/.test(e.sha256 || ""))
+          throw new Error("The manifest has a malformed extra: " + JSON.stringify(e));
+      }
     }
     return m;
   }
@@ -175,16 +201,60 @@ module.exports = async (params) => {
     return {plan, refused};
   }
 
+  /* --------------------- extras: bundled plugins + switches --------------------- */
+  const EXTRA_ACTIONS = new Set(["enable", "addIds", "install"]);
+  async function buildExtrasPlan(repo, tag, manifest) {
+    const list = Array.isArray(manifest.extras) ? manifest.extras : [];
+    const plan = [];
+    for (const e of list) {
+      if (!EXTRA_ACTIONS.has(e.action) || !isExtraAllowed(e.path)) { plan.push({extra: e, action: "refused"}); continue; }
+      const exists = await ad.exists(e.path);
+      if (e.action === "install") {
+        if (!exists) plan.push({extra: e, action: "add"});
+        else plan.push({extra: e, action: (await hashOf(e.path)) === e.sha256 ? "adopt" : "keep"});
+        continue;
+      }
+      if (!exists) { plan.push({extra: e, action: "add"}); continue; }
+      let local;
+      try { local = JSON.parse(await ad.read(e.path)); } catch { local = undefined; }
+      if (e.action === "enable" && (!local || typeof local !== "object" || Array.isArray(local))) { plan.push({extra: e, action: "skip"}); continue; }
+      if (e.action === "addIds" && !Array.isArray(local)) { plan.push({extra: e, action: "skip"}); continue; }
+      const buf = await getBuf(repo, tag, e.src);
+      if ((await sha(buf)) !== e.sha256) throw new Error(`Checksum mismatch for ${e.src}. Update cancelled, nothing was changed.`);
+      const inc = JSON.parse(new TextDecoder().decode(buf));
+      if (e.action === "enable") {
+        const needs = Object.entries(inc).some(([k, v]) => v === true && local[k] !== true);
+        plan.push({extra: e, action: needs ? "merge" : "adopt", buf});
+      } else {
+        if (!Array.isArray(inc)) throw new Error(`The release's ${e.path} is not a list. Update cancelled, nothing was changed.`);
+        const ids = [];
+        for (const id of inc) {
+          if (typeof id !== "string" || local.includes(id)) continue;
+          if (await ad.exists(`.obsidian/plugins/${id}`)) continue;      // a plugin you removed on purpose stays off
+          ids.push(id);
+        }
+        plan.push({extra: e, action: ids.length ? "merge" : "adopt", buf, ids});
+      }
+    }
+    return plan;
+  }
+
   async function runUpdate(state) {
     notice("Checking for updates…");
     const tag = await latestTag(state.repo);
     const manifest = await getManifest(state.repo, tag);
-    if (state.version && cmp(manifest.version, state.version) <= 0) {
+    const extras = await buildExtrasPlan(state.repo, tag, manifest);
+    const extrasToWrite = extras.filter((e) => e.action === "add" || e.action === "merge");
+    const extraRefused = extras.filter((e) => e.action === "refused").map((e) => e.extra.path);
+    const upToDate = state.version && cmp(manifest.version, state.version) <= 0;
+    if (upToDate && !extrasToWrite.length) {
+      if (extraRefused.length) { await qa.infoDialog("Kiomars — update refused", "This release wants to write where the script does not allow:\n\n" + extraRefused.slice(0, 15).join("\n") + (extraRefused.length > 15 ? "\n…" : "") + "\n\nNothing was changed."); return; }
       await qa.infoDialog("Kiomars", `You are up to date (version ${state.version}).`);
       state.lastCheck = new Date().toISOString(); await saveState(state); return;
     }
     const {plan, refused} = await buildPlan(manifest, state);
-    if (refused.length) { await qa.infoDialog("Kiomars — update refused", "This release wants to write where the script does not allow:\n\n" + refused.slice(0, 15).join("\n") + (refused.length > 15 ? "\n…" : "") + "\n\nNothing was changed."); return; }
+    const refusedAll = refused.concat(extraRefused);
+    if (refusedAll.length) { await qa.infoDialog("Kiomars — update refused", "This release wants to write where the script does not allow:\n\n" + refusedAll.slice(0, 15).join("\n") + (refusedAll.length > 15 ? "\n…" : "") + "\n\nNothing was changed."); return; }
 
     const by = (a) => plan.filter((p) => p.action === a);
     const conflicts = by("conflict");
@@ -194,12 +264,13 @@ module.exports = async (params) => {
     const toWrite = plan.filter((p) => p.action === "add" || p.action === "update" || (p.action === "conflict" && replace.includes(p.path)));
     const selfFiles = toWrite.filter((p) => isSelf(p.path));
     const summary = [
-      `Version ${state.version || "(new install)"}  →  ${manifest.version}`, ``,
+      upToDate ? `Version ${manifest.version} (current) — only the bundled plugins/switches are missing` : `Version ${state.version || "(new install)"}  →  ${manifest.version}`, ``,
       `New files:         ${by("add").length}`,
       `Updated files:     ${by("update").length}`,
       `Replaced (yours):  ${replace.length}   — backed up first`,
       `Kept as yours:     ${keepMine.length + by("keep-edited").length}`,
       `Already current:   ${by("adopt").length + by("keep").length}`,
+      `New plugin/config: ${extrasToWrite.length}   (plugins only if missing, switches only turned on)`,
       ``,
       `Script files in this update: ${toWrite.filter((p) => isScript(p.path)).length}  (they run inside Obsidian — you trust this repository)`,
       selfFiles.length ? `This update also replaces the updater itself (${selfFiles.length} file(s) in the Reset folder).` : (by("skip-self").length ? `Updater self-update is OFF: ${by("skip-self").length} Reset file(s) skipped.` : "")
@@ -213,6 +284,11 @@ module.exports = async (params) => {
       if ((await sha(buf)) !== p.file.sha256) throw new Error(`Checksum mismatch for ${p.file.src}. Update cancelled, nothing was changed.`);
       incoming.set(p.path, buf);
     }
+    for (const e of extrasToWrite) {
+      const buf = e.buf || await getBuf(state.repo, tag, e.extra.src);
+      if ((await sha(buf)) !== e.extra.sha256) throw new Error(`Checksum mismatch for ${e.extra.src}. Update cancelled, nothing was changed.`);
+      incoming.set(e.extra.path, buf);
+    }
     for (const p of selfFiles.filter((x) => x.path.endsWith("/kiomars.js"))) {            // never install an updater that cannot even be parsed
       try { new Function("module", "exports", "require", new TextDecoder().decode(incoming.get(p.path))); }
       catch (e) { throw new Error("The new updater has a syntax error, so it was NOT installed and nothing was changed: " + e.message); }
@@ -222,8 +298,25 @@ module.exports = async (params) => {
     // phase 2 — backups, then writes (the Reset folder is last)
     backupRoot = null;
     for (const p of toWrite) await backupFile(p.path);
+    for (const e of extrasToWrite) if (e.action === "merge") await backupFile(e.extra.path);
     for (const p of toWrite) await writeBin(p.path, incoming.get(p.path));
     for (const p of keepMine) await writeBin(`${RESET_DIR}/Updates/${manifest.version}/${p.path}`, incoming.get(p.path));
+    for (const e of extrasToWrite) {
+      const p = e.extra.path, buf = incoming.get(p);
+      if (e.action === "add") { await writeBin(p, buf); continue; }
+      let local;
+      try { local = JSON.parse(await ad.read(p)); } catch { continue; }       // changed to invalid JSON meanwhile: leave it alone
+      if (e.extra.action === "enable") {
+        const inc = JSON.parse(new TextDecoder().decode(buf));
+        if (!inc || typeof inc !== "object" || Array.isArray(inc) || !local || typeof local !== "object" || Array.isArray(local)) continue;
+        for (const [k, v] of Object.entries(inc)) if (v === true) local[k] = true;   // only ever turn switches ON
+      } else {
+        if (!Array.isArray(local)) continue;
+        for (const id of e.ids || []) if (!local.includes(id)) local.push(id);
+      }
+      await ensureDir(dirOf(p));
+      await ad.write(p, JSON.stringify(local, null, 2) + "\n");
+    }
 
     for (const p of plan) {
       if (["add", "update", "adopt"].includes(p.action) || (p.action === "conflict" && replace.includes(p.path))) state.files[p.path] = {sha256: p.file.sha256, version: manifest.version};
@@ -235,7 +328,8 @@ module.exports = async (params) => {
     await pruneBackups();
     await qa.infoDialog("Kiomars", `Updated to ${manifest.version}.` +
       (selfFiles.length ? `\n\nThe updater itself changed. Close this and run the Kiomars command again (restart Obsidian if the old version still opens).\nIf the new updater ever misbehaves, your previous copy is in ${backupRoot}.` : "") +
-      `\n\nTurn the CSS snippets off and on (Settings → Appearance) to see style changes.` +
+      (extrasToWrite.length ? `\n\n${extrasToWrite.length} bundled plugin/config item(s) were applied. If a new plugin does not appear, turn it on in Settings → Community plugins.` : "") +
+      (upToDate && extrasToWrite.length ? "" : `\n\nTurn the CSS snippets off and on (Settings → Appearance) to see style changes.`) +
       (backupRoot && !selfFiles.length ? `\n\nBackup: ${backupRoot}` : "") +
       (keepMine.length ? `\n\nNew versions of ${keepMine.length} file(s) you edited are in ${RESET_DIR}/Updates/${manifest.version}/ for you to merge by hand.` : "") +
       (by("skip-self").length ? `\n\nUpdater self-update is OFF: ${by("skip-self").length} file(s) in the Reset folder were skipped. Turn it on in the menu and update again when you are ready.` : ""));
@@ -357,4 +451,4 @@ module.exports = async (params) => {
   }
 };
 // the publish tool and the tests read the very same safety rules, so there is only one copy to keep right
-module.exports.rules = {isAllowed, ZONES, RESET_DIR, SCRIPT_VERSION};
+module.exports.rules = {isAllowed, isExtraAllowed, ZONES, RESET_DIR, SCRIPT_VERSION};

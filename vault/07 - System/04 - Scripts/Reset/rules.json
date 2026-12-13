@@ -31,6 +31,12 @@
     "**"
   ],
   "_directories_about": "Folders that must exist in a download even when they contain no files. Empty folders cannot travel in git or a zip by themselves, so publish.mjs keeps a .gitkeep marker in the repo and pack.mjs turns them into real folder entries (the marker itself is never shipped).",
+  "_extras_about": "Bundled plugins and plugin switches. These files still ship in the first download, but they also travel in a separate `extras` list in manifest.json so an update can apply them. `enable` turns on the true switches from core-plugins.json without turning anything off; `addIds` adds an id to community-plugins.json only when that plugin is being installed for the first time; `install` writes a plugin file only when it is missing (your plugin versions, settings and your own switches are never overwritten). Old updaters ignore this list, so releases stay backwards compatible.",
+  "extras": {
+    ".obsidian/core-plugins.json": "enable",
+    ".obsidian/community-plugins.json": "addIds",
+    ".obsidian/plugins/*/*": "install"
+  },
   "directories": [
     "02 - Inkstone/04 - Quarterly/2026",
     "07 - System/01 - Templates/User",

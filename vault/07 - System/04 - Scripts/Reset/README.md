@@ -6,7 +6,7 @@ Everything that updates, resets and publishes this vault lives in this folder:
 | File | What it is |
 | --- | --- |
 | `kiomars.js` | The QuickAdd command. Update, reset, restore, status. **It can update itself.** |
-| `rules.json` | Which parts of the vault ship in a release (used by `publish.mjs`): `managed`, `seed`, `starter`. |
+| `rules.json` | Which parts of the vault ship in a release (used by `publish.mjs`): `managed`, `seed`, `starter`, `extras`. |
 | `publish.mjs` | Maintainer tool: copies the shipped parts of this vault into the GitHub repo folder and writes `manifest.json`. Keeps a `.gitkeep` in empty folders so git remembers them. |
 | `pack.mjs` | Maintainer tool: builds the release zip from `<repo>/vault`, with a real entry for every folder so empty ones survive unzipping. Strips the `.gitkeep` markers. |
 | `Kiomars Config.md` | Settings the Board reads (folders, calendar file, sleep target). Never overwritten by an update. |
@@ -34,7 +34,9 @@ Everything that updates, resets and publishes this vault lives in this folder:
 | `Kiomars Board.md`, `Kiomars Calendar.md`, `Kiomars Budget.md` | Updated |
 | `.obsidian/snippets` | `*.css` updated. `User.css`: never |
 | `.obsidian/hotkeys.json`, `workspace.json`, `workspaces.json` | Seeded once (only if missing), then **never overwritten** — your later edits win |
-| `.obsidian` plugins, themes, appearance/plugin settings | First download only (never updated) |
+| `.obsidian/plugins/**` (bundled plugins) | Installed **only when missing**; an installed plugin and its settings are never overwritten |
+| `.obsidian/core-plugins.json`, `community-plugins.json` | **Additive only**: a required core plugin is turned on and a newly installed community plugin is enabled; nothing is ever turned off and no plugin you disabled is re-enabled |
+| `.obsidian` themes, appearance and other plugin settings | First download only (never updated) |
 | `.trash` · `.copilot` · `.opencode` · chat history | **Never** |
 
 The Board, Calendar and Budget apps all ship in the same release: their HTML (and the Budget project file) and root bridge
@@ -43,11 +45,27 @@ notes update normally, while their `*-data.json` files never leave your vault.
 ### Starter files (first download only)
 
 `rules.json → starter` is the third list, used only by `publish.mjs`. It is currently `**`: everything that is
-not `managed` or `seed` — examples, assets, plugins, themes, snippets, hotkeys and plugin settings —
+not `managed`, `seed` or `extras` — examples, assets, themes, snippets, hotkeys and plugin settings —
 is copied into the release's `vault/` folder but **never written into `manifest.json`**. The updater therefore
 cannot install, overwrite, re-add or reset those files. Delete any of them whenever you like; an update will
 never bring them back. Your journal (`02 - Inkstone`) is excluded: dated pages are personal, and the Journals
 plugin creates them fresh.
+
+### Bundled plugins and switches (extras)
+
+`rules.json → extras` marks the plugin folders and the two switch files. They are normal first-download files,
+but they *also* get a separate `extras` list in `manifest.json` (never in `files`), so an update can deliver them
+while older updaters keep ignoring them:
+
+- `install` (`.obsidian/plugins/*/*`): write the file **only if it is missing**. An installed plugin keeps your
+  version, so Obsidian's own plugin updates are never rolled back.
+- `enable` (`.obsidian/core-plugins.json`): copy only the `true` switches from the release. A switch you turned
+  off stays off, and your other core-plugin choices are untouched.
+- `addIds` (`.obsidian/community-plugins.json`): add an id only when that plugin is being installed for the
+  first time (its folder was missing). A plugin you deliberately removed stays disabled.
+
+Because these entries live outside `manifest.files`, a v0.2-era updater can still read a new release: it simply
+ignores `extras` on the first pass, updates `kiomars.js`, and the next run applies them.
 
 ### Sanitizing the published copy
 
@@ -61,8 +79,9 @@ plugin creates them fresh.
 `publish.mjs` then refuses to publish if any key-like string or absolute home path survives in the packaged
 text files. The live vault keeps its keys and history, so your Copilot/Excalidraw setup keeps working.
 
-These limits are hard-coded in `kiomars.js` (the `ZONES` and `DENY` lists). A release cannot widen them, and `publish.mjs`
-refuses to publish anything the updater would refuse to install.
+These limits are hard-coded in `kiomars.js` (the `ZONES` and `DENY` lists; the two plugin-switch files and plugin
+root files use a separate, narrow `isExtraAllowed` list). A release cannot widen them, and `publish.mjs` refuses to
+publish anything either allow-list would refuse.
 
 If you edited a shipped file, an update never replaces it silently: you tick the files you *do* want replaced, and the new
 version of the others is saved in `Updates/<version>/` for you to merge by hand.
@@ -100,5 +119,6 @@ so a folder you create today ships in the next release — while tool caches (`.
 `Reset/state.json`, the `dev/` tests, `**/User/**` and `User.css`, plugin backup files (`*.bak`), and the
 calendar/budget/board `*-data.json` files. These are personal or operational. The apps create their data files on first use.
 
-Hotkeys and workspace layouts are `seed`: installed once, never overwritten. Plugin settings and themes are
-`starter`: included in the first download, then left entirely to you.
+Hotkeys and workspace layouts are `seed`: installed once, never overwritten. Bundled plugin files and the two
+switch files are `extras`: installed only when missing and merged additively on update. Other plugin settings and
+themes are `starter`: included in the first download, then left entirely to you.

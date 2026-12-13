@@ -9,6 +9,8 @@
 //   managed  updated on every update (with a backup if you edited the file)
 //   seed     installed once, never overwritten
 //   starter  first download only — in the mirror, never in manifest.json
+//   extras   bundled plugins/switches — in the first download, and in a separate manifest list an
+//            update may apply without ever downgrading a plugin or turning one of your switches off
 //   sanitize redacts only the PUBLISHED copy (keys, history); your vault is never modified
 import fs from "fs";
 import path from "path";
@@ -56,6 +58,20 @@ for (const f of walk(VAULT)) {
 }
 if (!chosen.size) die("No files matched rules.json — is this the right vault?");
 
+/* 1a. bundled plugins and plugin switches ("extras"). They are ordinary starter files in the mirror,
+       but they also get their own list in manifest.json: `files` stays limited to the paths an older
+       updater already accepts, while the extras list can add a plugin or turn on a core plugin. */
+const extraRules = Object.entries(RULES.extras || {}).map(([g, action]) => [rx(g), action]);
+const extraAction = (p) => { let a = null; for (const [r, act] of extraRules) if (r.test(p)) a = act; return a; };
+const extras = new Map();
+for (const f of walk(VAULT)) {
+  const p = rel(f), action = extraAction(p);
+  if (!action || isExcluded(p)) continue;
+  extras.set(p, action);
+}
+const extraDupes = [...extras.keys()].filter((p) => ["managed", "seed"].includes(chosen.get(p)));
+if (extraDupes.length) die("rules.json lists these as both extras and managed/seed files (pick one):\n  " + extraDupes.join("\n  "));
+
 /* 1b. folders that must survive the trip even when they hold no files.
       Git and zip both forget empty directories, so the mirror gets a .gitkeep marker
       (never shipped, never in the manifest) and pack.mjs adds the real folder entry. */
@@ -66,6 +82,7 @@ const addParents = (p) => { const s = p.split("/"); for (let i = 1; i < s.length
 const wantedDirs = (RULES.directories || []).filter(cleanDir);
 for (const d of wantedDirs) addParents(d), dirs.add(d);
 for (const p of chosen.keys()) addParents(p);
+for (const p of extras.keys()) addParents(p);
 /* Every folder you keep (even a brand-new empty one) should reach the download, but tool caches never do. */
 const SKIP_SCAN = [/^\./, /^07 - System\/copilot(?:\/|$)/, /^07 - System\/04 - Scripts\/Reset\/(?:Backups|Updates|dev)(?:\/|$)/, /(?:^|\/)node_modules(?:\/|$)/];
 const scanDirs = (abs, r) => {
@@ -110,11 +127,15 @@ const sanitize = (p, buf) => {
 };
 const buffers = new Map();
 for (const p of chosen.keys()) buffers.set(p, sanitize(p, fs.readFileSync(path.join(VAULT, p))));
+for (const p of extras.keys()) if (!buffers.has(p)) buffers.set(p, sanitize(p, fs.readFileSync(path.join(VAULT, p))));
 
 /* 3. nothing may ship that the updater itself would refuse to install.
       `starter` files are the exception: they go into the first download and the mirror,
       but never into manifest.json, so the updater can never install or touch them. */
-const refused = [...chosen.entries()].filter(([p, policy]) => policy !== "starter" && !ENGINE.isAllowed(p)).map(([p]) => p);
+const refused = [
+  ...[...chosen.entries()].filter(([p, policy]) => policy !== "starter" && !ENGINE.isAllowed(p)).map(([p]) => p),
+  ...[...extras.keys()].filter((p) => !ENGINE.isExtraAllowed(p))
+];
 if (refused.length) die("rules.json selects files the updater is not allowed to install (fix rules.json or move the files):\n  " + refused.join("\n  "));
 
 /* 4. never publish secrets — checked on the redacted copies, not on your vault */
@@ -139,17 +160,26 @@ const files = [...chosen.entries()].filter(([, policy]) => policy !== "starter")
   if (p === "07 - System/04 - Scripts/Reset/Kiomars Config.md") e.id = "config";
   return e;
 });
+const extraList = [...extras.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([p, action]) => {
+  const buf = buffers.get(p);
+  return { path: p, src: "vault/" + p, action, sha256: crypto.createHash("sha256").update(buf).digest("hex") };
+});
 const mirror = path.join(REPO, "vault");
 const keepsAt = new Set(keeps.map((d) => d + "/.gitkeep"));
-const stale = fs.existsSync(mirror) ? walk(mirror).map((f) => path.relative(mirror, f).split(path.sep).join("/")).filter((p) => !chosen.has(p) && !keepsAt.has(p)) : [];
-const manifest = { name: "Kiomars Vault", schema: 2, version, minScript: RULES.minScript || "0.2.0", files, migrations: RULES.migrations || [] };
+const stale = fs.existsSync(mirror) ? walk(mirror).map((f) => path.relative(mirror, f).split(path.sep).join("/")).filter((p) => !chosen.has(p) && !extras.has(p) && !keepsAt.has(p)) : [];
+const manifest = { name: "Kiomars Vault", schema: 2, version, minScript: RULES.minScript || "0.2.0", files, ...(extraList.length ? { extras: extraList } : {}), migrations: RULES.migrations || [] };
 
 console.log(`\nVault:    ${VAULT}\nRepo:     ${REPO}\nVersion:  ${version}${DRY ? "   (dry run — nothing written)" : ""}\n`);
 const count = (k) => [...chosen.values()].filter((v) => v === k).length;
 const cleaned = [...chosen.keys()].filter((p) => sanitizers.some(([r]) => r.test(p))).length;
 console.log(`  ${chosen.size} files  (${count("managed")} managed, ${count("seed")} seed, ${count("starter")} starter, first download only)   ${cleaned} sanitized   ${stale.length} stale file(s) removed from the mirror`);
+console.log(`  ${extras.size} bundled plugin/config file(s) in the update's "extras" (the first download gets them too)`);
 console.log(`  ${wantedDirs.length} folder(s) always present in a download (${keeps.length} kept with a .gitkeep marker, never shipped)`);
-if (DRY) { for (const [p, policy] of [...chosen.entries()].sort((a, b) => a[0].localeCompare(b[0]))) console.log(`  ${policy.padEnd(8)} ${p}`); process.exit(0); }
+if (DRY) {
+  for (const [p, policy] of [...chosen.entries()].sort((a, b) => a[0].localeCompare(b[0]))) console.log(`  ${policy.padEnd(8)} ${p}`);
+  for (const [p, action] of [...extras.entries()].sort((a, b) => a[0].localeCompare(b[0]))) console.log(`  extra/${action.padEnd(7)} ${p}`);
+  process.exit(0);
+}
 
 for (const p of stale) fs.rmSync(path.join(mirror, p));
 for (const d of dirs) fs.mkdirSync(path.join(mirror, d), { recursive: true });
