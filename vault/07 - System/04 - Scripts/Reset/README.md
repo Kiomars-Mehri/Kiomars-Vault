@@ -34,7 +34,7 @@ Everything that updates, resets and publishes this vault lives in this folder:
 | `Kiomars Board.md`, `Kiomars Calendar.md`, `Kiomars Budget.md` | Updated |
 | `.obsidian/snippets` | `*.css` updated. `User.css`: never |
 | `.obsidian/hotkeys.json`, `workspace.json`, `workspaces.json` | Seeded once (only if missing), then **never overwritten** — your later edits win |
-| `.obsidian/plugins/**` (bundled plugins) | Installed **only when missing**; an installed plugin and its settings are never overwritten |
+| `.obsidian/plugins/**` (bundled plugins) | Installed **only when missing**; your plugin versions and edited settings are never overwritten. A `data.json` you have not changed from a previously shipped default is refreshed (backed up first) |
 | `.obsidian/core-plugins.json`, `community-plugins.json` | **Additive only**: a required core plugin is turned on and a newly installed community plugin is enabled; nothing is ever turned off and no plugin you disabled is re-enabled |
 | `.obsidian` themes, appearance and other plugin settings | First download only (never updated) |
 | `.trash` · `.copilot` · `.opencode` · chat history | **Never** |
@@ -58,7 +58,10 @@ but they *also* get a separate `extras` list in `manifest.json` (never in `files
 while older updaters keep ignoring them:
 
 - `install` (`.obsidian/plugins/*/*`): write the file **only if it is missing**. An installed plugin keeps your
-  version, so Obsidian's own plugin updates are never rolled back.
+  version, so Obsidian's own plugin updates are never rolled back. A settings file (`*/data.json`) carries an extra
+  `previous` list: the hashes of the defaults earlier releases shipped. If your local copy still matches one of
+  them, you never edited it, so the release's settings replace it (backed up first). Anything else — your own
+  choices, a plugin's own changes — is kept. Older updaters ignore `previous` and simply keep the file, as before.
 - `enable` (`.obsidian/core-plugins.json`): copy only the `true` switches from the release. A switch you turned
   off stays off, and your other core-plugin choices are untouched.
 - `addIds` (`.obsidian/community-plugins.json`): add an id only when that plugin is being installed for the
@@ -73,6 +76,7 @@ ignores `extras` on the first pass, updates `kiomars.js`, and the next run appli
 
 - API keys, `userId` / keychain ids and absolute machine paths from plugin settings,
 - Note Mover history and Spaced Repetition schedules (they contain your note paths),
+- Attachment Management's rename history (`originalNameStorage`),
 - personal snippets from `appearance.json`, and
 - the `taskboneAPIkey` from Excalidraw.
 
@@ -127,5 +131,6 @@ up without waiting for the next release.
 calendar/budget/board `*-data.json` files. These are personal or operational. The apps create their data files on first use.
 
 Hotkeys and workspace layouts are `seed`: installed once, never overwritten. Bundled plugin files and the two
-switch files are `extras`: installed only when missing and merged additively on update. Other plugin settings and
-themes are `starter`: included in the first download, then left entirely to you.
+switch files are `extras`: installed only when missing and merged additively on update; bundled plugin settings
+are refreshed only while they still match a previously shipped default. Other plugin settings and themes are
+`starter`: included in the first download, then left entirely to you.

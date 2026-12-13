@@ -1,7 +1,7 @@
 {
   "name": "Kiomars Vault",
   "schema": 2,
-  "version": "0.3.5",
+  "version": "0.3.6",
   "minScript": "0.2.0",
   "files": [
     {
@@ -375,7 +375,7 @@
       "path": "07 - System/04 - Scripts/Reset/kiomars.js",
       "src": "vault/07 - System/04 - Scripts/Reset/kiomars.js",
       "policy": "managed",
-      "sha256": "3368670378c6867a23fd05f6264ebca8892bd6642b7c51c8d7ac093de4ce4b91"
+      "sha256": "6772b9da927724e2fcc1ccb6c0413ea41d75bcb152e58c3979ee7692eecd432b"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/pack.mjs",
@@ -387,19 +387,19 @@
       "path": "07 - System/04 - Scripts/Reset/publish.mjs",
       "src": "vault/07 - System/04 - Scripts/Reset/publish.mjs",
       "policy": "managed",
-      "sha256": "6aa19b0bf98391bdabbce4215b53a207eda2831e237f8294882348392dc3e1cb"
+      "sha256": "2d8e9c7d5394d37375e40bfe286fdb90634a7152aab7b687dd5d96e51546784b"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/README.md",
       "src": "vault/07 - System/04 - Scripts/Reset/README.md",
       "policy": "managed",
-      "sha256": "e095b57e52b26e0e51192323d39ecc2cb95455bfdc1e382be2ada2ea97d32e9f"
+      "sha256": "bc395868304d678b3da71a7027d244f496385bdc8294b913fdf2b4115b97757e"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/rules.json",
       "src": "vault/07 - System/04 - Scripts/Reset/rules.json",
       "policy": "managed",
-      "sha256": "45829fff3528e61e24f2a9535f6e26c7fb5e519b85b94d4a29c9d5e62199adc7"
+      "sha256": "6b5851eb777b8b77e4e6700fa63ac829f97aa6762811c03c2c74ea3871f6fc65"
     },
     {
       "path": "07 - System/04 - Scripts/SaveActivity.js",
@@ -491,7 +491,11 @@
       "path": ".obsidian/plugins/attachment-management/data.json",
       "src": "vault/.obsidian/plugins/attachment-management/data.json",
       "action": "install",
-      "sha256": "eb1d83c163256a5abf6291bd15f05b3b1da29ee5b591fa4c7cdb2feffb8d2c67"
+      "sha256": "6effbe8df604a0ea9ca54ab11764338d1cabfcc90abe160d8c2d03e6d380c889",
+      "previous": [
+        "eb1d83c163256a5abf6291bd15f05b3b1da29ee5b591fa4c7cdb2feffb8d2c67",
+        "7e23efb6454ac37cb8316da8665ed9567dfa9c9d64b2a91739c09da86786f217"
+      ]
     },
     {
       "path": ".obsidian/plugins/attachment-management/main.js",
@@ -599,7 +603,10 @@
       "path": ".obsidian/plugins/homepage/data.json",
       "src": "vault/.obsidian/plugins/homepage/data.json",
       "action": "install",
-      "sha256": "4aeecbda225b990327731e6df708fddcfbcde59a5eac827cfc3435e5f8af2340"
+      "sha256": "4aeecbda225b990327731e6df708fddcfbcde59a5eac827cfc3435e5f8af2340",
+      "previous": [
+        "82ab218607ca0ba523ef37a6f42bab52e330240268820dc03fb969b1bd40b42f"
+      ]
     },
     {
       "path": ".obsidian/plugins/homepage/main.js",
@@ -665,7 +672,10 @@
       "path": ".obsidian/plugins/note-mover-shortcut/data.json",
       "src": "vault/.obsidian/plugins/note-mover-shortcut/data.json",
       "action": "install",
-      "sha256": "ca9639952c7deda7071f269097190e901cd1d7d9a4d1d789478ba3027b183def"
+      "sha256": "ca9639952c7deda7071f269097190e901cd1d7d9a4d1d789478ba3027b183def",
+      "previous": [
+        "b1e19d7dcd4791cc3937658cbc4c038f5b84a7dcfb88e92949b7a2f7da1d1f68"
+      ]
     },
     {
       "path": ".obsidian/plugins/note-mover-shortcut/main.js",
@@ -779,7 +789,11 @@
       "path": ".obsidian/plugins/obsidian-spaced-repetition/data.json",
       "src": "vault/.obsidian/plugins/obsidian-spaced-repetition/data.json",
       "action": "install",
-      "sha256": "eff1abeeef937e11143ea479ee7ebac2cd1926d6cecaf1a5b9987934eded4b83"
+      "sha256": "eff1abeeef937e11143ea479ee7ebac2cd1926d6cecaf1a5b9987934eded4b83",
+      "previous": [
+        "229d882828109705b891836f6a41ae379bc901797f76101a74d905125e6fe8f0",
+        "913c0d088f24397565a53016fd91cff36ce8bca32191cd4bb6e1acff97b59410"
+      ]
     },
     {
       "path": ".obsidian/plugins/obsidian-spaced-repetition/main.js",
@@ -875,7 +889,10 @@
       "path": ".obsidian/plugins/templater-obsidian/data.json",
       "src": "vault/.obsidian/plugins/templater-obsidian/data.json",
       "action": "install",
-      "sha256": "a2f973e577643f5cdfdac6f3a04ef335df75ffe293860be32a1b2be3d6e7adfa"
+      "sha256": "a2f973e577643f5cdfdac6f3a04ef335df75ffe293860be32a1b2be3d6e7adfa",
+      "previous": [
+        "79b99c8e1def5b869de4261f2568a901e6f370a0a86625046148ac355e61b998"
+      ]
     },
     {
       "path": ".obsidian/plugins/templater-obsidian/main.js",

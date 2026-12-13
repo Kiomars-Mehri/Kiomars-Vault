@@ -15,6 +15,7 @@
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
+import { execFileSync } from "child_process";
 import { createRequire } from "module";
 import { fileURLToPath } from "url";
 
@@ -154,6 +155,22 @@ for (const [p, buf] of buffers) {
 if (leaks.length) die("Possible secrets found — nothing was published:\n  " + leaks.join("\n  "));
 
 /* 5. mirror + manifest */
+/* A bundled settings file (data.json) may refresh a user's copy only when that copy is still one of the
+   defaults we shipped before. The release repo's history is exactly that list, so read the old blobs. */
+const historicalHashes = (p, current) => {
+  try {
+    const rel = "vault/" + p;
+    const commits = execFileSync("git", ["-C", REPO, "log", "--format=%H", "--", rel], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim().split("\n").filter(Boolean);
+    const seen = new Set();
+    for (const c of commits) {
+      let buf;
+      try { buf = execFileSync("git", ["-C", REPO, "show", `${c}:${rel}`], { stdio: ["ignore", "pipe", "ignore"], maxBuffer: 20 * 1024 * 1024 }); } catch { continue; }
+      const h = crypto.createHash("sha256").update(buf).digest("hex");
+      if (h !== current) seen.add(h);
+    }
+    return [...seen];
+  } catch { return []; }
+};
 const files = [...chosen.entries()].filter(([, policy]) => policy !== "starter").sort((a, b) => a[0].localeCompare(b[0])).map(([p, policy]) => {
   const buf = buffers.get(p);
   const e = { path: p, src: "vault/" + p, policy, sha256: crypto.createHash("sha256").update(buf).digest("hex") };
@@ -162,7 +179,13 @@ const files = [...chosen.entries()].filter(([, policy]) => policy !== "starter")
 });
 const extraList = [...extras.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([p, action]) => {
   const buf = buffers.get(p);
-  return { path: p, src: "vault/" + p, action, sha256: crypto.createHash("sha256").update(buf).digest("hex") };
+  const sha256 = crypto.createHash("sha256").update(buf).digest("hex");
+  const e = { path: p, src: "vault/" + p, action, sha256 };
+  if (action === "install" && p.endsWith("/data.json")) {
+    const previous = historicalHashes(p, sha256);
+    if (previous.length) e.previous = previous;   // older updaters ignore this field and keep the file, as before
+  }
+  return e;
 });
 /* empty leaf folders: the zip carries them as entries, and the manifest carries them so an UPDATE
    can recreate a missing one too. Top-level, so older updaters simply ignore it. */

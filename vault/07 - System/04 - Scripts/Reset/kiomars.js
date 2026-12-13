@@ -150,6 +150,8 @@ module.exports = async (params) => {
       for (const e of m.extras) {
         if (!e || typeof e.path !== "string" || typeof e.src !== "string" || !["enable", "addIds", "install"].includes(e.action) || !/^[a-f0-9]{64}$/.test(e.sha256 || ""))
           throw new Error("The manifest has a malformed extra: " + JSON.stringify(e));
+        if (e.previous !== undefined && (!Array.isArray(e.previous) || e.previous.some((h) => !/^[a-f0-9]{64}$/.test(h))))
+          throw new Error("The manifest has a malformed extra history: " + JSON.stringify(e));
       }
     }
     if (m.directories !== undefined && (!Array.isArray(m.directories) || m.directories.some((d) => typeof d !== "string")))
@@ -231,8 +233,11 @@ module.exports = async (params) => {
       if (!EXTRA_ACTIONS.has(e.action) || !isExtraAllowed(e.path)) { plan.push({extra: e, action: "refused"}); continue; }
       const exists = await ad.exists(e.path);
       if (e.action === "install") {
-        if (!exists) plan.push({extra: e, action: "add"});
-        else plan.push({extra: e, action: (await hashOf(e.path)) === e.sha256 ? "adopt" : "keep"});
+        if (!exists) { plan.push({extra: e, action: "add"}); continue; }
+        const localHash = await hashOf(e.path);
+        if (localHash === e.sha256) plan.push({extra: e, action: "adopt"});                       // already this release's copy
+        else if (Array.isArray(e.previous) && e.previous.includes(localHash)) plan.push({extra: e, action: "replace"});  // untouched shipped default: safe to refresh
+        else plan.push({extra: e, action: "keep"});                                                // edited by you: never overwrite
         continue;
       }
       if (!exists) { plan.push({extra: e, action: "add"}); continue; }
@@ -265,7 +270,7 @@ module.exports = async (params) => {
     const tag = await latestTag(state.repo);
     const manifest = await getManifest(state.repo, tag);
     const extras = await buildExtrasPlan(state.repo, tag, manifest);
-    const extrasToWrite = extras.filter((e) => e.action === "add" || e.action === "merge");
+    const extrasToWrite = extras.filter((e) => ["add", "merge", "replace"].includes(e.action));
     const extraRefused = extras.filter((e) => e.action === "refused").map((e) => e.extra.path);
     const folders = await buildDirPlan(manifest);
     const upToDate = state.version && cmp(manifest.version, state.version) <= 0;
@@ -293,7 +298,7 @@ module.exports = async (params) => {
       `Kept as yours:     ${keepMine.length + by("keep-edited").length}`,
       `Already current:   ${by("adopt").length + by("keep").length}`,
       `New empty folders: ${folders.length}`,
-      `New plugin/config: ${extrasToWrite.length}   (plugins only if missing, switches only turned on)`,
+      `New plugin/config: ${extrasToWrite.length}   (plugins/settings only if missing or untouched, switches only turned on)`,
       ``,
       `Script files in this update: ${toWrite.filter((p) => isScript(p.path)).length}  (they run inside Obsidian — you trust this repository)`,
       selfFiles.length ? `This update also replaces the updater itself (${selfFiles.length} file(s) in the Reset folder).` : (by("skip-self").length ? `Updater self-update is OFF: ${by("skip-self").length} Reset file(s) skipped.` : "")
@@ -321,13 +326,13 @@ module.exports = async (params) => {
     // phase 2 — backups, then writes (the Reset folder is last)
     backupRoot = null;
     for (const p of toWrite) await backupFile(p.path);
-    for (const e of extrasToWrite) if (e.action === "merge") await backupFile(e.extra.path);
+    for (const e of extrasToWrite) if (e.action === "merge" || e.action === "replace") await backupFile(e.extra.path);
     for (const d of folders) await ensureDir(d);
     for (const p of toWrite) await writeBin(p.path, incoming.get(p.path));
     for (const p of keepMine) await writeBin(`${RESET_DIR}/Updates/${manifest.version}/${p.path}`, incoming.get(p.path));
     for (const e of extrasToWrite) {
       const p = e.extra.path, buf = incoming.get(p);
-      if (e.action === "add") { await writeBin(p, buf); continue; }
+      if (e.action === "add" || e.action === "replace") { await writeBin(p, buf); continue; }
       let local;
       try { local = JSON.parse(await ad.read(p)); } catch { continue; }       // changed to invalid JSON meanwhile: leave it alone
       if (e.extra.action === "enable") {
