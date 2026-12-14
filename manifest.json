@@ -1,14 +1,14 @@
 {
   "name": "Kiomars Vault",
   "schema": 2,
-  "version": "0.3.6",
+  "version": "0.3.7",
   "minScript": "0.2.0",
   "files": [
     {
       "path": ".obsidian/hotkeys.json",
       "src": "vault/.obsidian/hotkeys.json",
       "policy": "seed",
-      "sha256": "b5c0129540068e5580b17275f46d1137cde1350f2080f09f2028d22716682556"
+      "sha256": "853c19dd2cdbc5ca29ef14143bee4700406e7506bd2011b7ccd823276af92e9d"
     },
     {
       "path": ".obsidian/snippets/Kiomars-Board.css",
@@ -56,7 +56,7 @@
       "path": ".obsidian/snippets/Kiomars-Notes.css",
       "src": "vault/.obsidian/snippets/Kiomars-Notes.css",
       "policy": "managed",
-      "sha256": "3fe8dc9f3fda4aea82e39a8ebdde082cecd62216121054bd4a2cf09cdfeef2f0"
+      "sha256": "909f653bb6d872363e6be9e428b67512e5fb351feaf2ecd6892f6942929be120"
     },
     {
       "path": ".obsidian/snippets/Kiomars-Weather Journal.css",
@@ -68,7 +68,7 @@
       "path": ".obsidian/workspace.json",
       "src": "vault/.obsidian/workspace.json",
       "policy": "seed",
-      "sha256": "2725fda3807c437b9cf08d0117be88d25b9c59ce5e9503bccd55da84410cc709"
+      "sha256": "b2136035a6f4909f5a59c0553f8fab1fe71985fe74d1b9abc2fa4c410a6f2bc4"
     },
     {
       "path": ".obsidian/workspaces.json",
@@ -140,37 +140,37 @@
       "path": "07 - System/01 - Templates/Permanent/Knowledge Template.md",
       "src": "vault/07 - System/01 - Templates/Permanent/Knowledge Template.md",
       "policy": "managed",
-      "sha256": "ff45e9e847876481a41a70720aa5c79cbbf4d74d3e0df517fbebd0ba7ecc8d01"
+      "sha256": "4d3be313390d396fce8d120c6560aac4a2a93d4b2de2ac83d860ca8b76983aa5"
     },
     {
       "path": "07 - System/01 - Templates/Permanent/Matrix Template.md",
       "src": "vault/07 - System/01 - Templates/Permanent/Matrix Template.md",
       "policy": "managed",
-      "sha256": "4ff668bbf7a2b1069c24bd9505f89c19339b43e2692f2555ab92faf6a532886e"
+      "sha256": "45e605948003140d1011836148ed3020847dd44c22205f3b2c5cfbbad4f71514"
     },
     {
       "path": "07 - System/01 - Templates/Permanent/Orbit Template.md",
       "src": "vault/07 - System/01 - Templates/Permanent/Orbit Template.md",
       "policy": "managed",
-      "sha256": "f68b0a380cb13cd14b246aa65194aacba3a7ed538afdfd6132c5b74e04e45982"
+      "sha256": "93471744c417ec90fdb91279929b81518c51d51b9b91a18f6daf188828de70a2"
     },
     {
       "path": "07 - System/01 - Templates/Permanent/Reference Template.md",
       "src": "vault/07 - System/01 - Templates/Permanent/Reference Template.md",
       "policy": "managed",
-      "sha256": "a11d02b8f732c8afa95988571bfc27236e2bfed296e5a0192740b086511db89e"
+      "sha256": "d11cf665b05f36d294bf600c59f77c973f7028a62dff340d13049f1afb990811"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Anime Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Anime Template.md",
       "policy": "managed",
-      "sha256": "4b8a217ab0d86ffca4d48cba05ef04e8d480e867da1ba48f7b94ff7c2a2fbff2"
+      "sha256": "8eaca85adaf88d4579ae7f02669344f45690275275e98c3ed040d8de2732839c"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Article Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Article Template.md",
       "policy": "managed",
-      "sha256": "c7027b1884a847ea5ac6119ebfe26af36ae7cd5307a1df68acdccb8aff2d76c0"
+      "sha256": "a97d91541281d499650f223bac0c517f1f402a45f0648581b272ef75be2285f6"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Biology Template.md",
@@ -200,13 +200,13 @@
       "path": "07 - System/01 - Templates/Usable/Documentary Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Documentary Template.md",
       "policy": "managed",
-      "sha256": "3d5bcdfd5878e3f89d5ec4c21e2e8e03ee89982dc0328eef8d41d1c58929f6a9"
+      "sha256": "39b20b4b24c039766f6b720fa551dbfb814e6d0cf5f9717aa683fbc00e015666"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Fiction Book Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Fiction Book Template.md",
       "policy": "managed",
-      "sha256": "49a57dfdc2e132b4e04dbdc92bf6174d4616c012d5af8871ca191eafa4a7f040"
+      "sha256": "2af48bdcd4b7b20748721b8af298c250ebdb9eac2c22ab54ffd88fbd6171ac2c"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Humanities Template.md",
@@ -236,7 +236,7 @@
       "path": "07 - System/01 - Templates/Usable/Manga Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Manga Template.md",
       "policy": "managed",
-      "sha256": "27e3c96ce045ea80f4a692e0903f9cfed53e436b4694268b608d6d78f37a799f"
+      "sha256": "7868e74ccbd89162d39577d97f9872bd2f880d6e55079eb2580e5fcb1e3d6dfe"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Math Template.md",
@@ -248,13 +248,19 @@
       "path": "07 - System/01 - Templates/Usable/Matrix Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Matrix Template.md",
       "policy": "managed",
-      "sha256": "a552043f77712d6b5093fd12be727c04cb561670b7729616322efc3622bd775a"
+      "sha256": "60d919fe0f13b7e81f3adc2d20463782ab0193e1dff078d82396ca02be4ffa4c"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Movie Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Movie Template.md",
+      "policy": "managed",
+      "sha256": "6f3ec24436bd1bba32a2f32281be98b45d32ed127677acc23e76f34179251e12"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Non-Fiction Book Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Non-Fiction Book Template.md",
       "policy": "managed",
-      "sha256": "582fed4ba2bbc1136b41b0598a29b99e035f23cac327a3943bf89e6c86de1a37"
+      "sha256": "d916980cc121339b720a596dbaf4d43fd1d1d3be59824b88ee51e9091f4a4758"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Orbit Template.md",
@@ -278,7 +284,7 @@
       "path": "07 - System/01 - Templates/Usable/Podcast Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Podcast Template.md",
       "policy": "managed",
-      "sha256": "1e98bc7a362fd1553a72cc8a7aa3ffa6699ca9c3da390c6c56c5d99f78746f27"
+      "sha256": "c673438567ead8ec98ab84f1f3deedbe92cdb7d81083925c17ee4ee1df1a3743"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Psychology Template.md",
@@ -293,6 +299,12 @@
       "sha256": "5231fcf2e28d22a525eee8fd7174c8b9bd58b33f93c6fdc32e272c9e04ac186a"
     },
     {
+      "path": "07 - System/01 - Templates/Usable/Series Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Series Template.md",
+      "policy": "managed",
+      "sha256": "f748402b234d84ba4ee6b9f52d7157e3464944cf30ea928b7596971158333510"
+    },
+    {
       "path": "07 - System/01 - Templates/Usable/Training Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Training Template.md",
       "policy": "managed",
@@ -302,7 +314,7 @@
       "path": "07 - System/01 - Templates/Usable/Video Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Video Template.md",
       "policy": "managed",
-      "sha256": "db55567c44194a7ae42e50b97168051327972cffe248dfa2ea63564c67c4b1e9"
+      "sha256": "8d0f611bb30301dc659db1bbfee62a44793a7c2fb3927d9715b5556af7341b02"
     },
     {
       "path": "07 - System/02 - Bases/01.♠Body Matrix.base",
@@ -375,7 +387,7 @@
       "path": "07 - System/04 - Scripts/Reset/kiomars.js",
       "src": "vault/07 - System/04 - Scripts/Reset/kiomars.js",
       "policy": "managed",
-      "sha256": "6772b9da927724e2fcc1ccb6c0413ea41d75bcb152e58c3979ee7692eecd432b"
+      "sha256": "8679049e66976bb120dd0813ab0910f86ebd268024e91b00a645b61b3b405fdd"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/pack.mjs",
@@ -393,13 +405,13 @@
       "path": "07 - System/04 - Scripts/Reset/README.md",
       "src": "vault/07 - System/04 - Scripts/Reset/README.md",
       "policy": "managed",
-      "sha256": "bc395868304d678b3da71a7027d244f496385bdc8294b913fdf2b4115b97757e"
+      "sha256": "cae4de39f77a6c3d7231d37c17a4bb4dfc7fb8baf28bb0ea50601e72c3704724"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/rules.json",
       "src": "vault/07 - System/04 - Scripts/Reset/rules.json",
       "policy": "managed",
-      "sha256": "6b5851eb777b8b77e4e6700fa63ac829f97aa6762811c03c2c74ea3871f6fc65"
+      "sha256": "37b38801380207c11d333dab3ca4ac78ae7dc5a51184fc45e7cc63a0cd8251c7"
     },
     {
       "path": "07 - System/04 - Scripts/SaveActivity.js",
@@ -789,8 +801,9 @@
       "path": ".obsidian/plugins/obsidian-spaced-repetition/data.json",
       "src": "vault/.obsidian/plugins/obsidian-spaced-repetition/data.json",
       "action": "install",
-      "sha256": "eff1abeeef937e11143ea479ee7ebac2cd1926d6cecaf1a5b9987934eded4b83",
+      "sha256": "adb12ea5f9990f07f2dcb1170cb3e4e847c44116975d683e7903181e20396b75",
       "previous": [
+        "eff1abeeef937e11143ea479ee7ebac2cd1926d6cecaf1a5b9987934eded4b83",
         "229d882828109705b891836f6a41ae379bc901797f76101a74d905125e6fe8f0",
         "913c0d088f24397565a53016fd91cff36ce8bca32191cd4bb6e1acff97b59410"
       ]

@@ -18,7 +18,14 @@ cssclasses:
   - nonfiction
 Tags:
 ---
-# Name
+<%*
+const clean = s => (s ?? "").trim().replace(/[\\/:*?"<>|]/g, "-");
+const name = clean(await tp.system.prompt("File name"));
+if (!name) { return; }
+await tp.file.rename(name);
+%>
+
+# <% name %>
 
 %% col-start %%
 

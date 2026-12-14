@@ -15,13 +15,16 @@
      Kiomars Board.md · Kiomars Calendar.md · Kiomars Budget.md · the 5 system notes in 04 - Matrix ·
      07 - System / 01 - Templates (Permanent, Usable) · 02 - Bases (the 4 matrix bases) ·
      03 - Charts · 04 - Scripts · 05 - Prompts (root files) · .obsidian/snippets (*.css) ·
-     .obsidian/hotkeys.json and workspace(s).json (seeded once, then never overwritten) ·
+     .obsidian/hotkeys.json and workspace(s).json (seeded once, then yours — an update may offer a newer copy) ·
      bundled plugins and the core/community plugin switches, through the manifest's `extras` list ·
      the missing empty folders listed in the manifest's `directories` list (creating a folder never
      writes a file inside it)
    Extras are additive only: a plugin file is written only when it is missing (your installed
    version and its settings are never overwritten), a core switch is only turned ON (never off),
    and a community plugin is only enabled when it is being installed for the first time.
+   Optional changes are never applied silently: when a release brings a newer bundled plugin
+   setting (data.json), hotkeys or workspace layout, the update lists them and you tick the ones
+   you want. Your current copy is backed up first.
    Never, whatever a release says:
      00, 01, 02, 03, 05, 06, 99 · every "User" folder and User.css · the calendar, budget and board data files ·
      06 - Assets, 07 - Attachments, Excalidraw, Copilot · themes, app settings, your plugin switches, .trash …
@@ -36,6 +39,8 @@ const CAL_NAMES = ["Kiomars-calendar-data.json", "Aelvyn-calendar-data.json"];
 const CAL_DEFAULTS = {timeFormat: "24", theme: "dark", hourHeight: 60, weekStart: "sunday"};
 const POMO_DEFAULTS = {focus: 25, short: 5, long: 15, cycles: 4, autoStart: false, sound: true, dailyGoal: 120, prompt: true};
 const KEEP_BACKUPS = 8;
+const OPTIONAL_SEEDS = new Set([".obsidian/hotkeys.json", ".obsidian/workspace.json", ".obsidian/workspaces.json"]);
+const isSettingsFile = (p) => /^\.obsidian\/plugins\/[^/]+\/data\.json$/.test(p);
 
 /* ---------------------------------------------------------------------
    THE SAFETY RULES — hard-coded on purpose. A manifest cannot widen them.
@@ -265,16 +270,67 @@ module.exports = async (params) => {
     return plan;
   }
 
+  /* ------------------- optional changes you may want ------------------- */
+  // Some files are deliberately yours: hotkeys, workspace layouts and plugin settings. An update
+  // never swaps them on its own, but a newer release copy may be worth taking. These are offered
+  // as a checklist; anything ticked is backed up first and then replaced.
+  async function buildOptional(plan, extras, state) {
+    const seeds = [], settings = [];
+    for (const p of plan) {
+      if (p.action !== "keep" || !OPTIONAL_SEEDS.has(p.path)) continue;
+      const rec = state.files[p.path];
+      if (rec && rec.sha256 === p.file.sha256) continue;          // the release still ships the copy you installed
+      const local = await hashOf(p.path);
+      if (local === p.file.sha256) continue;                      // already identical
+      seeds.push({item: p, untouched: !!rec && local === rec.sha256});
+    }
+    for (const e of extras) {
+      if (e.action !== "keep" || !isSettingsFile(e.extra.path)) continue;   // only edited settings are offered
+      settings.push({item: e});
+    }
+    return {seeds, settings};
+  }
+  function optionalLabels(optional) {
+    const labels = [], pick = new Map();
+    const add = (label, data) => { labels.push(label); pick.set(label, data); };
+    for (const s of optional.seeds) {
+      const what = s.item.path === ".obsidian/hotkeys.json" ? "Hotkeys"
+        : s.item.path === ".obsidian/workspace.json" ? "Workspace layout" : "Saved workspaces";
+      add(`${what} — new in this release, yours ${s.untouched ? "untouched" : "edited"}`, {kind: "seed", ...s});
+    }
+    for (const s of optional.settings) {
+      const id = s.item.extra.path.split("/")[2] || s.item.extra.path;
+      add(`Plugin settings: ${id} — the release version differs from yours`, {kind: "settings", ...s});
+    }
+    return {labels, pick};
+  }
+  async function reviewOptional(plan, extras, state, upToDate) {
+    if (!state.version || upToDate) return {available: 0, chosen: 0};   // only while applying a real update
+    const optional = await buildOptional(plan, extras, state);
+    const {labels, pick} = optionalLabels(optional);
+    if (!labels.length) return {available: 0, chosen: 0};
+    const chosen = (await qa.checkboxPrompt(labels, [], "Optional changes — tick what you want (backed up first)")) || [];
+    let count = 0;
+    for (const label of chosen) {
+      const hit = pick.get(label);
+      if (!hit) continue;
+      if (hit.kind === "seed") hit.item.action = "update";       // backed up like any other update
+      else hit.item.action = "replace";                          // extras already back up "replace"
+      count++;
+    }
+    return {available: labels.length, chosen: count};
+  }
+
   async function runUpdate(state) {
     notice("Checking for updates…");
     const tag = await latestTag(state.repo);
     const manifest = await getManifest(state.repo, tag);
     const extras = await buildExtrasPlan(state.repo, tag, manifest);
-    const extrasToWrite = extras.filter((e) => ["add", "merge", "replace"].includes(e.action));
+    const extrasNow = extras.filter((e) => ["add", "merge", "replace"].includes(e.action));
     const extraRefused = extras.filter((e) => e.action === "refused").map((e) => e.extra.path);
     const folders = await buildDirPlan(manifest);
     const upToDate = state.version && cmp(manifest.version, state.version) <= 0;
-    if (upToDate && !extrasToWrite.length && !folders.length) {
+    if (upToDate && !extrasNow.length && !folders.length) {
       if (extraRefused.length) { await qa.infoDialog("Kiomars — update refused", "This release wants to write where the script does not allow:\n\n" + extraRefused.slice(0, 15).join("\n") + (extraRefused.length > 15 ? "\n…" : "") + "\n\nNothing was changed."); return; }
       await qa.infoDialog("Kiomars", `You are up to date (version ${state.version}).`);
       state.lastCheck = new Date().toISOString(); await saveState(state); return;
@@ -286,9 +342,11 @@ module.exports = async (params) => {
     const by = (a) => plan.filter((p) => p.action === a);
     const conflicts = by("conflict");
     let replace = [];
-    if (conflicts.length) replace = (await qa.checkboxPrompt(conflicts.map((c) => c.path), [])) || [];   // tick the ones to REPLACE
+    if (conflicts.length) replace = (await qa.checkboxPrompt(conflicts.map((c) => c.path), [], "Changed by you and by this release — tick the ones to replace")) || [];   // tick the ones to REPLACE
     const keepMine = conflicts.filter((c) => !replace.includes(c.path));
+    const optional = await reviewOptional(plan, extras, state, upToDate);
     const toWrite = plan.filter((p) => p.action === "add" || p.action === "update" || (p.action === "conflict" && replace.includes(p.path)));
+    const extrasToWrite = extras.filter((e) => ["add", "merge", "replace"].includes(e.action));
     const selfFiles = toWrite.filter((p) => isSelf(p.path));
     const summary = [
       upToDate ? `Version ${manifest.version} (current) — only the bundled plugins/switches are missing` : `Version ${state.version || "(new install)"}  →  ${manifest.version}`, ``,
@@ -298,7 +356,8 @@ module.exports = async (params) => {
       `Kept as yours:     ${keepMine.length + by("keep-edited").length}`,
       `Already current:   ${by("adopt").length + by("keep").length}`,
       `New empty folders: ${folders.length}`,
-      `New plugin/config: ${extrasToWrite.length}   (plugins/settings only if missing or untouched, switches only turned on)`,
+      `New plugin/config: ${extrasToWrite.length}   (plugins only if missing, switches only on, settings only if untouched or ticked above)`,
+      optional.available ? `Optional changes:  ${optional.chosen} of ${optional.available} taken   (you chose in the checklist; backed up first)` : "",
       ``,
       `Script files in this update: ${toWrite.filter((p) => isScript(p.path)).length}  (they run inside Obsidian — you trust this repository)`,
       selfFiles.length ? `This update also replaces the updater itself (${selfFiles.length} file(s) in the Reset folder).` : (by("skip-self").length ? `Updater self-update is OFF: ${by("skip-self").length} Reset file(s) skipped.` : "")

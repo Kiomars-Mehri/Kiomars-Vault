@@ -33,8 +33,8 @@ Everything that updates, resets and publishes this vault lives in this folder:
 | `06 - Assets`, `07 - Attachments`, Excalidraw, Copilot | First download only (never updated) |
 | `Kiomars Board.md`, `Kiomars Calendar.md`, `Kiomars Budget.md` | Updated |
 | `.obsidian/snippets` | `*.css` updated. `User.css`: never |
-| `.obsidian/hotkeys.json`, `workspace.json`, `workspaces.json` | Seeded once (only if missing), then **never overwritten** — your later edits win |
-| `.obsidian/plugins/**` (bundled plugins) | Installed **only when missing**; your plugin versions and edited settings are never overwritten. A `data.json` you have not changed from a previously shipped default is refreshed (backed up first) |
+| `.obsidian/hotkeys.json`, `workspace.json`, `workspaces.json` | Seeded once (only if missing), then **never overwritten automatically** — your later edits win. An update may offer the newer release version in a checklist |
+| `.obsidian/plugins/**` (bundled plugins) | Installed **only when missing**; your plugin versions are never downgraded. A settings file (`data.json`) you have not changed from a previously shipped default is refreshed (backed up first); edited settings are offered in the update checklist |
 | `.obsidian/core-plugins.json`, `community-plugins.json` | **Additive only**: a required core plugin is turned on and a newly installed community plugin is enabled; nothing is ever turned off and no plugin you disabled is re-enabled |
 | `.obsidian` themes, appearance and other plugin settings | First download only (never updated) |
 | `.trash` · `.copilot` · `.opencode` · chat history | **Never** |
@@ -90,6 +90,11 @@ publish anything either allow-list would refuse.
 If you edited a shipped file, an update never replaces it silently: you tick the files you *do* want replaced, and the new
 version of the others is saved in `Updates/<version>/` for you to merge by hand.
 
+The same idea applies to the files that are normally yours: hotkeys, workspace layouts and bundled plugin settings. When a
+release brings a newer copy, the update shows an **Optional changes in this release** checklist. Nothing is ticked by default.
+Anything you tick is backed up first and then replaced; anything you leave unticked stays exactly as you had it. The checklist
+only appears while a real update is being applied, so a routine “You are up to date” check never nags you.
+
 ## Updating the updater
 
 `kiomars.js`, `rules.json`, `publish.mjs` and `pack.mjs` ship like everything else. Safeguards:
@@ -130,7 +135,8 @@ up without waiting for the next release.
 `Reset/state.json`, the `dev/` tests, `**/User/**` and `User.css`, plugin backup files (`*.bak`), and the
 calendar/budget/board `*-data.json` files. These are personal or operational. The apps create their data files on first use.
 
-Hotkeys and workspace layouts are `seed`: installed once, never overwritten. Bundled plugin files and the two
-switch files are `extras`: installed only when missing and merged additively on update; bundled plugin settings
-are refreshed only while they still match a previously shipped default. Other plugin settings and themes are
-`starter`: included in the first download, then left entirely to you.
+Hotkeys and workspace layouts are `seed`: installed once, never overwritten automatically (an update can offer a newer
+release copy in its optional checklist). Bundled plugin files and the two switch files are `extras`: installed only when
+missing and merged additively on update; bundled plugin settings are refreshed only while they still match a previously
+shipped default, and edited settings are offered in the same checklist. Other plugin settings and themes are `starter`:
+included in the first download, then left entirely to you.

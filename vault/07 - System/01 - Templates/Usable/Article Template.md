@@ -15,7 +15,14 @@ cssclasses:
   - article
 tags:
 ---
-# <% tp.file.title %>
+<%*
+const clean = s => (s ?? "").trim().replace(/[\\/:*?"<>|]/g, "-");
+const name = clean(await tp.system.prompt("File name"));
+if (!name) { return; }
+await tp.file.rename(name);
+%>
+
+# <% name %>
 
 ## I. Main Idea
 
