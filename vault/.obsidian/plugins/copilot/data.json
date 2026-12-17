@@ -31,6 +31,9 @@
   "defaultConversationTag": "copilot-conversation",
   "autosaveChat": false,
   "autoAttachActiveNote": true,
+  "noteSelectionToolbar": true,
+  "enableTabManagement": false,
+  "chatTabsOnboardingSeen": false,
   "defaultOpenArea": "view",
   "defaultSendShortcut": "enter",
   "customPromptsFolder": "copilot/copilot-custom-prompts",
@@ -318,7 +321,7 @@
   "inlineEditCommands": [],
   "projectList": [],
   "lastDismissedVersion": null,
-  "lastShownStartupVersion": "4.1.2",
+  "lastShownStartupVersion": "4.2.0",
   "passMarkdownImages": true,
   "enableAutonomousAgent": true,
   "enableCustomPromptTemplating": true,
@@ -327,6 +330,8 @@
   "enableMiyoSearchSkill": true,
   "miyoSearchAll": false,
   "miyoExtraSearchFolders": [],
+  "miyoSearchMaxResults": 20,
+  "miyoSearchMaxVariants": 2,
   "relevantNotesLiveUpdate": true,
   "miyoServerUrl": "",
   "selfHostSearchProvider": "firecrawl",
@@ -350,10 +355,6 @@
   ],
   "reasoningEffort": "low",
   "verbosity": "medium",
-  "memoryFolderName": "copilot/memory",
-  "enableRecentConversations": true,
-  "maxRecentConversations": 30,
-  "enableSavedMemory": true,
   "quickCommandIncludeNoteContext": true,
   "autoAcceptEdits": false,
   "diffViewMode": "split",
@@ -369,7 +370,6 @@
     "offerFeedbackCards": true,
     "notificationSound": true,
     "notificationSoundId": "piano",
-    "welcomeDismissed": false,
     "skills": {
       "folder": "copilot/skills",
       "builtinPreferences": {
@@ -391,12 +391,6 @@
           ]
         },
         "json-canvas": {
-          "disabledAgents": [
-            "claude",
-            "codex"
-          ]
-        },
-        "obsidian-cli": {
           "disabledAgents": [
             "claude",
             "codex"
@@ -686,6 +680,9 @@
       "deepseek-v4.1-flash"
     ]
   },
+  "copilotPlusModelChoices": {},
+  "connectors": [],
+  "customConnectors": [],
   "miyoConnectionMode": "local",
-  "settingsVersion": 16
+  "settingsVersion": 17
 }

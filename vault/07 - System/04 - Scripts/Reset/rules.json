@@ -84,9 +84,11 @@
       }
     },
     ".obsidian/plugins/note-mover-shortcut/data.json": {
-      "drop": [
-        "history"
-      ]
+      "set": {
+        "history": {
+          "history": []
+        }
+      }
     },
     ".obsidian/plugins/obsidian-excalidraw-plugin/data.json": {
       "empty": [
@@ -121,6 +123,8 @@
     "**/node_modules/**",
     "**/.DS_Store",
     "**/*.bak",
+    ".obsidian/plugins/*/backup-*",
+    ".obsidian/plugins/*/*.backup.*",
     "07 - System/04 - Scripts/Calendar/*calendar-data.json",
     "07 - System/04 - Scripts/Budget/*budget-data.json",
     "07 - System/04 - Scripts/Board/*board-data.json",

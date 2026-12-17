@@ -76,30 +76,15 @@
   "right": {
     "id": "a8364fe06d9e22dc",
     "type": "split",
-    "children": [
-      {
-        "id": "7d80a12cdf1db513",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "36f8564052b37d53",
-            "type": "leaf",
-            "state": {
-              "type": "review-queue-list-view",
-              "state": {},
-              "icon": "lucide-ghost",
-              "title": "review-queue-list-view"
-            }
-          }
-        ]
-      }
-    ],
+    "children": [],
     "direction": "horizontal",
     "width": 376.5390625,
     "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
+      "copilot:Open Copilot Chat": false,
+      "note-mover-shortcut:Move current note": false,
       "graph:Open graph view": false,
       "canvas:Create new canvas": true,
       "daily-notes:Open today's daily note": true,
@@ -116,6 +101,6 @@
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "976303483ec6e132",
+  "active": "8859a62d86cb027e",
   "lastOpenFiles": []
 }

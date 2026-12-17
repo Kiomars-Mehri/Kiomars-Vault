@@ -166,6 +166,9 @@
       "strategy": "skip"
     }
   },
+  "history": {
+    "history": []
+  },
   "conflictSkipCache": {
     "entries": []
   },

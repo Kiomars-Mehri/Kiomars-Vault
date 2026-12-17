@@ -1,56 +1,42 @@
 /* ===== SETTINGS STYLES ===== */
 
 .advancedNoteMover-settings-hint {
-  font-size: 0.9em;
+  font-size: var(--font-ui-small);
   color: var(--text-muted);
-  margin: 0 0 8px 0;
+  margin: 0 0 var(--size-4-2) 0;
   line-height: 1.4;
-}
-
-/* Search Input Styles */
-.advancedNoteMover-search {
-  width: calc(100% - 20px);
-}
-
-/* ===== COMMON MODAL STYLES ===== */
-
-/* Consistent vertical rhythm for plugin modals */
-.note-mover-preview-modal,
-.note-mover-update-modal,
-.note-mover-history-modal,
-.advancedNoteMover-confirm-modal,
-.advancedNoteMover-conflict-modal,
-.advancedNoteMover-conflict-skip-cache-modal {
-  padding: 20px 0 20px 0;
-  box-sizing: border-box;
 }
 
 /* Desktop modal dimensions: applied inline on modalEl in BaseModal.ts (classes scope layout only). */
 
-/* Common Modal Title Styles */
-.advancedNoteMover-modal-title-container {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+/* Icon beside the native modal title. */
+.advancedNoteMover-modal-title-icon {
+  display: inline-flex;
+  margin-right: var(--size-4-1);
+  font-size: 1em;
+  line-height: 1;
+  vertical-align: text-bottom;
 }
 
-.advancedNoteMover-modal-title-icon {
-  font-size: 2em;
-  line-height: 1;
+.advancedNoteMover-modal-title-icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* One size per state. Mobile and short portrait override the variables. */
+body {
+  --anm-modal-title-size: 1.6em;
+}
+
+body.is-mobile {
+  --anm-modal-title-size: 1.3em;
 }
 
 .advancedNoteMover-modal-title {
   margin: 0;
-  font-size: 1.6em;
+  font-size: var(--anm-modal-title-size);
   font-weight: bold;
   color: var(--text-normal);
-}
-
-.advancedNoteMover-modal-subtitle {
-  margin: 0 0 24px 0;
-  color: var(--text-muted);
-  font-size: 1.1em;
 }
 
 /* Common Button Container Styles */
@@ -60,7 +46,7 @@
   flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: var(--size-4-3);
   width: auto;
 }
 
@@ -70,8 +56,7 @@
 }
 
 /* Legacy: mobile footers still using Setting wrappers */
-.advancedNoteMover-modal-button-container .setting-item,
-.advancedNoteMover-modal-footer-mobile .setting-item {
+.advancedNoteMover-modal-button-container .setting-item {
   border: none;
   margin: 0;
   padding: 0;
@@ -87,569 +72,202 @@
   width: auto;
 }
 
-.note-mover-preview-modal .advancedNoteMover-modal-footer,
-.note-mover-history-modal .advancedNoteMover-modal-footer {
-  align-items: center;
-}
-
 /* Common Section Styles */
 .advancedNoteMover-modal-section {
-  margin-bottom: 24px;
+  margin-bottom: var(--size-4-6);
 }
 
 .advancedNoteMover-modal-section:last-child {
-  margin-bottom: 16px;
+  margin-bottom: var(--size-4-4);
 }
 
-.advancedNoteMover-modal-section-header {
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--background-modifier-border);
+/* Confirm modal */
+.advancedNoteMover-confirm-message {
+  margin: var(--size-4-2) 0 var(--size-4-3);
 }
 
-.advancedNoteMover-modal-section-header h3 {
-  margin: 0;
-  font-size: 1.2em;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Common Footer Styles */
-.advancedNoteMover-modal-footer {
-  display: flex;
-  justify-content: center;
-  border-top: 1px solid var(--background-modifier-border);
-  padding-top: 16px;
-  margin-top: 24px;
-}
-
-/* Update Modal Footer - Centered links, right-aligned button */
-.note-mover-update-modal .advancedNoteMover-modal-footer {
-  justify-content: space-between;
-  align-items: center;
-}
-
-.note-mover-update-modal .advancedNoteMover-update-modal-links {
-  flex: 1;
-  text-align: center;
-}
-
-.note-mover-update-modal .advancedNoteMover-modal-button-container {
-  flex-shrink: 0;
-}
-
-/* Common List Styles */
-.advancedNoteMover-modal-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.advancedNoteMover-modal-list-item {
-  padding: 16px;
-  border-radius: 6px;
-  border: 1px solid var(--background-modifier-border);
-  background: var(--background-primary);
-}
-
-/* Common Empty State Styles */
-.advancedNoteMover-modal-empty {
-  text-align: center;
-  padding: 48px 24px;
-  color: var(--text-muted);
-  font-size: 1.1em;
-  background: var(--background-secondary);
-  border-radius: 8px;
-  margin: 24px 0;
-}
-
-/* Common Info Box Styles */
-.advancedNoteMover-modal-info-box {
-  margin-bottom: 20px;
-  padding: 12px 16px;
-  background: var(--background-secondary);
-  border-radius: 6px;
-  border: 1px solid var(--background-modifier-border);
-}
-
-.advancedNoteMover-modal-info-row {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-  font-size: 0.9em;
-  color: var(--text-normal);
-  opacity: 0.8;
-}
-
-.advancedNoteMover-modal-info-row span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.advancedNoteMover-modal-info-row code {
-  background: var(--background-primary);
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-size: 0.85em;
-}
-
-/* Time Filter Container */
-.advancedNoteMover-time-filter-container {
-  margin-bottom: 20px;
-  padding: 0;
-  background: none;
-  border: none;
-}
-
-.advancedNoteMover-time-filter-container .setting-item {
+.advancedNoteMover-confirm-message > :last-child {
   margin-bottom: 0;
-  border: none;
-  box-shadow: none;
-  background: none;
 }
 
-.advancedNoteMover-time-filter-container .setting-item-name {
-  font-weight: 600;
-  color: var(--text-normal);
+.advancedNoteMover-confirm-list {
+  padding: var(--size-2-3) var(--size-4-3);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.advancedNoteMover-confirm-row {
   display: flex;
   align-items: center;
-  height: 100%;
+  gap: var(--size-4-3);
+  min-height: 32px;
+  font-size: var(--font-ui-small);
 }
 
-.advancedNoteMover-time-filter-container .setting-item-control {
-  display: flex;
-  align-items: center;
-  height: 100%;
-  margin-right: 16px;
-}
-
-/* Retention Policy Settings - Inline layout */
-.advancedNoteMover-settings-root
-  .setting-item
-  .setting-item-control
-  input.advancedNoteMover-retention-value-input {
-  width: 80px;
-  margin-right: 8px;
-}
-
-.advancedNoteMover-settings-root
-  .setting-item
-  .setting-item-control
-  select.advancedNoteMover-retention-unit-dropdown {
-  width: 100px;
-}
-
-.advancedNoteMover-history-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-.advancedNoteMover-history-entry:first-child {
-  margin-top: 0;
-  border-top: none;
-}
-
-.advancedNoteMover-history-entry {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--background-modifier-border);
-  background: none;
-  box-sizing: border-box;
-  gap: 16px;
-}
-
-.advancedNoteMover-history-entry:last-child {
-  border-bottom: none;
-}
-
-.advancedNoteMover-history-entry-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 0;
+.advancedNoteMover-confirm-row-name {
+  flex: 1;
   min-width: 0;
   overflow: hidden;
-}
-
-.advancedNoteMover-history-entry-info {
-  font-weight: 600;
-  font-size: 1em;
-  color: var(--text-normal);
-  margin-bottom: 2px;
-  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.advancedNoteMover-history-entry-paths {
-  color: var(--text-normal);
-  opacity: 0.78;
-  font-size: 0.92em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.note-mover-history-title {
-  margin: 0 0 16px 0;
-  font-size: 1.4em;
-  font-weight: bold;
-  text-align: left;
-  color: var(--text-normal);
-}
-
-/* Bulk Operation Styles */
-.advancedNoteMover-history-entry.advancedNoteMover-bulk-operation {
-  background: var(--background-secondary);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 8px;
-  margin-bottom: 8px;
-  padding: 16px 24px;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-}
-
-.advancedNoteMover-history-entry.advancedNoteMover-single-operation {
-  border-left: 3px solid var(--interactive-accent);
-}
-
-.advancedNoteMover-bulk-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.advancedNoteMover-bulk-operation-info {
-  font-weight: 600;
-  font-size: 1.1em;
-  color: var(--text-normal);
-}
-
-.advancedNoteMover-bulk-details {
-  margin-top: 8px;
-}
-
-.advancedNoteMover-bulk-details summary {
-  cursor: pointer;
+.advancedNoteMover-confirm-more {
+  padding: var(--size-2-3) 0;
   color: var(--text-muted);
-  font-size: 0.9em;
-  margin-bottom: 8px;
-  user-select: none;
+  font-size: var(--font-ui-smaller);
 }
 
-.advancedNoteMover-bulk-details summary:hover {
-  color: var(--text-normal);
+/* Folder path: muted, with the folder icon */
+.advancedNoteMover-modal .advancedNoteMover-path {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
 }
 
-.advancedNoteMover-bulk-files-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-left: 0;
-  padding-top: 0;
+.advancedNoteMover-modal .advancedNoteMover-path-icon {
+  display: inline-flex;
+  color: var(--text-faint);
 }
 
-/* Bulk file entries use the same styling as regular history entries */
-.advancedNoteMover-history-entry.advancedNoteMover-bulk-file-entry {
-  background: var(--background-primary);
-  border-left: 2px solid var(--background-modifier-border);
-  margin-bottom: 0;
-  border-bottom: 1px solid var(--background-modifier-border-hover);
+.advancedNoteMover-modal .advancedNoteMover-path-icon svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
 }
 
-.advancedNoteMover-changelog-container {
-  max-height: 400px;
-  overflow-y: auto;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 6px;
-  padding: 16px;
-  margin-bottom: 24px;
+/* Name conflict dialog */
+.advancedNoteMover-conflict-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-4);
+}
+
+.advancedNoteMover-conflict-side {
+  padding: var(--size-4-2) var(--size-4-3);
+  border-radius: var(--radius-m);
   background: var(--background-secondary);
 }
 
-.advancedNoteMover-changelog-version {
-  margin-bottom: 24px;
+.advancedNoteMover-conflict-side > .advancedNoteMover-faint {
+  font-size: var(--font-ui-smaller);
 }
 
-.advancedNoteMover-changelog-version:last-child {
-  margin-bottom: 0;
+.advancedNoteMover-conflict-details {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
 }
 
-.advancedNoteMover-changelog-version-title {
-  margin: 0 0 12px 0;
-  font-size: 1.3em;
-  font-weight: bold;
-  color: var(--text-accent);
-  border-bottom: 1px solid var(--background-modifier-border);
-  padding-bottom: 6px;
-}
-
-.advancedNoteMover-changelog-section {
-  margin-bottom: 16px;
-}
-
-.advancedNoteMover-changelog-section:last-child {
-  margin-bottom: 0;
-}
-
-.advancedNoteMover-changelog-section-title {
-  margin: 0 0 8px 0;
-  font-size: 1em;
-  font-weight: 600;
-  color: var(--text-normal);
-}
-
-.advancedNoteMover-changelog-list {
+.advancedNoteMover-conflict-choices {
   margin: 0;
-  padding-left: 20px;
-  color: var(--text-normal);
+  padding: 0;
+  border: 0;
 }
 
-.advancedNoteMover-changelog-list li {
-  margin-bottom: 4px;
-}
-
-.advancedNoteMover-changelog-list li:last-child {
-  margin-bottom: 0;
-}
-
-.advancedNoteMover-update-modal-links {
+.advancedNoteMover-conflict-list {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: var(--size-2-1);
 }
 
-.advancedNoteMover-update-modal-github-link {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 0.9em;
-  transition: color 0.2s ease;
+.advancedNoteMover-conflict-choices legend {
+  margin-bottom: var(--size-4-2);
+  padding: 0;
+  font-size: var(--font-ui-small);
 }
 
-.advancedNoteMover-update-modal-github-link:hover {
-  color: var(--text-accent);
-  text-decoration: underline;
+.advancedNoteMover-conflict-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-4-3);
+  padding: var(--size-4-2);
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-small);
+  cursor: pointer;
 }
 
-.advancedNoteMover-no-changelog-text {
-  color: var(--text-muted);
-  font-style: italic;
-  text-align: center;
-  margin: 24px 0;
+.advancedNoteMover-conflict-choice:hover {
+  background: var(--background-modifier-hover);
 }
 
-.advancedNoteMover-preview-section {
-  margin-bottom: 24px;
+.advancedNoteMover-conflict-choice input {
+  margin-top: var(--size-2-2);
 }
 
-.advancedNoteMover-preview-section:last-child {
-  margin-bottom: 16px;
-}
-
-.advancedNoteMover-preview-section-success
-  .advancedNoteMover-modal-section-header
-  h3 {
-  color: var(--text-success);
-}
-
-.advancedNoteMover-preview-section-blocked
-  .advancedNoteMover-modal-section-header
-  h3 {
+.advancedNoteMover-conflict-danger {
   color: var(--text-error);
 }
 
-.advancedNoteMover-modal-list-item.advancedNoteMover-preview-item-success {
-  border-left: 3px solid var(--text-success);
-  background: var(--background-primary-alt);
-}
-
-.advancedNoteMover-modal-list-item.advancedNoteMover-preview-item-blocked {
-  border-left: 3px solid var(--text-error);
-  background: var(--background-primary-alt);
-}
-
-.advancedNoteMover-preview-item-main {
-  margin-bottom: 8px;
-}
-
-.advancedNoteMover-preview-item-filename {
-  font-weight: 600;
-  font-size: 1em;
-  color: var(--text-normal);
-  margin-bottom: 4px;
-}
-
-.advancedNoteMover-preview-item-paths {
+.advancedNoteMover-conflict-rest {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--size-4-2);
+  font-size: var(--font-ui-small);
+}
+
+/* Why a note stays */
+.advancedNoteMover-why-modal .advancedNoteMover-callout.is-warning {
+  background: rgba(var(--color-orange-rgb), 0.14);
+}
+
+.advancedNoteMover-callout.is-warning .advancedNoteMover-callout-icon {
+  color: var(--text-warning);
+}
+
+.advancedNoteMover-callout-button {
+  flex: none;
+  height: var(--size-4-6);
+}
+
+.advancedNoteMover-list-head {
+  padding: var(--size-4-4) 0 var(--size-2-3);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+}
+
+.advancedNoteMover-why-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.advancedNoteMover-why-icon svg {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.advancedNoteMover-why-icon.is-small svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.advancedNoteMover-why-icon.is-ok {
+  color: var(--text-success);
+}
+
+.advancedNoteMover-why-icon.is-fail {
+  color: var(--text-error);
+}
+
+.advancedNoteMover-why-off {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-height: 32px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.advancedNoteMover-kbd {
+  padding: 0 var(--size-2-3);
+  border-radius: var(--radius-s);
+  background: var(--code-background);
+  color: var(--text-normal);
   font-family: var(--font-monospace);
-  font-size: 0.85em;
-}
-
-.advancedNoteMover-current-path {
-  color: var(--text-normal);
-  opacity: 0.78;
-}
-
-.advancedNoteMover-arrow {
-  color: var(--text-accent);
-  font-weight: bold;
-}
-
-.advancedNoteMover-target-path {
-  color: var(--text-success);
-  font-weight: 600;
-}
-
-.advancedNoteMover-preview-item-details {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.9em;
-}
-
-.advancedNoteMover-preview-item-rule,
-.advancedNoteMover-preview-item-block-reason,
-.advancedNoteMover-preview-item-blocking-filter,
-.advancedNoteMover-preview-item-tags {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.advancedNoteMover-rule-label,
-.advancedNoteMover-block-reason-label,
-.advancedNoteMover-filter-label,
-.advancedNoteMover-tags-label {
-  font-weight: 500;
-  color: var(--text-muted);
-  min-width: 60px;
-}
-
-.advancedNoteMover-preview-item-rule code,
-.advancedNoteMover-preview-item-blocking-filter code {
-  background: var(--background-secondary);
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-size: 0.8em;
-  color: var(--text-normal);
-}
-
-.advancedNoteMover-preview-item-block-reason {
-  color: var(--text-error);
-}
-
-.advancedNoteMover-tag {
-  display: inline-block;
-  background: var(--background-modifier-border);
-  color: var(--text-muted);
-  padding: 2px 6px;
-  border-radius: 12px;
-  font-size: 0.8em;
-  margin-right: 4px;
-}
-
-/* Confirm Modal Styles */
-.advancedNoteMover-confirm-modal {
-  padding: 24px 0 16px 0;
-  box-sizing: border-box;
-  text-align: center;
-}
-
-.advancedNoteMover-confirm-modal .advancedNoteMover-modal-title {
-  text-align: center;
-  font-size: 1.4em;
-}
-
-.advancedNoteMover-confirm-modal-message {
-  margin: 0 0 24px 0;
-  color: var(--text-muted);
-  font-size: 1em;
-  line-height: 1.5;
-  text-align: center;
-}
-
-.advancedNoteMover-confirm-modal .advancedNoteMover-modal-button-container {
-  border-top: 1px solid var(--background-modifier-border);
-  padding-top: 16px;
-}
-
-.advancedNoteMover-confirm-modal
-  .advancedNoteMover-modal-button-container
-  button {
-  min-width: 80px;
-}
-
-/* Conflict Modal Styles */
-.advancedNoteMover-conflict-modal {
-  padding: 24px 0 16px 0;
-}
-
-.advancedNoteMover-conflict-modal-message {
-  margin: 0 0 16px 0;
-  color: var(--text-muted);
-  font-size: 0.95em;
-  line-height: 1.5;
-}
-
-.advancedNoteMover-conflict-modal-warning {
-  margin-bottom: 8px;
-}
-
-.advancedNoteMover-conflict-modal-warning-text {
-  margin: 0 0 12px 0;
-  font-size: 0.9em;
-  line-height: 1.4;
-}
-
-.advancedNoteMover-conflict-modal .advancedNoteMover-modal-button-container {
-  border-top: 1px solid var(--background-modifier-border);
-  padding-top: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-end;
-}
-
-.advancedNoteMover-conflict-settings-warning .mod-warning,
-.advancedNoteMover-conflict-modal-warning-text.mod-warning {
-  color: var(--text-error);
-}
-
-.advancedNoteMover-conflict-skip-cache-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.advancedNoteMover-conflict-skip-cache-item {
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 8px;
-  padding: 12px 16px;
-}
-
-.advancedNoteMover-conflict-skip-cache-skipped-at {
-  margin-top: 8px;
-  font-size: 0.85em;
-  color: var(--text-muted);
-}
-
-.advancedNoteMover-conflict-skip-cache-item .setting-item {
-  border-top: none;
-  padding: 8px 0 0 0;
+  font-size: var(--font-ui-smaller);
 }
 
 /* ===== DRAG & DROP STYLES ===== */
@@ -657,18 +275,16 @@
 /* Drag Handle Styles */
 .advancedNoteMover-drag-handle {
   cursor: grab;
-  opacity: 0.6;
-  transition: opacity 0.2s ease;
+  transition: color 0.2s ease;
   color: var(--text-muted);
-  padding: 2px 4px;
-  border-radius: 3px;
+  padding: var(--size-2-1) var(--size-4-1);
+  border-radius: var(--radius-s);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .advancedNoteMover-drag-handle:hover {
-  opacity: 1;
   background: var(--background-modifier-hover);
   color: var(--text-normal);
 }
@@ -686,7 +302,7 @@
 .setting-item.advancedNoteMover-dragging {
   opacity: 0.5;
   transform: rotate(1deg);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-l);
   z-index: 1000;
   position: relative;
 }
@@ -713,7 +329,7 @@
 .advancedNoteMover-drag-handle-container {
   display: flex;
   align-items: center;
-  margin-right: 4px;
+  margin-right: var(--size-4-1);
   flex-shrink: 0;
 }
 
@@ -731,292 +347,162 @@
   flex-shrink: 0;
 }
 
+/* ===== MOVE HISTORY ===== */
+
+.modal.advancedNoteMover-history-shell {
+  width: 800px;
+  max-width: 95vw;
+}
+
+.advancedNoteMover-modal .advancedNoteMover-pill.is-accent {
+  background: color-mix(in srgb, var(--interactive-accent) 15%, transparent);
+  color: var(--text-accent);
+}
+
+.advancedNoteMover-history-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.advancedNoteMover-history-name {
+  overflow: hidden;
+  font-size: var(--font-ui-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.advancedNoteMover-history-row.is-undone .advancedNoteMover-history-name {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.advancedNoteMover-modal .advancedNoteMover-undo-all-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-3);
+  height: 26px;
+  padding: 0 var(--size-4-3);
+  font-size: var(--font-ui-small);
+}
+
+.advancedNoteMover-undo-all-button svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.advancedNoteMover-history-time {
+  flex: none;
+  min-width: 44px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  text-align: right;
+}
+
+/* Always takes its space so the times line up; shown on hover or focus. */
+.advancedNoteMover-history-actions {
+  display: flex;
+  flex: none;
+  gap: var(--size-2-1);
+  width: 60px;
+  opacity: 0;
+}
+
+.advancedNoteMover-history-row:hover .advancedNoteMover-history-actions,
+.advancedNoteMover-history-row:focus-within .advancedNoteMover-history-actions,
+body.is-mobile .advancedNoteMover-history-actions {
+  opacity: 1;
+}
+
+.modal.advancedNoteMover-why-shell {
+  width: 620px;
+  max-width: 95vw;
+}
+
+/* ===== RELEASE NOTES ===== */
+
+.modal.advancedNoteMover-release-shell {
+  width: 600px;
+  max-width: 95vw;
+}
+
+.advancedNoteMover-release-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+}
+
+.advancedNoteMover-release-body hr {
+  margin: var(--size-2-1) 0;
+}
+
+.advancedNoteMover-release-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-4-3);
+}
+
+.advancedNoteMover-release-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--interactive-accent) 15%, transparent);
+  color: var(--text-accent);
+}
+
+.advancedNoteMover-release-text,
+.advancedNoteMover-release-fixes {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.advancedNoteMover-release-fixes-title {
+  margin-bottom: calc(-1 * var(--size-2-1));
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+.advancedNoteMover-release-fixes {
+  margin: 0;
+  padding-left: var(--size-4-4);
+  line-height: 1.7;
+}
+
 /* ===== RULE V2 STYLES ===== */
 
 .advancedNoteMover-rules-v2-container .setting-item {
-  padding: 0;
-}
-
-.advancedNoteMover-rule-v2-custom-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  gap: 16px;
-  padding: 8px 12px;
-  box-sizing: border-box;
-}
-
-.advancedNoteMover-rule-v2-name {
-  flex: 1;
-  padding: 0;
-  font-weight: 500;
-  color: var(--text-normal);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-}
-
-.advancedNoteMover-rule-v2-actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.advancedNoteMover-rule-v2-actions .setting-item-control {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.advancedNoteMover-rule-v2-actions .advancedNoteMover-drag-handle-container {
-  margin-left: 4px;
-}
-
-/* ===== RULE EDITOR MODAL STYLES ===== */
-
-/* Desktop: content-sized height (avoid stretched empty space) */
-.modal-container.advancedNoteMover-modal-size-large
-  > .modal-content.advancedNoteMover-rule-editor-modal,
-.modal-container.advancedNoteMover-modal-size-medium
-  > .modal-content.advancedNoteMover-rule-editor-modal,
-.modal-container.advancedNoteMover-modal-size-small
-  > .modal-content.advancedNoteMover-rule-editor-modal {
-  height: auto;
-  max-height: 85vh;
-  overflow-y: auto;
-}
-
-.advancedNoteMover-rule-editor-modal .setting-item {
-  flex-wrap: wrap;
   align-items: center;
 }
 
-/* Rule Editor - Full width inputs */
-.advancedNoteMover-rule-editor-modal .setting-item-control {
-  flex: 1;
-  min-width: 0;
-  margin-left: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.modal.advancedNoteMover-modal-size-small,
+.modal-container.advancedNoteMover-modal-size-small {
+  width: 400px;
+  min-width: 350px;
 }
 
-.advancedNoteMover-rule-editor-modal .setting-item-control input[type='text'],
-.advancedNoteMover-rule-editor-modal
-  .setting-item-control
-  .search-input-container {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
+.modal.advancedNoteMover-modal-size-medium,
+.modal-container.advancedNoteMover-modal-size-medium {
+  width: 860px;
+  min-width: 640px;
+  max-width: 95vw;
 }
 
-.advancedNoteMover-rule-destination-description {
-  flex: 0 0 100%;
-  width: 100%;
-  margin: 4px 0 0 0;
-  font-size: var(--font-ui-small);
-  color: var(--text-muted);
-  line-height: 1.4;
-}
-
-.advancedNoteMover-rule-editor-separator {
-  margin: 20px 0;
-  border: none;
-  border-top: 1px solid var(--background-modifier-border);
-}
-
-.advancedNoteMover-rule-aggregation-buttons {
-  display: flex;
-  gap: 8px;
-}
-
-.advancedNoteMover-rule-aggregation-button {
-  padding: 6px 16px;
-  border: 1px solid var(--background-modifier-border);
-  background: var(--background-primary);
-  color: var(--text-normal);
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.advancedNoteMover-rule-aggregation-button:hover {
-  background: var(--background-modifier-hover);
-}
-
-.advancedNoteMover-rule-aggregation-button.is-active {
-  background: var(--interactive-accent);
-  color: var(--text-on-accent);
-  border-color: var(--interactive-accent);
-}
-
-.advancedNoteMover-rule-aggregation-button:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 2px;
-}
-
-.advancedNoteMover-rule-conditions-section {
-  margin: 16px 0;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.advancedNoteMover-rule-conditions-title {
-  margin: 0 0 12px 0;
-  font-size: 1.1em;
-  font-weight: 600;
-}
-
-.advancedNoteMover-rule-triggers-container {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.advancedNoteMover-rule-trigger-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px;
-  background: var(--background-secondary);
-  border-radius: 4px;
-  border: 1px solid var(--background-modifier-border);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-
-.advancedNoteMover-rule-trigger-row.advancedNoteMover-dragging {
-  opacity: 0.5;
-}
-
-.advancedNoteMover-rule-trigger-row.advancedNoteMover-drag-over-top {
-  border-top: 2px solid var(--interactive-accent);
-}
-
-.advancedNoteMover-rule-trigger-row.advancedNoteMover-drag-over-bottom {
-  border-bottom: 2px solid var(--interactive-accent);
-}
-
-.advancedNoteMover-rule-trigger-row .advancedNoteMover-drag-handle-container {
-  flex-shrink: 0;
-}
-
-.advancedNoteMover-rule-trigger-delete-btn {
-  flex-shrink: 0;
-  padding: 4px;
-  cursor: pointer;
-  color: var(--text-muted);
-  background: transparent;
-  border: none;
-  border-radius: 4px;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.advancedNoteMover-rule-trigger-delete-btn:hover {
-  color: var(--text-error);
-  background: var(--background-modifier-hover);
-}
-
-.advancedNoteMover-rule-trigger-delete-btn:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 2px;
-}
-
-.advancedNoteMover-rule-trigger-delete-btn svg {
-  flex-shrink: 0;
-}
-
-.advancedNoteMover-rule-criteria-type,
-.advancedNoteMover-rule-rule-type {
-  padding: 6px 8px;
-  min-width: 150px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.advancedNoteMover-rule-criteria-type:focus,
-.advancedNoteMover-rule-rule-type:focus {
-  outline: none;
-}
-
-.advancedNoteMover-rule-criteria-type:focus-visible,
-.advancedNoteMover-rule-rule-type:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 2px;
-  border-color: var(--interactive-accent);
-}
-
-.advancedNoteMover-rule-trigger-value {
-  flex: 1;
-  padding: 6px 8px;
-  background: transparent;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 4px;
-  color: var(--text-normal);
-}
-
-.advancedNoteMover-rule-trigger-value:hover {
-  background: var(--background-modifier-hover);
-}
-
-.advancedNoteMover-rule-trigger-value:focus {
-  outline: none;
-}
-
-.advancedNoteMover-rule-trigger-value:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 2px;
-  border-color: var(--interactive-accent);
-  background: var(--background-primary);
-}
-
-.advancedNoteMover-rule-editor-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 20px;
-  padding-top: 16px;
-  padding-bottom: 4px;
-  border-top: 1px solid var(--background-modifier-border);
-  flex-shrink: 0;
-  position: sticky;
-  bottom: 0;
-  background: var(--background-primary);
-  z-index: 2;
-}
-
-.advancedNoteMover-rule-editor-footer-left,
-.advancedNoteMover-rule-editor-footer-right {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.advancedNoteMover-rule-editor-footer-left
-  .advancedNoteMover-modal-button-container {
-  justify-content: flex-start;
-}
-
-.advancedNoteMover-rule-editor-footer-right
-  .advancedNoteMover-modal-button-container {
-  justify-content: flex-end;
+.modal.advancedNoteMover-modal-size-large,
+.modal-container.advancedNoteMover-modal-size-large {
+  width: 980px;
+  min-width: 760px;
+  max-width: 95vw;
 }
 
 /* Property Suggestions */
 .advancedNoteMover-property-suggestion {
   display: flex;
   flex-direction: column;
-  padding: 4px 8px;
+  padding: var(--size-4-1) var(--size-4-2);
 }
 
 .advancedNoteMover-property-name {
@@ -1025,16 +511,16 @@
 }
 
 .advancedNoteMover-property-meta {
-  font-size: 0.85em;
+  font-size: var(--font-ui-small);
   color: var(--text-muted);
-  margin-top: 2px;
+  margin-top: var(--size-2-1);
 }
 
 /* Property Value Suggestions */
 .advancedNoteMover-property-value-suggestion {
   display: flex;
   flex-direction: column;
-  padding: 4px 8px;
+  padding: var(--size-4-1) var(--size-4-2);
 }
 
 .advancedNoteMover-property-value-text {
@@ -1043,28 +529,14 @@
 }
 
 .advancedNoteMover-property-value-type {
-  font-size: 0.85em;
+  font-size: var(--font-ui-small);
   color: var(--text-muted);
-  margin-top: 2px;
+  margin-top: var(--size-2-1);
 }
 
 /* Property Name Field - Expand when no value field */
-.advancedNoteMover-rule-property-name {
-  flex: 1;
-  min-width: 0;
-}
-
-.advancedNoteMover-rule-property-name:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 2px;
-}
 
 /* When no value field is present, property name should fill available space */
-.advancedNoteMover-rule-trigger-row.advancedNoteMover-no-value-field
-  .advancedNoteMover-rule-property-name {
-  flex: 1;
-  width: 100%;
-}
 
 /* ===== NOTICE STYLES ===== */
 
@@ -1075,1804 +547,2374 @@
 
 /* ===== MOBILE RESPONSIVE STYLES ===== */
 
-/* Mobile-First Settings Container */
-.advancedNoteMover-mobile-settings-container {
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
 /* Ensure parent container allows scrolling - scoped to plugin only */
 body.is-mobile .vertical-tab-content.advancedNoteMover-settings-vertical-tab {
   overflow-y: auto;
   overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
   height: 100%;
 }
 
-/* Ensure settings container doesn't interfere with scrolling */
-.is-mobile .vertical-tab-content .advancedNoteMover-mobile-settings-container {
-  min-height: min-content;
-}
-
-.advancedNoteMover-mobile-section-heading {
-  font-size: 1.2em;
-  font-weight: 600;
-  margin-bottom: 12px;
-  margin-top: 16px;
-  color: var(--text-normal);
-}
-
-/* Mobile Section Description */
-.advancedNoteMover-mobile-section-description {
-  font-size: 0.9em;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-  line-height: 1.4;
-}
-
-/* Mobile Section Container */
-.advancedNoteMover-mobile-section-container {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-
-/* Mobile Setting Cards */
-.advancedNoteMover-mobile-setting-card {
-  padding: 12px;
-  margin-bottom: 8px;
-  border-radius: 8px;
-  background: var(--background-secondary);
-  border: 1px solid var(--background-modifier-border);
-  width: 100%;
-  box-sizing: border-box;
-  position: relative;
-}
-
-.advancedNoteMover-mobile-setting-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.advancedNoteMover-mobile-setting-title {
-  font-weight: 600;
-  font-size: 1em;
-  flex: 1;
-  color: var(--text-normal);
-  margin-right: 12px;
-}
-
-.advancedNoteMover-mobile-setting-description {
-  font-size: 0.85em;
-  color: var(--text-muted);
-  margin-top: 4px;
-  margin-bottom: 8px;
-  line-height: 1.4;
-}
-
-.advancedNoteMover-mobile-setting-control {
-  width: 100%;
-  margin-top: 8px;
-}
-
-/* Mobile Toggle Settings */
-.advancedNoteMover-mobile-toggle-setting
-  .advancedNoteMover-mobile-setting-header {
-  align-items: center;
-  margin-bottom: 0;
-}
-
-.advancedNoteMover-mobile-toggle-setting
-  .advancedNoteMover-mobile-setting-description {
-  margin-top: 4px;
-  margin-bottom: 0;
-}
-
-.advancedNoteMover-mobile-toggle-setting
-  .advancedNoteMover-mobile-setting-control {
-  display: none;
-}
-
-.advancedNoteMover-mobile-toggle-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 48px;
-}
-
-.advancedNoteMover-mobile-toggle-switch {
-  position: relative;
-  width: 52px;
-  height: 32px;
-  cursor: pointer;
-  flex-shrink: 0;
-  margin-left: auto;
-  z-index: 1;
-}
-
-.advancedNoteMover-mobile-toggle-input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-  position: absolute;
-}
-
-.advancedNoteMover-mobile-toggle-slider {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--background-modifier-border);
-  border-radius: 34px;
-  transition: 0.3s;
-}
-
-.advancedNoteMover-mobile-toggle-slider:before {
-  position: absolute;
-  content: '';
-  height: 24px;
-  width: 24px;
-  left: 4px;
-  bottom: 4px;
-  background-color: white;
-  border-radius: 50%;
-  transition: 0.3s;
-}
-
-.advancedNoteMover-mobile-toggle-switch.is-active
-  .advancedNoteMover-mobile-toggle-slider {
-  background-color: var(--interactive-accent);
-}
-
-.advancedNoteMover-mobile-toggle-switch.is-active
-  .advancedNoteMover-mobile-toggle-slider:before {
-  transform: translateX(20px);
-}
-
-/* Mobile Input Settings */
-.advancedNoteMover-mobile-input-setting .advancedNoteMover-mobile-text-input {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px;
-  font-size: 16px;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 6px;
-  background: var(--background-primary);
-  color: var(--text-normal);
-  box-sizing: border-box;
-}
-
-.advancedNoteMover-mobile-input-label {
-  font-weight: 500;
-  font-size: 0.9em;
-  color: var(--text-normal);
-  margin-bottom: 8px;
-}
-
-/* Mobile Filter Cards */
-.advancedNoteMover-mobile-filter-card {
-  padding: 12px;
-  margin-bottom: 8px;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 8px;
-  background: var(--background-secondary);
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.advancedNoteMover-mobile-filters-list-container {
-  margin-bottom: 12px;
-}
-
-/* Mobile Button Settings */
-.advancedNoteMover-mobile-button-setting .advancedNoteMover-mobile-action-btn {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px;
-  font-size: 16px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  font-weight: 500;
-  transition: opacity 0.2s ease;
-}
-
-.advancedNoteMover-mobile-action-btn:hover {
-  opacity: 0.9;
-}
-
-.advancedNoteMover-mobile-action-btn:active {
-  opacity: 0.8;
-}
-
-.advancedNoteMover-mobile-action-btn:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 2px;
-}
-
-/* Mobile Rule Cards */
-.advancedNoteMover-mobile-rule-card {
-  padding: 12px;
-  margin-bottom: 8px;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 8px;
-  background: var(--background-secondary);
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.advancedNoteMover-mobile-rule-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.advancedNoteMover-mobile-rule-name {
-  font-weight: 600;
-  flex: 1;
-  margin-right: 12px;
-  color: var(--text-normal);
-  word-break: break-word;
-}
-
-.advancedNoteMover-mobile-rule-toggle {
-  flex-shrink: 0;
-  position: relative;
-  width: 52px;
-  height: 32px;
-  cursor: pointer;
-}
-
-.advancedNoteMover-mobile-rule-toggle .advancedNoteMover-mobile-toggle-slider {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--background-modifier-border);
-  border-radius: 34px;
-  transition: 0.3s;
-}
-
-.advancedNoteMover-mobile-rule-toggle
-  .advancedNoteMover-mobile-toggle-slider:before {
-  position: absolute;
-  content: '';
-  height: 24px;
-  width: 24px;
-  left: 4px;
-  bottom: 4px;
-  background-color: white;
-  border-radius: 50%;
-  transition: 0.3s;
-}
-
-.advancedNoteMover-mobile-rule-toggle.is-active
-  .advancedNoteMover-mobile-toggle-slider {
-  background-color: var(--interactive-accent);
-}
-
-.advancedNoteMover-mobile-rule-toggle.is-active
-  .advancedNoteMover-mobile-toggle-slider:before {
-  transform: translateX(20px);
-}
-
-.advancedNoteMover-mobile-rule-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-button.advancedNoteMover-mobile-edit-btn.mod-cta {
-  background: var(--interactive-accent);
-  color: var(--text-on-accent);
-}
-
-.advancedNoteMover-mobile-delete-btn {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px;
-  font-size: 16px;
-  border-radius: 6px;
-  border: 1px solid var(--background-modifier-error);
-  cursor: pointer;
-  font-weight: 500;
-  background: var(--background-modifier-error);
-  color: var(--text-on-accent);
-  transition: opacity 0.2s ease;
-}
-
-.advancedNoteMover-mobile-delete-btn:hover {
-  opacity: 0.9;
-}
-
-.advancedNoteMover-mobile-delete-btn:active {
-  opacity: 0.8;
-}
-
-/* Mobile Rules List Container */
-.advancedNoteMover-mobile-rules-list-container {
-  margin-top: 12px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Mobile Retention Controls */
-.advancedNoteMover-mobile-retention-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-}
-
-.advancedNoteMover-mobile-retention-controls input[type='text'],
-.advancedNoteMover-mobile-retention-controls .advancedNoteMover-mobile-dropdown,
-.advancedNoteMover-mobile-retention-controls select,
-.advancedNoteMover-mobile-retention-controls .dropdown {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px;
-  font-size: 16px;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 6px;
-  background: var(--background-primary);
-  color: var(--text-normal);
-  box-sizing: border-box;
-}
-
-.advancedNoteMover-mobile-dropdown {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px;
-  font-size: 16px;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 6px;
-  background: var(--background-primary);
-  color: var(--text-normal);
-  box-sizing: border-box;
-}
-
-/* Mobile utility classes */
-.advancedNoteMover-mobile-stack {
-  flex-direction: column;
-}
-
-.advancedNoteMover-mobile-full-width {
-  width: 100%;
-}
-
-.advancedNoteMover-mobile-center {
-  justify-content: center;
-  align-items: center;
-}
-
-/* Mobile-optimized settings */
-.setting-item.advancedNoteMover-mobile-optimized {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-}
-
-.setting-item.advancedNoteMover-mobile-optimized .setting-item-name,
-.setting-item.advancedNoteMover-mobile-optimized .setting-item-description {
-  width: 100%;
-  margin-bottom: 8px;
-}
-
-.setting-item.advancedNoteMover-mobile-optimized .setting-item-control {
-  width: 100%;
-  justify-content: center;
-  margin-left: 0;
-}
-
-/* Mobile toggle controls */
-.advancedNoteMover-mobile-toggle-control {
-  justify-content: center;
-  min-height: 44px;
-}
-
-.advancedNoteMover-mobile-toggle-control .checkbox-container {
-  min-width: 44px;
-  min-height: 44px;
-}
-
-/* Mobile input controls */
-.advancedNoteMover-mobile-input-control {
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-}
-
-.advancedNoteMover-mobile-text-input {
-  min-height: 44px;
-  width: 100%;
-  font-size: 16px; /* Prevents zoom on iOS */
-}
-
-/* Mobile button controls */
-.advancedNoteMover-mobile-button-control {
-  width: 100%;
-  justify-content: center;
-}
-
-.advancedNoteMover-mobile-button-control button {
-  min-width: 100%;
-  min-height: 44px;
-  padding: 12px;
-  font-size: 16px; /* Prevents zoom on iOS */
-}
-
-/* Mobile move buttons */
-.advancedNoteMover-mobile-move-buttons-container {
-  display: flex;
-  gap: 8px;
-  width: 100%;
-  margin-bottom: 8px;
-}
-
-.advancedNoteMover-mobile-move-button {
-  flex: 1;
-  min-height: 48px;
-  min-width: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 6px;
-  background: var(--background-primary);
-  color: var(--text-normal);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  padding: 0;
-}
-
-.advancedNoteMover-mobile-move-button:hover {
-  background: var(--background-modifier-hover);
-  border-color: var(--interactive-accent);
-}
-
-.advancedNoteMover-mobile-move-button:active {
-  background: var(--background-modifier-active);
-  transform: scale(0.98);
-}
-
-.advancedNoteMover-mobile-move-button svg {
-  width: 20px;
-  height: 20px;
-  stroke: currentColor;
-  flex-shrink: 0;
-}
-
-.advancedNoteMover-mobile-move-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.advancedNoteMover-mobile-move-button:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 2px;
-}
-
-.advancedNoteMover-mobile-move-button.advancedNoteMover-mobile-move-button-hidden {
-  display: none;
-}
-
-/* Mobile rules container */
-.advancedNoteMover-mobile-rules-container
-  .advancedNoteMover-rule-v2-custom-container.advancedNoteMover-mobile-rule-container {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-}
-
-.advancedNoteMover-mobile-rules-container .advancedNoteMover-rule-v2-name {
-  width: 100%;
-  white-space: normal;
-  word-break: break-word;
-}
-
-.advancedNoteMover-mobile-rules-container
-  .advancedNoteMover-rule-v2-actions.advancedNoteMover-mobile-rule-actions {
-  width: 100%;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.advancedNoteMover-mobile-rules-container
-  .advancedNoteMover-rule-v2-actions
-  .clickable-icon,
-.advancedNoteMover-mobile-rules-container
-  .advancedNoteMover-rule-v2-actions
-  .checkbox-container {
-  min-width: 44px;
-  min-height: 44px;
-}
-
-/* Mobile rule items (V1) */
-.advancedNoteMover-mobile-rule-item {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-}
-
-.advancedNoteMover-mobile-rule-controls {
-  width: 100%;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.advancedNoteMover-mobile-rule-controls .search-input-container {
-  width: 100%;
-}
-
-.advancedNoteMover-mobile-rule-controls input[type='search'] {
-  min-height: 44px;
-  width: 100%;
-  font-size: 16px;
-}
-
-/* Mobile filters container */
-.advancedNoteMover-mobile-filters-container
-  .advancedNoteMover-mobile-filter-item {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-}
-
-.advancedNoteMover-mobile-filters-container
-  .advancedNoteMover-mobile-filter-controls {
-  width: 100%;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.advancedNoteMover-mobile-filter-input {
-  min-height: 44px;
-  width: 100%;
-  font-size: 16px;
-}
-
-/* Mobile breakpoint: tablets and phones in portrait */
-@media (max-width: 768px) {
-  /* Modal Size Adjustments */
-  .modal-container.advancedNoteMover-modal-size-small,
-  .modal-container.advancedNoteMover-modal-size-medium,
-  .modal-container.advancedNoteMover-modal-size-large {
-    width: 100vw;
-    max-width: 95vw;
-    min-width: unset;
-  }
-
-  /* Modal Title Adjustments */
-  .advancedNoteMover-modal-title-container {
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .advancedNoteMover-modal-title {
-    font-size: 1.4em;
-  }
-
-  .advancedNoteMover-modal-title-icon {
-    font-size: 1.6em;
-  }
-
-  .advancedNoteMover-modal-subtitle {
-    font-size: 1em;
-    margin-bottom: 16px;
-  }
-
-  /* Button Container - Stack vertically on mobile */
-  .advancedNoteMover-modal-button-container {
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-  }
-
-  .advancedNoteMover-modal-button-container > .mod-button,
-  .advancedNoteMover-modal-button-container .setting-item-control button {
-    width: 100%;
-    min-height: 44px;
-    font-size: 1em;
-  }
-
-  /* Modal Section Adjustments */
-  .advancedNoteMover-modal-section {
-    margin-bottom: 20px;
-  }
-
-  .advancedNoteMover-modal-section-header h3 {
-    font-size: 1.1em;
-  }
-
-  /* Info Row Adjustments */
-  .advancedNoteMover-modal-info-row {
-    gap: 12px;
-    font-size: 0.85em;
-  }
-
-  /* History Modal Adjustments */
-  .advancedNoteMover-history-entry {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 12px 16px;
-    gap: 12px;
-  }
-
-  .advancedNoteMover-history-entry-content {
-    width: 100%;
-  }
-
-  .advancedNoteMover-history-entry-info {
-    white-space: normal;
-    word-break: break-word;
-  }
-
-  .advancedNoteMover-history-entry-paths {
-    white-space: normal;
-    word-break: break-word;
-  }
-
-  /* Scoped to plugin elements only (exclude modal footer buttons) */
-  .advancedNoteMover-time-filter-container .setting-item-control,
-  [class*='noteMover'] .setting-item-control {
-    margin-left: 0;
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .advancedNoteMover-time-filter-container .setting-item-control button,
-  [class*='noteMover'] .setting-item-control button {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 8px;
-  }
-
-  .advancedNoteMover-modal-button-container .setting-item-control,
-  .note-mover-history-modal
-    .advancedNoteMover-modal-button-container
-    .setting-item-control,
-  .note-mover-preview-modal
-    .advancedNoteMover-modal-button-container
-    .setting-item-control,
-  .note-mover-update-modal
-    .advancedNoteMover-modal-button-container
-    .setting-item-control {
-    margin-left: 0;
-    width: auto;
-    justify-content: center;
-  }
-
-  .advancedNoteMover-modal-button-container .setting-item-control button,
-  .note-mover-history-modal
-    .advancedNoteMover-modal-button-container
-    .setting-item-control
-    button,
-  .note-mover-preview-modal
-    .advancedNoteMover-modal-button-container
-    .setting-item-control
-    button,
-  .note-mover-update-modal
-    .advancedNoteMover-modal-button-container
-    .setting-item-control
-    button {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 8px;
-  }
-
-  /* Bulk Operations Mobile Adjustments */
-  .advancedNoteMover-history-entry.advancedNoteMover-bulk-operation {
-    padding: 12px 16px;
-  }
-
-  .advancedNoteMover-bulk-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .advancedNoteMover-bulk-operation-info {
-    width: 100%;
-    white-space: normal;
-    word-break: break-word;
-    overflow: visible;
-  }
-
-  /* Rule Editor Modal - Stack footer buttons */
-  .advancedNoteMover-rule-editor-footer {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .advancedNoteMover-rule-editor-footer-left,
-  .advancedNoteMover-rule-editor-footer-right {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .advancedNoteMover-rule-editor-footer-left button,
-  .advancedNoteMover-rule-editor-footer-right button {
-    min-height: 44px;
-    width: 100%;
-  }
-
-  /* Rule Aggregation Buttons - Stack on mobile */
-  .advancedNoteMover-rule-aggregation-buttons {
-    flex-wrap: wrap;
-  }
-
-  .advancedNoteMover-rule-aggregation-button {
-    flex: 1 1 30%;
-    min-width: 80px;
-    min-height: 44px;
-    padding: 10px 12px;
-    font-size: 0.95em;
-  }
-
-  /* Trigger Row - Stack elements vertically */
-  .advancedNoteMover-rule-trigger-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .advancedNoteMover-rule-trigger-row .advancedNoteMover-drag-handle-container {
-    order: -1;
-    align-self: flex-end;
-    margin-bottom: 4px;
-  }
-
-  .advancedNoteMover-rule-trigger-delete-btn {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 8px;
-  }
-
-  .advancedNoteMover-rule-criteria-type,
-  .advancedNoteMover-rule-rule-type,
-  .advancedNoteMover-rule-trigger-value {
-    width: 100%;
-    min-width: unset;
-    min-height: 44px;
-    padding: 10px;
-  }
-
-  .advancedNoteMover-rule-property-name {
-    width: 100%;
-    min-height: 44px;
-    padding: 10px;
-  }
-
-  /* Preview Modal Paths - Allow wrapping */
-  .advancedNoteMover-preview-item-paths {
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 0.8em;
-  }
-
-  .advancedNoteMover-preview-item-main {
-    margin-bottom: 12px;
-  }
-
-  .advancedNoteMover-preview-item-details {
-    gap: 6px;
-    font-size: 0.85em;
-  }
-
-  .advancedNoteMover-rule-label,
-  .advancedNoteMover-block-reason-label,
-  .advancedNoteMover-filter-label,
-  .advancedNoteMover-tags-label {
-    min-width: unset;
-    width: auto;
-  }
-
-  /* Preview Item - Adjust layout */
-  .advancedNoteMover-modal-list-item.advancedNoteMover-preview-item-success,
-  .advancedNoteMover-modal-list-item.advancedNoteMover-preview-item-blocked {
-    padding: 12px;
-  }
-
-  /* Update Modal - Keep footer horizontal on mobile */
-  .note-mover-update-modal .advancedNoteMover-modal-footer {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 16px;
-  }
-
-  .note-mover-update-modal .advancedNoteMover-update-modal-links {
-    flex: 1;
-  }
-
-  .note-mover-update-modal .advancedNoteMover-modal-button-container {
-    flex-direction: row;
-    width: auto;
-    flex-shrink: 0;
-  }
-
-  .note-mover-update-modal
-    .advancedNoteMover-modal-button-container
-    .setting-item-control {
-    margin: 0;
-  }
-
-  .note-mover-update-modal .advancedNoteMover-modal-button-container button {
-    width: auto;
-    min-width: 100px;
-    padding: 8px 16px;
-  }
-
-  /* Time Filter Container Mobile */
-  .advancedNoteMover-time-filter-container .setting-item-control {
-    width: 100%;
-    margin-right: 0;
-    margin-top: 8px;
-  }
-
-  .advancedNoteMover-time-filter-container .setting-item-name {
-    width: 100%;
-  }
-
-  /* Setting items with drag handles - Adjust for mobile */
+/* Wide settings fields stack on phones. Rule rows stay in one line. */
+body.is-mobile
+  .advancedNoteMover-rules-v2-container
   .setting-item.advancedNoteMover-with-drag-handle {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .setting-item.advancedNoteMover-with-drag-handle .setting-item-info {
-    width: 100%;
-  }
-
-  .setting-item.advancedNoteMover-with-drag-handle .setting-item-control {
-    width: 100%;
-    justify-content: flex-end;
-    margin-top: 8px;
-  }
-
-  .advancedNoteMover-drag-handle {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 8px;
-    border-radius: 6px;
-  }
-
-  /* Rule V2 Mobile Layout */
-  .advancedNoteMover-rule-v2-custom-container {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding: 12px 12px;
-  }
-
-  .advancedNoteMover-rule-v2-name {
-    width: 100%;
-    white-space: normal;
-    word-break: break-word;
-    font-size: 1em;
-  }
-
-  .advancedNoteMover-rule-v2-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .advancedNoteMover-rule-v2-actions .setting-item-control {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .advancedNoteMover-rule-v2-actions button {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  /* Empty state adjustments */
-  .advancedNoteMover-modal-empty {
-    padding: 32px 16px;
-    font-size: 1em;
-  }
-
-  /* Info box mobile adjustments */
-  .advancedNoteMover-modal-info-box {
-    padding: 10px 12px;
-  }
-
-  /* Confirm modal button adjustments */
-  .advancedNoteMover-confirm-modal
-    .advancedNoteMover-modal-button-container
-    button {
-    min-width: 100%;
-    min-height: 44px;
-  }
+  flex-direction: row;
+  align-items: center;
 }
 
-/* Small mobile breakpoint: phones */
-@media (max-width: 480px) {
-  /* Modal Title - Smaller font for very small screens */
-  .advancedNoteMover-modal-title {
-    font-size: 1.2em;
-  }
+body.is-mobile
+  .advancedNoteMover-rules-v2-container
+  .setting-item.advancedNoteMover-with-drag-handle
+  .setting-item-info,
+body.is-mobile
+  .advancedNoteMover-rules-v2-container
+  .setting-item.advancedNoteMover-with-drag-handle
+  .setting-item-control {
+  width: auto;
+  margin-top: 0;
+}
 
-  .advancedNoteMover-modal-title-icon {
-    font-size: 1.4em;
-  }
+/* Phone and tablet layout. Follows body.is-mobile, not the window width. */
+/* Button Container - Stack vertically on mobile */
+body.is-mobile .advancedNoteMover-modal-button-container {
+  flex-direction: column;
+  gap: var(--size-4-3);
+  width: 100%;
+}
 
-  .advancedNoteMover-modal-subtitle {
-    font-size: 0.9em;
-  }
+body.is-mobile .advancedNoteMover-modal-button-container > .mod-button,
+body.is-mobile
+  .advancedNoteMover-modal-button-container
+  .setting-item-control
+  button {
+  width: 100%;
+  min-height: 44px;
+  font-size: 1em;
+}
 
-  /* History entries - More compact padding */
-  .advancedNoteMover-history-entry {
-    padding: 10px 12px;
-    gap: 10px;
-  }
+/* Modal Section Adjustments */
+body.is-mobile .advancedNoteMover-modal-section {
+  margin-bottom: var(--size-4-5);
+}
 
-  .advancedNoteMover-history-entry.advancedNoteMover-bulk-operation {
-    padding: 10px 12px;
-  }
+body.is-mobile .advancedNoteMover-settings-root .setting-item-control {
+  margin-left: 0;
+  width: 100%;
+  justify-content: space-between;
+}
 
-  /* Rule trigger rows - Even more compact */
-  .advancedNoteMover-rule-trigger-row {
-    padding: 10px;
-    gap: 10px;
-  }
+/* A full-width control squeezes the label onto extra lines. */
+body.is-mobile
+  .advancedNoteMover-settings-root
+  .setting-item.mod-toggle
+  .setting-item-control {
+  width: auto;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
 
-  /* Smaller inputs but still touch-friendly */
-  .advancedNoteMover-rule-criteria-type,
-  .advancedNoteMover-rule-rule-type,
-  .advancedNoteMover-rule-trigger-value,
-  .advancedNoteMover-rule-property-name {
-    font-size: 0.95em;
-    padding: 8px;
-  }
+body.is-mobile .advancedNoteMover-settings-root .setting-item-control button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--size-4-2);
+}
 
-  /* Aggregation buttons - Full width on very small screens */
-  .advancedNoteMover-rule-aggregation-button {
-    flex: 1 1 100%;
-    min-width: unset;
-  }
+body.is-mobile .advancedNoteMover-modal-button-container .setting-item-control {
+  margin-left: 0;
+  width: auto;
+  justify-content: center;
+}
 
-  /* Footer buttons - Full width */
-  .advancedNoteMover-rule-editor-footer-left button,
-  .advancedNoteMover-rule-editor-footer-right button {
-    font-size: 0.95em;
-  }
+body.is-mobile
+  .advancedNoteMover-modal-button-container
+  .setting-item-control
+  button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--size-4-2);
+}
 
-  /* Preview paths - Smaller font to fit more */
-  .advancedNoteMover-preview-item-paths {
-    font-size: 0.75em;
-  }
+/* Setting items with drag handles - Adjust for mobile */
+body.is-mobile .setting-item.advancedNoteMover-with-drag-handle {
+  flex-direction: column;
+  align-items: stretch;
+}
 
-  /* Modal list items - More compact */
-  .advancedNoteMover-modal-list-item {
-    padding: 12px;
-  }
+body.is-mobile
+  .setting-item.advancedNoteMover-with-drag-handle
+  .setting-item-info {
+  width: 100%;
+}
 
-  /* Section headers - Smaller */
-  .advancedNoteMover-modal-section-header h3 {
-    font-size: 1em;
-  }
+body.is-mobile
+  .setting-item.advancedNoteMover-with-drag-handle
+  .setting-item-control {
+  width: 100%;
+  justify-content: flex-end;
+  margin-top: var(--size-4-2);
+}
 
-  .advancedNoteMover-rule-conditions-title {
-    font-size: 1em;
-  }
+body.is-mobile .advancedNoteMover-drag-handle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--size-4-2);
+  border-radius: var(--radius-m);
+}
 
-  /* Changelog - Smaller font */
-  .advancedNoteMover-changelog-version-title {
-    font-size: 1.1em;
-  }
-
-  .advancedNoteMover-changelog-section-title {
-    font-size: 0.95em;
-  }
-
-  .advancedNoteMover-changelog-list {
-    font-size: 0.9em;
-  }
-
-  /* Confirm modal message - Smaller font */
-  .advancedNoteMover-confirm-modal-message {
-    font-size: 0.95em;
-  }
-
-  /* Smaller button fonts to fit better - scoped to plugin elements only */
-  [class*='noteMover'] button,
-  .note-mover-history-modal button,
-  .note-mover-preview-modal button,
-  .note-mover-update-modal button,
-  .advancedNoteMover-confirm-modal button {
-    font-size: 0.95em;
-  }
+body.is-phone .advancedNoteMover-settings-root button {
+  font-size: var(--font-ui-small);
 }
 
 /* ===== MOBILE MODAL STYLES ===== */
 
 /* Base Modal Mobile Styles */
+body.is-mobile .modal.advancedNoteMover-modal-size-mobile,
 body.is-mobile .modal-container.advancedNoteMover-modal-size-mobile {
   width: 100%;
   max-width: 100%;
   margin: 0;
   border-radius: 0;
-  max-height: 100vh;
-  height: 100vh;
+  max-height: 100dvh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
+body.is-mobile .modal.advancedNoteMover-modal-size-mobile > .modal-content,
 body.is-mobile
   .modal-container.advancedNoteMover-modal-size-mobile
   > .modal-content {
-  padding: 20px 16px;
+  padding: var(--size-4-5) var(--size-4-4);
   max-height: 100%;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
-}
-
-/* History Modal Mobile Styles */
-body.is-mobile .modal-content.note-mover-history-modal {
-  padding: 16px 0;
-}
-
-.is-mobile .advancedNoteMover-time-filter-container-mobile {
-  margin-bottom: 16px;
-}
-
-.is-mobile
-  .advancedNoteMover-time-filter-container-mobile
-  .setting-item-control
-  select {
-  min-height: 48px;
-  font-size: 16px;
-  width: 100%;
-}
-
-.is-mobile .advancedNoteMover-history-entry-mobile {
-  display: flex;
-  flex-direction: column;
-  padding: 12px;
-  margin-bottom: 12px;
-  background: var(--background-secondary);
-  border-radius: 8px;
-  border: 1px solid var(--background-modifier-border);
-  gap: 12px;
-}
-
-.is-mobile .advancedNoteMover-history-entry-content {
-  width: 100%;
-  overflow: visible;
-}
-
-.is-mobile .advancedNoteMover-history-entry-info {
-  font-size: 1em;
-  margin-bottom: 8px;
-  word-break: break-word;
-  overflow: visible;
-  white-space: normal;
-}
-
-.is-mobile .advancedNoteMover-history-entry-paths {
-  font-size: 0.9em;
-  color: var(--text-muted);
-  word-break: break-word;
-  line-height: 1.4;
-  overflow: visible;
-  white-space: normal;
-}
-
-.is-mobile .advancedNoteMover-history-entry-buttons-mobile {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  margin-top: 8px;
-}
-
-.is-mobile .advancedNoteMover-history-entry-button-mobile {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px;
-  font-size: 16px;
-  border-radius: 6px;
-  border: 1px solid var(--background-modifier-border);
-  background: var(--background-primary);
-  color: var(--text-normal);
-  cursor: pointer;
-  font-weight: 500;
-}
-
-.is-mobile .advancedNoteMover-history-entry-button-mobile:active {
-  opacity: 0.8;
-}
-
-.is-mobile .advancedNoteMover-history-entry-button-warning {
-  background: var(--background-modifier-error);
-  color: var(--text-on-accent);
-  border-color: var(--background-modifier-error);
-}
-
-.is-mobile .advancedNoteMover-bulk-operation {
-  margin-bottom: 16px;
-}
-
-.is-mobile .advancedNoteMover-bulk-header {
-  margin-bottom: 12px;
-}
-
-.is-mobile .advancedNoteMover-bulk-operation-info {
-  font-size: 1em;
-  margin-bottom: 8px;
-  overflow: visible;
-  white-space: normal;
-  word-break: break-word;
-}
-
-.is-mobile .advancedNoteMover-bulk-details {
-  margin-top: 12px;
-}
-
-.is-mobile .advancedNoteMover-bulk-details summary {
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  padding: 12px;
-  cursor: pointer;
-  font-size: 16px;
-  border-radius: 6px;
-  background: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
-}
-
-.is-mobile .advancedNoteMover-bulk-files-list {
-  margin-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.is-mobile .advancedNoteMover-bulk-file-entry {
-  padding: 12px;
-  background: var(--background-primary);
-  border-radius: 6px;
-  border: 1px solid var(--background-modifier-border);
-}
-
-/* Preview Modal Mobile Styles */
-body.is-mobile .modal-content.note-mover-preview-modal {
-  padding: 16px 0;
-}
-
-.is-mobile .advancedNoteMover-preview-section-mobile {
-  margin-bottom: 16px;
-}
-
-.is-mobile .advancedNoteMover-modal-list-mobile {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.is-mobile .advancedNoteMover-preview-item-mobile {
-  padding: 12px;
-  background: var(--background-secondary);
-  border-radius: 8px;
-  border: 1px solid var(--background-modifier-border);
-  margin-bottom: 0;
-}
-
-.is-mobile .advancedNoteMover-preview-item-filename {
-  font-size: 1em;
-  font-weight: 600;
-  margin-bottom: 8px;
-  word-break: break-word;
-}
-
-.is-mobile .advancedNoteMover-preview-item-paths-mobile {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: 12px;
-}
-
-.is-mobile .advancedNoteMover-preview-path-mobile {
-  font-size: 0.9em;
-  color: var(--text-muted);
-  word-break: break-word;
-  line-height: 1.4;
-}
-
-.is-mobile .advancedNoteMover-preview-path-current {
-  color: var(--text-normal);
-}
-
-.is-mobile .advancedNoteMover-preview-arrow-mobile {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 1.2em;
-  margin: 4px 0;
-}
-
-.is-mobile .advancedNoteMover-preview-item-details-mobile {
-  font-size: 0.9em;
-  margin-top: 8px;
-}
-
-.is-mobile .advancedNoteMover-modal-footer-mobile {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-.is-mobile .advancedNoteMover-modal-footer-mobile .setting-item {
-  width: 100%;
-  margin-bottom: 0;
-}
-
-.is-mobile .advancedNoteMover-modal-footer-mobile .setting-item button {
-  width: 100%;
-  min-height: 48px;
-  font-size: 16px;
-}
-
-/* Update Modal Mobile Styles */
-body.is-mobile .modal-content.note-mover-update-modal {
-  padding: 16px 0;
-}
-
-.is-mobile .advancedNoteMover-changelog-container-mobile {
-  margin-bottom: 16px;
-}
-
-.is-mobile .advancedNoteMover-changelog-version-mobile {
-  margin-bottom: 16px;
-  padding: 12px;
-  background: var(--background-secondary);
-  border-radius: 8px;
-  border: 1px solid var(--background-modifier-border);
-}
-
-.is-mobile .advancedNoteMover-changelog-version-title {
-  font-size: 1.1em;
-  margin-bottom: 12px;
-}
-
-.is-mobile .advancedNoteMover-changelog-section {
-  margin-bottom: 12px;
-}
-
-.is-mobile .advancedNoteMover-changelog-section-title {
-  font-size: 1em;
-  margin-bottom: 8px;
-}
-
-.is-mobile .advancedNoteMover-changelog-list {
-  font-size: 0.95em;
-  line-height: 1.6;
-  padding-left: 20px;
-}
-
-.is-mobile .advancedNoteMover-update-modal-links-mobile {
-  margin-bottom: 16px;
-  width: 100%;
 }
 
 .advancedNoteMover-hidden-file-input {
   display: none;
 }
 
-.advancedNoteMover-mobile-action-btn-primary {
-  background: var(--interactive-accent);
-  color: var(--text-on-accent);
-}
-
-.is-mobile .advancedNoteMover-bulk-undo-setting-mobile button {
-  width: 100%;
-  min-height: 48px;
-}
-
-.is-mobile .advancedNoteMover-update-modal-github-link-mobile {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 12px;
-  border-radius: 6px;
-  background: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
-  color: var(--text-normal);
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 500;
-  transition: opacity 0.2s ease;
-}
-
-.is-mobile .advancedNoteMover-update-modal-github-link-mobile:active {
-  opacity: 0.8;
-}
-
-.is-mobile .advancedNoteMover-update-modal-footer-mobile {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.is-mobile .advancedNoteMover-update-modal-footer-mobile .setting-item {
-  width: 100%;
-  margin-bottom: 0;
-}
-
-.is-mobile .advancedNoteMover-update-modal-footer-mobile .setting-item button {
-  width: 100%;
-  min-height: 48px;
-  font-size: 16px;
-}
-
-/* Confirm Modal Mobile Styles */
-body.is-mobile .modal-content.advancedNoteMover-confirm-modal {
-  padding: 16px 0;
-}
-
-.is-mobile .advancedNoteMover-confirm-modal-message-mobile {
-  font-size: 1em;
-  line-height: 1.6;
-  margin-bottom: 16px;
-  word-break: break-word;
-}
-
-.is-mobile .advancedNoteMover-confirm-modal .setting-item {
-  width: 100%;
-  margin-bottom: 12px;
-}
-
-.is-mobile .advancedNoteMover-confirm-modal .setting-item:last-child {
-  margin-bottom: 0;
-}
-
-.is-mobile .advancedNoteMover-confirm-modal .setting-item button {
-  width: 100%;
-  min-height: 48px;
-  font-size: 16px;
-}
-
 /* Mobile Modal General Improvements */
-.is-mobile .advancedNoteMover-modal-title {
-  font-size: 1.3em;
-  margin-bottom: 12px;
+body.is-mobile .advancedNoteMover-modal-title {
+  font-size: var(--anm-modal-title-size);
+  margin-bottom: var(--size-4-3);
 }
 
-.is-mobile .advancedNoteMover-modal-subtitle {
-  font-size: 0.95em;
-  margin-bottom: 16px;
-  line-height: 1.5;
+.advancedNoteMover-focus-scope :focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
 }
 
-.is-mobile .advancedNoteMover-modal-section-header h3 {
-  font-size: 1.1em;
-  margin-bottom: 12px;
+/* ===== SETTINGS TAB: groups, sub-pages, navigation rows ===== */
+
+/* Clips pages while they slide, and anchors the leaving one. */
+.advancedNoteMover-settings-root {
+  position: relative;
+  overflow-x: hidden;
 }
 
-/* Optimize for large vertical aspect ratios */
-@media (max-height: 800px) and (orientation: portrait) {
-  body.is-mobile
-    .modal-container.advancedNoteMover-modal-size-mobile
-    > .modal-content {
-    padding: 16px 12px;
-  }
-
-  .is-mobile .advancedNoteMover-modal-title {
-    font-size: 1.2em;
-    margin-bottom: 8px;
-  }
-
-  .is-mobile .advancedNoteMover-modal-subtitle {
-    font-size: 0.9em;
-    margin-bottom: 12px;
-  }
-
-  .is-mobile .advancedNoteMover-history-entry-mobile,
-  .is-mobile .advancedNoteMover-preview-item-mobile {
-    padding: 12px;
-    margin-bottom: 12px;
-    gap: 12px;
-  }
-
-  .is-mobile .advancedNoteMover-changelog-version-mobile {
-    padding: 12px;
-    margin-bottom: 12px;
-  }
-}
-
-/* ===== MOBILE RULE EDITOR ===== */
-
-/* Shell: native header stays fixed, content fills the rest */
-.modal.advancedNoteMover-rule-editor--mobile > :not(.modal-content) {
-  flex-shrink: 0;
-}
-
-.modal.advancedNoteMover-rule-editor--mobile
-  > .modal-content.advancedNoteMover-rule-editor-mobile-content {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 0;
+.advancedNoteMover-settings-root .advancedNoteMover-page-leaving {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: inherit;
   overflow: hidden;
+  background-color: var(--background-primary);
+  pointer-events: none;
 }
 
-.advancedNoteMover-rule-mobile {
-  --anm-rule-mobile-max-width: 720px;
-  --anm-rule-mobile-touch: 44px;
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  container-type: inline-size;
+.advancedNoteMover-settings-root .advancedNoteMover-page-leaving.is-on-top {
+  z-index: 2;
 }
 
-.advancedNoteMover-rule-mobile-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--size-4-4);
-  padding: var(--size-4-2) var(--size-4-4) var(--size-4-6);
-}
-
-.advancedNoteMover-rule-mobile-body > * {
-  width: 100%;
-  max-width: var(--anm-rule-mobile-max-width);
+.advancedNoteMover-settings-root .advancedNoteMover-page-entering {
+  position: relative;
+  z-index: 1;
   box-sizing: border-box;
+  background-color: var(--background-primary);
 }
 
-/* Groups and fields */
-/* On phones the modal itself uses --background-secondary, so groups sit on --background-primary */
-.advancedNoteMover-rule-mobile-group,
-.advancedNoteMover-rule-mobile-condition {
-  background: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-l);
+.advancedNoteMover-settings-root .advancedNoteMover-hidden {
+  display: none;
 }
 
-.advancedNoteMover-rule-mobile-group {
+.advancedNoteMover-settings-root .advancedNoteMover-group-desc {
+  padding-inline: var(--size-4-4);
+  margin-bottom: var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.advancedNoteMover-settings-root .setting-item-heading .search-input-container {
+  width: 220px;
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-group-plain {
+  margin-bottom: var(--size-4-6);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-button-icon {
+  display: inline-flex;
+  margin-right: var(--size-2-2);
+  vertical-align: middle;
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-button-icon .svg-icon {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-subpage-head {
   display: flex;
-  flex-direction: column;
-  gap: var(--size-4-4);
-  padding: var(--size-4-4);
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-4);
 }
 
-.advancedNoteMover-rule-mobile-field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-2-2);
-  min-width: 0;
-}
-
-.advancedNoteMover-rule-mobile-label {
-  font-size: var(--font-ui-medium);
-  font-weight: var(--font-semibold);
+.advancedNoteMover-settings-root .advancedNoteMover-subpage-title {
   color: var(--text-normal);
-}
-
-.advancedNoteMover-rule-mobile-description {
-  font-size: var(--font-ui-small);
-  line-height: var(--line-height-tight);
-  color: var(--text-muted);
-}
-
-.advancedNoteMover-rule-mobile-control {
-  display: flex;
-  min-width: 0;
-}
-
-.advancedNoteMover-rule-mobile .advancedNoteMover-rule-mobile-input,
-.advancedNoteMover-rule-mobile .advancedNoteMover-rule-mobile-select {
-  width: 100%;
-  min-width: 0;
-  min-height: var(--anm-rule-mobile-touch);
-  box-sizing: border-box;
-  /* 16px prevents iOS from zooming into focused inputs */
-  font-size: 16px;
-}
-
-.advancedNoteMover-rule-mobile .advancedNoteMover-rule-mobile-input {
-  padding: 0 var(--size-4-3);
-  background: var(--background-modifier-form-field);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--input-radius);
-}
-
-.advancedNoteMover-rule-mobile .advancedNoteMover-rule-mobile-input:focus {
-  border-color: var(--interactive-accent);
-  box-shadow: 0 0 0 1px var(--interactive-accent);
-}
-
-.advancedNoteMover-rule-mobile-switch-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--size-4-3);
-  min-height: var(--anm-rule-mobile-touch);
-}
-
-.advancedNoteMover-rule-mobile-switch-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-2-1);
-  min-width: 0;
-}
-
-.advancedNoteMover-rule-mobile-switch-row .checkbox-container {
-  flex-shrink: 0;
-}
-
-/* Segmented control (All / Any / None) */
-.advancedNoteMover-rule-mobile-segmented {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--size-2-1);
-  padding: var(--size-2-1);
-  background: var(--background-modifier-form-field);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-m);
-}
-
-.advancedNoteMover-rule-mobile .advancedNoteMover-rule-mobile-segment {
-  min-height: calc(var(--anm-rule-mobile-touch) - 4px);
-  margin: 0;
-  border: none;
-  border-radius: var(--radius-s);
-  background: transparent;
-  box-shadow: none;
-  color: var(--text-muted);
   font-size: var(--font-ui-medium);
-  font-weight: var(--font-medium);
 }
 
-.advancedNoteMover-rule-mobile
-  .advancedNoteMover-rule-mobile-segment.is-active {
-  background: var(--interactive-accent);
-  color: var(--text-on-accent);
-}
-
-/* Destination template help */
-.advancedNoteMover-rule-mobile-help {
-  margin-top: calc(var(--size-4-2) * -1);
-}
-
-.advancedNoteMover-rule-mobile-help > summary {
-  display: flex;
-  align-items: center;
-  min-height: var(--anm-rule-mobile-touch);
-  color: var(--text-accent);
-  font-size: var(--font-ui-small);
+.advancedNoteMover-settings-root .advancedNoteMover-nav-row {
   cursor: pointer;
 }
 
-.advancedNoteMover-rule-mobile-help-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-4-3);
-  padding-bottom: var(--size-2-2);
+.advancedNoteMover-settings-root .advancedNoteMover-nav-row:hover {
+  background-color: var(--background-modifier-hover);
 }
 
-.advancedNoteMover-rule-mobile-help-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-4-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.advancedNoteMover-settings-root .advancedNoteMover-nav-row:focus-visible {
+  outline: 2px solid var(--background-modifier-border-focus);
 }
 
-.advancedNoteMover-rule-mobile-help-list code {
-  font-size: var(--font-ui-small);
-  overflow-wrap: anywhere;
+.advancedNoteMover-settings-root .advancedNoteMover-nav-value {
+  color: var(--text-muted);
 }
 
-/* Conditions */
-.advancedNoteMover-rule-mobile-conditions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-4-3);
+.advancedNoteMover-settings-root .advancedNoteMover-nav-chevron {
+  display: inline-flex;
+  color: var(--text-faint);
 }
 
-.advancedNoteMover-rule-mobile-section-header {
-  display: flex;
+.advancedNoteMover-settings-root .advancedNoteMover-pill {
+  display: inline-block;
+  margin-left: var(--size-2-3);
+  padding: 0 var(--size-4-2);
+  border-radius: var(--radius-xl);
+  background-color: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium);
+  vertical-align: middle;
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-pill.is-warning {
+  display: inline-flex;
   align-items: center;
-  gap: var(--size-4-2);
-  padding: 0 var(--size-2-2);
+  margin-left: 0;
+  background-color: rgba(var(--color-orange-rgb), 0.15);
+  color: var(--color-orange);
 }
 
-.advancedNoteMover-rule-mobile-section-title {
-  font-size: var(--font-ui-large);
-  font-weight: var(--font-semibold);
+.advancedNoteMover-settings-root .advancedNoteMover-sub-row {
+  padding-left: var(--size-4-5);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-sub-row .setting-item-info {
+  border-left: 2px solid var(--background-modifier-border);
+  padding-left: var(--size-4-3);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-dim {
+  opacity: 0.6;
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-quiet-button {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+/* ===== SETTINGS TAB: rule list and exclusions ===== */
+
+.advancedNoteMover-settings-root .advancedNoteMover-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-2-1) var(--size-4-1);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  padding-top: var(--size-2-1);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-summary-value {
   color: var(--text-normal);
 }
 
-.advancedNoteMover-rule-mobile-count {
-  min-width: 1.75em;
-  padding: 0 var(--size-2-3);
-  border-radius: var(--radius-l);
-  background: var(--background-modifier-hover);
+.advancedNoteMover-settings-root .advancedNoteMover-summary-joiner {
+  color: var(--text-faint);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-summary-token {
+  font-family: var(--font-monospace);
+  font-size: 0.92em;
+  color: var(--text-accent);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-summary-icon,
+.advancedNoteMover-settings-root .advancedNoteMover-pill-icon {
+  display: inline-flex;
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-summary-icon .svg-icon,
+.advancedNoteMover-settings-root .advancedNoteMover-pill-icon .svg-icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-pill-icon {
+  margin-right: var(--size-2-1);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-rule-row {
+  cursor: pointer;
+}
+
+.advancedNoteMover-settings-root
+  .advancedNoteMover-rule-row
+  .setting-item-name {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.advancedNoteMover-settings-root
+  .advancedNoteMover-rule-row
+  .setting-item-control {
+  cursor: pointer;
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-moved-hint {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.menu .advancedNoteMover-menu-hint {
+  margin-left: auto;
+  padding-left: var(--size-4-4);
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-5) 0;
   color: var(--text-muted);
   font-size: var(--font-ui-small);
   text-align: center;
 }
 
-.advancedNoteMover-rule-mobile-condition-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-2-3);
+.advancedNoteMover-settings-root .advancedNoteMover-empty-text {
+  padding: var(--size-4-4) 0;
 }
 
-.advancedNoteMover-rule-mobile-connector {
-  align-self: center;
+.advancedNoteMover-settings-root .advancedNoteMover-empty-icon {
+  display: inline-flex;
+  color: var(--text-faint);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-empty-icon .svg-icon {
+  width: var(--icon-l);
+  height: var(--icon-l);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-add-row {
+  cursor: pointer;
+  justify-content: flex-start;
+  gap: var(--size-4-3);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-add-row .setting-item-info {
+  flex: 1;
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-add-row .setting-item-name {
+  color: var(--text-accent);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-add-row:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-add-row-icon,
+.advancedNoteMover-settings-root .advancedNoteMover-row-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--text-muted);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-add-row-icon {
+  color: var(--text-accent);
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-row-icon {
+  margin-right: var(--size-4-3);
+}
+
+/* Exclusion rows never have a description. An empty one still takes its 4px padding and pushes the name up. */
+.advancedNoteMover-settings-root
+  .advancedNoteMover-filters-container
+  .setting-item-description {
+  display: none;
+}
+
+.advancedNoteMover-settings-root .advancedNoteMover-faint {
+  margin-left: var(--size-4-2);
   color: var(--text-faint);
   font-size: var(--font-ui-smaller);
-  font-weight: var(--font-semibold);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
-.advancedNoteMover-rule-mobile-condition-header {
+.advancedNoteMover-settings-root
+  .advancedNoteMover-exclusion-add
+  .setting-item-control {
+  flex: 1;
+  min-width: 0;
+}
+
+.advancedNoteMover-settings-root
+  .advancedNoteMover-exclusion-add
+  input[type='text'] {
+  flex: 1;
+  min-width: 0;
+}
+
+.advancedNoteMover-suggest-count {
+  margin-left: var(--size-4-2);
+  color: var(--text-faint);
+}
+
+/* ===== PHONE: settings tab ===== */
+
+.advancedNoteMover-phone-only {
+  display: none;
+}
+
+.advancedNoteMover-summary-break {
+  display: none;
+}
+
+/* Rules and exclusions add through a row at the end of the card. */
+body.is-phone
+  .advancedNoteMover-settings-root
+  .setting-item-heading
+  .setting-item-control {
+  display: none;
+}
+
+body.is-phone
+  .advancedNoteMover-settings-root
+  .advancedNoteMover-drag-handle-container {
+  display: none;
+}
+
+body.is-phone
+  .advancedNoteMover-settings-root
+  .advancedNoteMover-summary-break {
+  display: block;
+  flex-basis: 100%;
+  height: 0;
+}
+
+body.is-phone
+  .advancedNoteMover-settings-root
+  .advancedNoteMover-inline-interval {
+  display: none;
+}
+
+/* Icon rows stay in one line: icon, text, control. */
+body.is-phone
+  .modal
+  .advancedNoteMover-settings-root
+  .setting-item.advancedNoteMover-add-row,
+body.is-phone
+  .advancedNoteMover-settings-root
+  .advancedNoteMover-filters-container
+  .setting-item {
+  flex-flow: row nowrap;
+  align-items: center;
+}
+
+body.is-phone
+  .advancedNoteMover-settings-root
+  .advancedNoteMover-add-row
+  .setting-item-info,
+body.is-phone
+  .advancedNoteMover-settings-root
+  .advancedNoteMover-filters-container
+  .setting-item-info {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+/* Beats Obsidian's full-width control for rows without a toggle. */
+body.is-phone
+  .modal
+  .advancedNoteMover-settings-root
+  :is(.advancedNoteMover-filters-container, .advancedNoteMover-nav-row)
+  .setting-item-control {
+  width: auto;
+  flex: none;
+  justify-content: flex-end;
+}
+
+body.is-phone
+  .modal
+  .advancedNoteMover-settings-root
+  .advancedNoteMover-nav-row {
+  flex-flow: row nowrap;
+  align-items: center;
+}
+
+body.is-phone
+  .advancedNoteMover-settings-root
+  .advancedNoteMover-nav-row
+  .setting-item-info {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+/* The inline add form wraps: type, value, then Add and cancel. */
+body.is-phone
+  .modal
+  .advancedNoteMover-settings-root
+  .advancedNoteMover-filters-container
+  .advancedNoteMover-exclusion-add
+  .setting-item-control {
+  flex: 1;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+body.is-phone
+  .advancedNoteMover-settings-root
+  .advancedNoteMover-exclusion-add
+  :is(select.dropdown, input[type='text']) {
+  flex: 1 1 100%;
+}
+
+body.is-phone
+  .advancedNoteMover-settings-root
+  .advancedNoteMover-exclusion-add
+  button {
+  flex: 1;
+}
+
+/* Label above, control full width. */
+body.is-phone
+  .advancedNoteMover-settings-root
+  .setting-item.advancedNoteMover-stack-row {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+body.is-phone
+  .advancedNoteMover-settings-root
+  .setting-item.advancedNoteMover-stack-row
+  .setting-item-control {
+  width: 100%;
+  margin-top: var(--size-4-2);
+}
+
+body.is-phone
+  .advancedNoteMover-settings-root
+  .setting-item.advancedNoteMover-stack-row
+  .setting-item-control
+  > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ===== RULE EDITOR ===== */
+
+.modal.advancedNoteMover-rule-editor {
+  width: 780px;
+  max-width: 95vw;
+}
+
+.advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-name-setting
+  .setting-item-control {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--size-2-2);
+}
+
+.advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-name-setting
+  .setting-item-control
+  input[type='text'] {
+  flex: none;
+  width: 320px;
+  max-width: 100%;
+}
+
+.advancedNoteMover-rule-editor-modal .advancedNoteMover-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-2);
+  font-weight: var(--font-semibold);
+}
+
+.advancedNoteMover-rule-editor-modal .advancedNoteMover-editor-divider {
+  margin: var(--size-4-3) 0 var(--size-4-4);
+  border: none;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.advancedNoteMover-rule-editor-modal .advancedNoteMover-inline-select {
+  font-weight: inherit;
+}
+
+.advancedNoteMover-rule-editor-modal .advancedNoteMover-field-error {
+  color: var(--text-error);
+  font-size: var(--font-ui-smaller);
+}
+
+.advancedNoteMover-rule-editor-modal input.advancedNoteMover-input-error {
+  border-color: var(--text-error);
+  box-shadow: 0 0 0 2px var(--background-modifier-error);
+}
+
+/* Condition rows: grip, type, (property), operator, value, remove */
+.advancedNoteMover-condition-row {
+  display: grid;
+  grid-template-columns: 16px 150px 150px 1fr 26px;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-1) 0;
+}
+
+.advancedNoteMover-condition-row.has-property {
+  grid-template-columns: 16px 150px 1fr 150px 1fr 26px;
+}
+
+.advancedNoteMover-condition-row input[type='text'],
+.advancedNoteMover-condition-row .advancedNoteMover-condition-operator {
+  width: 100%;
+  min-width: 0;
+}
+
+.advancedNoteMover-condition-row :disabled {
+  opacity: 0.45;
+}
+
+.advancedNoteMover-condition-row .advancedNoteMover-drag-handle {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+}
+
+.advancedNoteMover-condition > .advancedNoteMover-field-error {
+  text-align: right;
+}
+
+.advancedNoteMover-condition-remove {
+  color: var(--text-muted);
+}
+
+.advancedNoteMover-condition-joiner {
+  padding-left: calc(16px + var(--size-4-2));
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.advancedNoteMover-condition.advancedNoteMover-dragging {
+  opacity: 0.5;
+}
+
+.advancedNoteMover-condition.advancedNoteMover-drag-over-top {
+  box-shadow: 0 -2px 0 var(--interactive-accent);
+}
+
+.advancedNoteMover-condition.advancedNoteMover-drag-over-bottom {
+  box-shadow: 0 2px 0 var(--interactive-accent);
+}
+
+.advancedNoteMover-add-condition {
+  padding: var(--size-4-1) 0 var(--size-4-2) calc(16px + var(--size-4-2));
+}
+
+/* Dropdown-looking buttons that open a menu */
+.advancedNoteMover-select-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--size-4-2);
-  padding: var(--size-2-1) var(--size-2-1) var(--size-2-1) var(--size-4-4);
-  border-bottom: 1px solid var(--background-modifier-border);
+  width: 100%;
+  min-width: 0;
+  height: var(--input-height);
+  padding: 0 var(--size-4-2);
+  border-radius: var(--input-radius);
+  background: var(--interactive-normal);
+  box-shadow: var(--input-shadow);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
 }
 
-.advancedNoteMover-rule-mobile-condition-title {
-  font-size: var(--font-ui-small);
-  font-weight: var(--font-semibold);
+.advancedNoteMover-select-button:hover {
+  background: var(--interactive-hover);
+  box-shadow: var(--input-shadow-hover);
+}
+
+.advancedNoteMover-select-button:focus-visible {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.advancedNoteMover-select-label {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-3);
+  min-width: 0;
+}
+
+.advancedNoteMover-select-icon,
+.advancedNoteMover-select-chevron {
+  display: flex;
   color: var(--text-muted);
 }
 
-.advancedNoteMover-rule-mobile-condition-actions {
-  display: flex;
+.advancedNoteMover-select-icon svg,
+.advancedNoteMover-select-chevron svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+/* Quiet, link and icon buttons, shared by every plugin modal */
+.advancedNoteMover-modal .advancedNoteMover-quiet-button,
+.advancedNoteMover-modal .advancedNoteMover-icon-button,
+.advancedNoteMover-modal .advancedNoteMover-danger-text-button {
+  display: inline-flex;
   align-items: center;
+  gap: var(--size-2-3);
 }
 
-.advancedNoteMover-rule-mobile-condition-actions .clickable-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--anm-rule-mobile-touch);
-  height: var(--anm-rule-mobile-touch);
-  padding: 0;
+.advancedNoteMover-modal .advancedNoteMover-quiet-button,
+.advancedNoteMover-modal .advancedNoteMover-danger-text-button {
+  background: transparent;
+  box-shadow: none;
+  border: none;
 }
 
-.advancedNoteMover-rule-mobile-condition-actions .clickable-icon.is-disabled {
-  opacity: 0.35;
-  pointer-events: none;
+.advancedNoteMover-modal .advancedNoteMover-quiet-button {
+  color: var(--text-muted);
 }
 
-.advancedNoteMover-rule-mobile-condition-actions
-  .advancedNoteMover-rule-mobile-delete-icon {
+.advancedNoteMover-modal .advancedNoteMover-quiet-button:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.advancedNoteMover-modal .advancedNoteMover-danger-text-button {
   color: var(--text-error);
 }
 
-.advancedNoteMover-rule-mobile-condition-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-4-3);
-  padding: var(--size-4-3) var(--size-4-4) var(--size-4-4);
-}
-
-.advancedNoteMover-rule-mobile-condition-selectors {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--size-4-3);
-}
-
-.advancedNoteMover-rule-mobile-slot:empty {
-  display: none;
-}
-
-.advancedNoteMover-rule-mobile .advancedNoteMover-rule-mobile-add-button,
-.advancedNoteMover-rule-mobile .advancedNoteMover-rule-mobile-block-button {
-  width: 100%;
-  min-height: var(--anm-rule-mobile-touch);
-  margin: 0;
-  font-size: var(--font-ui-medium);
-}
-
-.advancedNoteMover-rule-mobile .advancedNoteMover-rule-mobile-add-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--size-2-3);
-  background: transparent;
-  border: 1px dashed var(--background-modifier-border-hover);
-  border-radius: var(--radius-l);
-  box-shadow: none;
-  color: var(--text-accent);
-}
-
-.advancedNoteMover-rule-mobile-add-button .svg-icon {
+.advancedNoteMover-modal .advancedNoteMover-quiet-button svg,
+.advancedNoteMover-modal .advancedNoteMover-icon-button svg,
+.advancedNoteMover-modal .advancedNoteMover-danger-text-button svg {
   width: var(--icon-s);
   height: var(--icon-s);
 }
 
-.advancedNoteMover-rule-mobile-danger {
-  padding-top: var(--size-4-2);
+.advancedNoteMover-modal .advancedNoteMover-link-button {
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: none;
+  color: var(--text-accent);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-normal);
 }
 
-/* Pinned footer */
-.advancedNoteMover-rule-mobile-footer {
-  flex-shrink: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.advancedNoteMover-modal .advancedNoteMover-link-button:hover {
+  color: var(--text-accent-hover);
+  text-decoration: underline;
+}
+
+/* Destination */
+.advancedNoteMover-destination-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.advancedNoteMover-folder-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.advancedNoteMover-folder-field-icon {
+  position: absolute;
+  top: 50%;
+  left: var(--size-4-2);
+  display: flex;
+  transform: translateY(-50%);
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.advancedNoteMover-folder-field-icon svg {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.advancedNoteMover-folder-field input {
+  width: 100%;
+  padding-left: var(--size-4-8);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+}
+
+.advancedNoteMover-destination-status {
+  flex: 1 0 100%;
+  margin: 0 0 var(--size-4-1);
+}
+
+.advancedNoteMover-destination-status:empty {
+  display: none;
+}
+
+.advancedNoteMover-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--background-secondary);
+  font-size: var(--font-ui-small);
+}
+
+.advancedNoteMover-rule-editor-modal .advancedNoteMover-callout.is-error {
+  background: rgba(var(--color-red-rgb), 0.14);
+  color: var(--text-normal);
+}
+
+.advancedNoteMover-callout-icon {
+  display: flex;
+  margin-top: var(--size-2-1);
+}
+
+.advancedNoteMover-callout.is-error .advancedNoteMover-callout-icon {
+  color: var(--text-error);
+}
+
+.advancedNoteMover-callout-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.advancedNoteMover-callout-actions {
+  display: flex;
   gap: var(--size-4-3);
-  padding: var(--size-4-3) var(--size-4-4)
-    calc(var(--size-4-3) + env(safe-area-inset-bottom, 0px));
-  padding-inline: max(
-    var(--size-4-4),
-    calc((100% - var(--anm-rule-mobile-max-width)) / 2)
-  );
-  border-top: 1px solid var(--background-modifier-border);
+  margin-top: var(--size-4-1);
+}
+
+.advancedNoteMover-token {
+  color: var(--text-accent);
+  font-family: var(--font-monospace);
+}
+
+.advancedNoteMover-resolved {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-3);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.advancedNoteMover-resolved-icon {
+  display: flex;
+  color: var(--text-success);
+}
+
+.advancedNoteMover-resolved-icon svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.advancedNoteMover-path {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-3);
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.advancedNoteMover-path svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  color: var(--text-faint);
+}
+
+.advancedNoteMover-path b {
+  color: var(--text-normal);
+  font-weight: var(--font-medium);
+}
+
+/* Live matches */
+.advancedNoteMover-match-list {
+  min-height: var(--advancedNoteMover-match-height, 0);
+}
+
+.advancedNoteMover-match-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+}
+
+.advancedNoteMover-match-head .advancedNoteMover-section-title {
+  margin-bottom: 0;
+}
+
+.advancedNoteMover-match-empty {
+  padding-top: var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.advancedNoteMover-match-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-3);
+  min-height: var(--size-4-8);
+}
+
+.advancedNoteMover-match-icon {
+  display: flex;
+  color: var(--text-faint);
+}
+
+.advancedNoteMover-match-skeleton {
+  width: 60%;
+  height: 14px;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-hover);
+}
+
+.advancedNoteMover-match-loading
+  .advancedNoteMover-match-row:nth-child(2)
+  .advancedNoteMover-match-skeleton {
+  width: 80%;
+  opacity: 0.7;
+}
+
+.advancedNoteMover-match-loading
+  .advancedNoteMover-match-row:nth-child(3)
+  .advancedNoteMover-match-skeleton {
+  width: 45%;
+  opacity: 0.45;
+}
+
+.advancedNoteMover-match-icon svg {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.advancedNoteMover-match-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--font-ui-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Footer: left content, primary, cancel. Stays visible while the body scrolls. */
+.advancedNoteMover-footer-row {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-4);
+  padding-top: var(--size-4-3);
   background: var(--modal-background, var(--background-primary));
 }
 
-/* Landscape phones: keep more of the short viewport for the form */
-@media (max-height: 500px) {
-  .advancedNoteMover-rule-mobile-footer {
-    padding-top: var(--size-2-3);
-    padding-bottom: calc(var(--size-2-3) + env(safe-area-inset-bottom, 0px));
-  }
+.advancedNoteMover-footer-left {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--size-4-3);
 }
 
-/* Tablets and landscape phones: type and operator side by side */
-@container (min-width: 560px) {
-  .advancedNoteMover-rule-mobile-condition-selectors {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.advancedNoteMover-footer-status {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
 }
 
-.advancedNoteMover-preview-bulk-status {
-  margin-bottom: 0.5rem;
-  font-size: 0.9em;
+/* Desktop: the footer follows the content; only the phone sticks it. */
+.advancedNoteMover-rule-editor-modal .advancedNoteMover-footer-row {
+  position: static;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-footer-row {
+  position: sticky;
+}
+
+/* ===== PHONE: rule editor ===== */
+
+.advancedNoteMover-condition-more,
+.advancedNoteMover-match-from {
+  display: none;
+}
+
+body.is-phone .advancedNoteMover-phone-only {
+  display: flex;
+}
+
+body.is-phone .advancedNoteMover-phone-hidden,
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-editor-divider,
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-match-tail,
+body.is-phone .advancedNoteMover-rule-editor-modal .advancedNoteMover-match-to,
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-condition-remove,
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-drag-handle {
+  display: none;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-condition-more,
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-match-from {
+  display: flex;
+}
+
+/* The sheet docks to the bottom edge and is as tall as its content. */
+body.is-phone .modal.advancedNoteMover-focus-scope {
+  align-self: flex-end;
+  height: auto;
+  border-radius: var(--modal-radius);
+}
+
+/* Fields and buttons sit one step lighter than the card. */
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-card
+  :is(
+    input[type='text'],
+    select.dropdown,
+    .advancedNoteMover-select-button,
+    .advancedNoteMover-icon-button
+  ) {
+  background-color: var(--background-secondary-alt);
+}
+
+/* Sections are cards with a muted heading above. */
+body.is-phone .advancedNoteMover-rule-editor-modal .advancedNoteMover-card {
+  margin-bottom: var(--size-4-5);
+  padding-inline: var(--setting-items-padding-x);
+  border-radius: var(--setting-items-radius);
+  background: var(--background-secondary);
+  overflow: hidden;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-section-title {
+  flex-wrap: wrap;
+  margin: 0 var(--size-4-4) var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-normal);
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-card
+  .setting-item {
+  padding-block: var(--size-4-3);
+  padding-inline: 0;
+  border: none;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-card
+  .setting-item
+  + .setting-item {
+  border-top: var(--setting-items-divider-width) solid
+    var(--setting-items-divider-color);
+}
+
+/* Name: label above, full-width field. */
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-name-setting {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-name-setting
+  .setting-item-control {
+  align-items: stretch;
+  width: 100%;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-name-setting
+  .setting-item-control
+  input[type='text'] {
+  flex: none;
+  width: 100%;
+}
+
+/* Conditions: type and menu, optional property name, operator and value. */
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-condition-row,
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-condition-row.has-property {
+  grid-template-columns: 130px 1fr var(--input-height);
+  gap: var(--size-4-2);
+  padding: var(--size-4-3) 0;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-condition
+  + .advancedNoteMover-condition-joiner,
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-condition-joiner {
+  padding: 0;
+  text-align: center;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-condition-row
+  > .advancedNoteMover-select-button {
+  grid-column: 1 / 3;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-condition-row
+  > .advancedNoteMover-condition-more {
+  grid-column: 3;
+  grid-row: 1;
+  align-items: center;
+  justify-content: center;
+  width: var(--input-height);
+  height: var(--input-height);
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-condition-row
+  > .advancedNoteMover-condition-property {
+  grid-column: 1 / -1;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-condition-row
+  > .advancedNoteMover-condition-value {
+  grid-column: 2 / -1;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-condition
+  > .advancedNoteMover-field-error {
+  padding-bottom: var(--size-4-3);
+  text-align: left;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-add-condition {
+  padding: 0;
+  border-top: var(--setting-items-divider-width) solid
+    var(--setting-items-divider-color);
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-add-condition
+  button {
+  justify-content: flex-start;
+  width: 100%;
+  height: var(--input-height);
+  padding: 0;
+  color: var(--text-accent);
+  font-size: var(--font-ui-medium);
+}
+
+/* Destination: field, resolved line, then the full-width placeholder button. */
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-destination-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+  padding-block: var(--size-4-3);
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-destination-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--size-4-3);
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-folder-field {
+  order: 1;
+  flex: none;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-destination-status {
+  order: 2;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-destination-row
+  > button {
+  order: 3;
+  justify-content: center;
+  width: 100%;
+  height: var(--input-height);
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-destination-card
+  > .setting-item {
+  margin-inline: 0;
+  padding-inline: 0;
+  border-top: var(--setting-items-divider-width) solid
+    var(--setting-items-divider-color);
+}
+
+/* Matches: name over "from folder", then the preview row. */
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-match-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--size-4-3);
+  padding: var(--size-4-3) 0;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-match-icon {
+  grid-row: 1 / 3;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-match-name {
+  font-size: var(--font-ui-medium);
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-match-empty {
+  padding: var(--size-4-3) 0;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  button.advancedNoteMover-nav-link,
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  button.advancedNoteMover-delete-row {
+  border-radius: 0;
+  align-items: center;
+  width: 100%;
+  height: var(--input-height);
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: none;
+  border-top: var(--setting-items-divider-width) solid
+    var(--setting-items-divider-color);
+  font-size: var(--font-ui-medium);
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  button.advancedNoteMover-nav-link {
+  justify-content: space-between;
+  color: var(--text-accent);
+}
+
+.advancedNoteMover-rule-editor-modal .advancedNoteMover-nav-link svg {
+  color: var(--text-faint);
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  button.advancedNoteMover-delete-row {
+  border-top: none;
+  color: var(--text-error);
+  justify-content: flex-start;
+}
+
+/* Footer: Cancel and Save side by side, full width. */
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-footer-row {
+  flex-flow: row wrap;
+  gap: var(--size-4-3);
+  padding-block: var(--size-4-3) var(--size-4-2);
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-footer-row
+  > button {
+  flex: 1;
+  height: var(--input-height);
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-footer-row
+  > .mod-cta {
+  order: 2;
+}
+
+body.is-phone
+  .advancedNoteMover-rule-editor-modal
+  .advancedNoteMover-footer-row
+  > .advancedNoteMover-footer-left {
+  flex-basis: 100%;
+  justify-content: center;
+  order: -1;
+}
+
+/* ===== MOVE PREVIEW ===== */
+
+.modal.advancedNoteMover-preview-wide {
+  width: 800px;
+  max-width: 95vw;
+}
+
+.modal.advancedNoteMover-preview-narrow {
+  width: 540px;
+  max-width: 95vw;
+}
+
+.advancedNoteMover-modal .advancedNoteMover-modal-sub {
+  margin: 0 0 var(--size-4-4);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.advancedNoteMover-modal .advancedNoteMover-grow {
+  flex: 1;
+}
+
+.advancedNoteMover-modal .advancedNoteMover-strong {
+  font-weight: var(--font-semibold);
+}
+
+.advancedNoteMover-modal .advancedNoteMover-faint {
+  color: var(--text-faint);
+}
+
+.advancedNoteMover-modal .advancedNoteMover-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-2);
+  height: 20px;
+  padding: 0 var(--size-4-2);
+  border-radius: var(--radius-xl);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.advancedNoteMover-modal .advancedNoteMover-pill.is-neutral {
+  background: var(--background-modifier-hover);
   color: var(--text-muted);
 }
 
-.advancedNoteMover-preview-bulk-actions {
-  display: flex;
-  justify-content: flex-end;
+.advancedNoteMover-modal .advancedNoteMover-pill.is-warning {
+  background: rgba(var(--color-orange-rgb), 0.15);
+  color: var(--color-orange);
 }
 
-/* Preview modal: full-width footer buttons (replaces inline styles) */
-.note-mover-preview-modal
-  .advancedNoteMover-modal-footer-mobile
-  .setting-item
-  button {
+.advancedNoteMover-modal .advancedNoteMover-pill svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.advancedNoteMover-modal .advancedNoteMover-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--size-2-3);
+  border-radius: var(--radius-l);
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+}
+
+.advancedNoteMover-preview-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-3);
+}
+
+.advancedNoteMover-search-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.advancedNoteMover-search-field > span {
+  position: absolute;
+  left: var(--size-4-2);
+  display: flex;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.advancedNoteMover-search-field svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.advancedNoteMover-search-field input {
   width: 100%;
-  min-height: 48px;
+  padding-left: var(--size-4-8);
+}
+
+.advancedNoteMover-segmented {
+  display: inline-flex;
+  gap: var(--size-2-1);
+  padding: var(--size-2-1);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary-alt);
+}
+
+.advancedNoteMover-segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  height: 26px;
+  padding: 0 var(--size-4-3);
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.advancedNoteMover-segmented button.is-active {
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  color: var(--text-normal);
+  font-weight: var(--font-medium);
+}
+
+.advancedNoteMover-preview-scroll {
+  max-height: min(50vh, 460px);
+  margin: 0 calc(-1 * var(--size-4-4));
+  padding: var(--size-2-3) var(--size-4-4);
+  overflow-y: auto;
+  border-top: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.advancedNoteMover-preview-group {
+  margin: var(--size-2-3) 0 var(--size-4-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.advancedNoteMover-preview-group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-2) var(--size-4-3);
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+  background: var(--background-secondary);
+  font-size: var(--font-ui-small);
+}
+
+.advancedNoteMover-preview-group-head svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.advancedNoteMover-preview-group-body {
+  padding: var(--size-2-1) var(--size-4-3) var(--size-2-2);
+}
+
+.advancedNoteMover-preview-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-3);
+  min-height: 40px;
+  margin: 0 calc(-1 * var(--size-4-1));
+  padding: var(--size-2-2) var(--size-4-1);
+  border-radius: var(--radius-s);
+}
+
+.advancedNoteMover-preview-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.advancedNoteMover-preview-row .advancedNoteMover-quiet-button {
+  height: 24px;
+}
+
+.advancedNoteMover-row-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--font-ui-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.advancedNoteMover-row-meta {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.advancedNoteMover-cb-hit {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: calc(-1 * var(--size-2-3));
+  cursor: pointer;
+}
+
+body.is-phone .advancedNoteMover-cb-hit {
+  --checkbox-size: 20px;
+  width: 44px;
+  height: 44px;
+  margin: calc(-1 * var(--size-4-3));
+}
+
+.advancedNoteMover-cb-hit input[type='checkbox'] {
+  position: relative;
+  margin: 0;
+}
+
+.advancedNoteMover-cb-hit input[type='checkbox']:indeterminate {
+  border-color: var(--interactive-accent);
+  background-color: var(--interactive-accent);
+}
+
+.advancedNoteMover-cb-hit input[type='checkbox']:indeterminate::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--text-on-accent);
+  transform: translate(-50%, -50%);
+}
+
+.advancedNoteMover-preview-no-results {
+  padding: var(--size-4-4) 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+/* Loading */
+.advancedNoteMover-preview-progress {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--background-secondary-alt);
+}
+
+.advancedNoteMover-preview-progress > div {
+  width: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--interactive-accent);
+}
+
+.advancedNoteMover-preview-meta {
+  display: flex;
+  margin-top: var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.advancedNoteMover-preview-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-4);
+}
+
+.advancedNoteMover-preview-skeleton > div {
+  height: 14px;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-hover);
+}
+
+.advancedNoteMover-preview-skeleton > div:nth-child(1) {
+  width: 60%;
+  opacity: 0.6;
+}
+
+.advancedNoteMover-preview-skeleton > div:nth-child(2) {
+  width: 80%;
+  opacity: 0.45;
+}
+
+.advancedNoteMover-preview-skeleton > div:nth-child(3) {
+  width: 45%;
+  opacity: 0.3;
+}
+
+/* Nothing to move */
+.advancedNoteMover-preview-empty {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-4-3);
+  padding: var(--size-4-5);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.advancedNoteMover-preview-empty-icon {
+  display: flex;
+  flex: none;
+  color: var(--text-faint);
+}
+
+.advancedNoteMover-preview-empty-icon svg {
+  width: var(--icon-l);
+  height: var(--icon-l);
+}
+
+.advancedNoteMover-preview-empty-text {
+  margin-top: var(--size-2-1);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.advancedNoteMover-preview-empty .advancedNoteMover-link-button {
+  margin-top: var(--size-4-2);
+}
+
+body.is-phone .advancedNoteMover-preview-toolbar {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ===== PHONE: shared sheets, move preview ===== */
+
+.advancedNoteMover-row-desc,
+.advancedNoteMover-row-chevron {
+  display: none;
+}
+
+.advancedNoteMover-warning-text {
+  color: var(--color-orange);
+}
+
+/* Preview, history and conflict fill the screen below the title. */
+body.is-phone .modal.advancedNoteMover-modal-fullscreen {
+  width: 100%;
+  max-width: 100%;
+  height: var(--modal-max-height);
+}
+
+body.is-phone
+  .modal-content:is(
+    .advancedNoteMover-preview-modal,
+    .advancedNoteMover-history-modal,
+    .advancedNoteMover-conflict-modal
+  ) {
+  display: flex;
+  flex-direction: column;
+}
+
+body.is-phone
+  .modal-content:is(
+    .advancedNoteMover-preview-modal,
+    .advancedNoteMover-history-modal,
+    .advancedNoteMover-conflict-modal
+  )
+  > .advancedNoteMover-footer-row {
+  margin-top: auto;
+}
+
+body.is-phone .modal.advancedNoteMover-preview-wide,
+body.is-phone .modal.advancedNoteMover-preview-narrow {
+  width: 100%;
+  max-width: 100%;
+}
+
+body.is-phone .advancedNoteMover-preview-modal .advancedNoteMover-modal-sub {
+  margin-bottom: var(--size-4-3);
+  font-size: var(--font-ui-smaller);
+  text-align: center;
+}
+
+body.is-phone .advancedNoteMover-preview-modal .advancedNoteMover-search-field {
+  display: none;
+}
+
+body.is-phone .advancedNoteMover-preview-modal .advancedNoteMover-segmented {
+  display: flex;
+  flex: 1;
+  border-radius: var(--input-radius);
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-segmented
+  button {
+  flex: 1;
+  justify-content: center;
+  height: var(--input-height);
+  border-radius: var(--input-radius);
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-scroll {
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: none;
+}
+
+/* Groups: heading "Rule, arrow, folder" above a card of rows. */
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-group {
+  margin: 0 0 var(--size-4-5);
+  border: none;
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-group-head {
+  padding: 0 var(--size-4-4) var(--size-4-2);
+  background: none;
+  color: var(--text-muted);
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-group-head
+  :is(
+    .advancedNoteMover-cb-hit,
+    .advancedNoteMover-badge,
+    .advancedNoteMover-grow
+  ) {
+  display: none;
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-group-head
+  .advancedNoteMover-strong {
+  flex: none;
+  font-weight: var(--font-normal);
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-group-head
+  .advancedNoteMover-path {
+  overflow: hidden;
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-group-body {
+  padding: 0 var(--setting-items-padding-x);
+  border-radius: var(--setting-items-radius);
+  background: var(--background-secondary);
+}
+
+body.is-phone .advancedNoteMover-preview-modal .advancedNoteMover-preview-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0 var(--size-4-4);
+  min-height: var(--input-height);
+  margin: 0;
+  padding: var(--size-4-3) 0;
+  border-radius: 0;
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-row
+  + .advancedNoteMover-preview-row {
+  border-top: var(--setting-items-divider-width) solid
+    var(--setting-items-divider-color);
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-row.is-stay {
+  grid-template-columns: 1fr;
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-row
+  .advancedNoteMover-cb-hit {
+  grid-row: 1 / 3;
+}
+
+body.is-phone .advancedNoteMover-preview-modal .advancedNoteMover-row-name {
+  grid-column: 2;
+  font-size: var(--font-ui-medium);
+}
+
+body.is-phone .advancedNoteMover-preview-modal .advancedNoteMover-row-desc {
+  display: block;
+  grid-column: 2;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+body.is-phone .advancedNoteMover-preview-modal .advancedNoteMover-row-chevron {
+  display: flex;
+  grid-column: 3;
+  grid-row: 1 / 3;
+  color: var(--text-faint);
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-row.is-stay
+  .advancedNoteMover-row-name,
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-row.is-stay
+  .advancedNoteMover-row-meta {
+  grid-column: 1;
+}
+
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-preview-row:not(.is-stay)
+  > :is(
+    .advancedNoteMover-pill,
+    .advancedNoteMover-grow,
+    .advancedNoteMover-row-meta,
+    .advancedNoteMover-quiet-button
+  ) {
+  display: none;
+}
+
+/* Footer: the count, then one full-width button. */
+body.is-phone
+  .advancedNoteMover-preview-modal
+  .advancedNoteMover-footer-row.is-close-only
+  > button:not(.mod-cta) {
+  display: none;
+}
+
+/* ===== PHONE: name conflict ===== */
+
+.advancedNoteMover-conflict-lead {
+  margin: 0 var(--size-4-1) var(--size-2-3);
+  font-size: var(--font-ui-large);
+  font-weight: var(--font-semibold);
+}
+
+body.is-phone .advancedNoteMover-conflict-modal .advancedNoteMover-modal-sub {
+  margin: 0 var(--size-4-1) var(--size-4-5);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-sides {
+  display: block;
+  margin-bottom: var(--size-4-5);
+  padding-inline: var(--setting-items-padding-x);
+  border-radius: var(--setting-items-radius);
+  background: var(--background-secondary);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-side {
+  padding: var(--size-4-3) 0;
+  background: none;
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-side
+  + .advancedNoteMover-conflict-side {
+  border-top: var(--setting-items-divider-width) solid
+    var(--setting-items-divider-color);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-side
+  > .advancedNoteMover-faint {
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--size-2-3);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-side
+  > .advancedNoteMover-faint {
+  flex-basis: 100%;
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-side
+  .advancedNoteMover-path {
+  color: var(--text-muted);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-side
+  .advancedNoteMover-path-icon {
+  display: none;
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-side
+  .advancedNoteMover-path
+  b {
+  color: var(--text-muted);
+  font-weight: var(--font-normal);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-side
+  .advancedNoteMover-conflict-details::before {
+  content: '·';
+  margin-right: var(--size-2-3);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-choices
+  legend {
+  margin: 0 var(--size-4-4) var(--size-4-2);
+  color: var(--text-muted);
+  font-weight: var(--font-normal);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-list {
+  gap: 0;
+  padding-inline: var(--setting-items-padding-x);
+  border-radius: var(--setting-items-radius);
+  background: var(--background-secondary);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-choice {
+  align-items: center;
+  gap: var(--size-4-4);
+  padding: var(--size-4-3) 0;
+  border-radius: 0;
+  font-size: var(--font-ui-medium);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-choice
+  + .advancedNoteMover-conflict-choice {
+  border-top: var(--setting-items-divider-width) solid
+    var(--setting-items-divider-color);
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-conflict-choice
+  input {
+  --checkbox-size: 20px;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+body.is-phone
+  .advancedNoteMover-conflict-modal
+  .advancedNoteMover-footer-row
+  > button:not(.mod-cta) {
+  display: none;
+}
+
+/* ===== PHONE: move history ===== */
+
+.advancedNoteMover-filter-button,
+.advancedNoteMover-history-when,
+.advancedNoteMover-history-group-desc,
+.advancedNoteMover-history-undo-all {
+  display: none;
+}
+
+body.is-phone .advancedNoteMover-history-modal .advancedNoteMover-modal-sub {
+  margin-bottom: var(--size-4-3);
+  font-size: var(--font-ui-smaller);
+  text-align: center;
+}
+
+/* Search and one round filter button. */
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-preview-toolbar {
+  flex-direction: row;
+  margin-bottom: var(--size-4-4);
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-preview-toolbar
+  select {
+  display: none;
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-filter-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--input-height);
+  height: var(--input-height);
+  border-radius: var(--input-radius);
+  background: var(--background-secondary-alt);
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-preview-scroll {
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: none;
+}
+
+/* Day groups are cards under a muted heading. */
+body.is-phone .advancedNoteMover-history-modal .advancedNoteMover-history-day {
+  margin-bottom: var(--size-4-5);
+}
+
+body.is-phone .advancedNoteMover-history-modal .advancedNoteMover-list-head {
+  margin: 0 var(--size-4-4) var(--size-4-2);
+  padding: 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-normal);
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-history-day-items {
+  padding-inline: var(--setting-items-padding-x);
+  border-radius: var(--setting-items-radius);
+  background: var(--background-secondary);
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-history-day-items
+  > *
+  + * {
+  border-top: var(--setting-items-divider-width) solid
+    var(--setting-items-divider-color);
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-preview-group {
+  margin: 0;
+  border: none;
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-preview-group-body {
+  padding: 0;
+}
+
+/* A row: name over "from, arrow, to, time", undo always visible. */
+body.is-phone .advancedNoteMover-history-modal .advancedNoteMover-history-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 var(--size-4-2);
+  min-height: var(--input-height);
+  margin: 0;
+  padding: var(--size-4-3) 0;
+  border-radius: 0;
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-history-row
+  > :is(
+    svg,
+    .advancedNoteMover-faint,
+    .advancedNoteMover-pill,
+    .advancedNoteMover-history-time
+  ) {
+  display: none;
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-history-row
+  > .advancedNoteMover-history-info {
+  grid-column: 1;
+  flex-flow: row wrap;
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-history-row
+  > .advancedNoteMover-path {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+body.is-phone .advancedNoteMover-history-modal .advancedNoteMover-history-name {
+  flex-basis: 100%;
+  font-size: var(--font-ui-medium);
+}
+
+body.is-phone .advancedNoteMover-history-modal .advancedNoteMover-history-when {
+  display: inline;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: pre;
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-history-actions {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: auto;
+  margin: calc(-1 * var(--size-4-3)) calc(-1 * var(--size-4-2))
+    calc(-1 * var(--size-4-3)) 0;
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-history-actions
+  > button {
+  width: var(--input-height);
+  height: var(--input-height);
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-history-actions
+  > button:not(:first-child) {
+  display: none;
+}
+
+/* A bulk operation is a navigation row that expands its notes. */
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-preview-group-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 var(--size-4-2);
+  padding: var(--size-4-3) 0;
+  background: none;
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-preview-group-head
+  > :is(
+    .advancedNoteMover-pill,
+    .advancedNoteMover-grow,
+    .advancedNoteMover-history-time,
+    .advancedNoteMover-undo-all-button
+  ) {
+  display: none;
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-preview-group-head
+  > .advancedNoteMover-strong {
+  grid-column: 1;
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-normal);
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-history-group-desc {
+  display: block;
+  grid-column: 1;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-preview-group-head
+  > button {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: var(--input-height);
+  height: var(--input-height);
+  margin: calc(-1 * var(--size-4-3)) calc(-1 * var(--size-4-2));
+  color: var(--text-faint);
+}
+
+body.is-phone
+  .advancedNoteMover-history-modal
+  .advancedNoteMover-history-undo-all {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--input-height);
+  padding: 0;
+  border: none;
+  border-top: var(--setting-items-divider-width) solid
+    var(--setting-items-divider-color);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-accent);
+  font-size: var(--font-ui-medium);
+}
+
+/* ===== PHONE: footers, every plugin modal ===== */
+
+/* The count or checkbox on top, then full-width buttons, primary first. */
+body.is-phone .advancedNoteMover-footer-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--size-4-3);
+  padding-block: var(--size-4-3) var(--size-4-2);
+}
+
+body.is-phone .advancedNoteMover-footer-row > button {
+  min-height: var(--input-height);
+}
+
+body.is-phone .advancedNoteMover-footer-row > .advancedNoteMover-footer-left {
+  flex: none;
+  order: -1;
+  justify-content: center;
+}
+
+/* ===== PHONE: touch targets ===== */
+
+body.is-phone .advancedNoteMover-modal .advancedNoteMover-link-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--input-height);
+}
+
+body.is-phone
+  .advancedNoteMover-settings-root
+  .clickable-icon.extra-setting-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--input-height);
+  min-height: var(--input-height);
+}
+
+body.is-phone .advancedNoteMover-preview-modal .advancedNoteMover-row-chevron {
+  align-items: center;
+  justify-content: center;
+  width: var(--input-height);
+  height: var(--input-height);
+  margin: calc(-1 * var(--size-4-3)) calc(-1 * var(--size-4-2))
+    calc(-1 * var(--size-4-3)) 0;
 }
