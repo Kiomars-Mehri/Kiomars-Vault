@@ -12,7 +12,7 @@
      Self-update ON / OFF       let releases replace the files in this Reset folder
 
    What a release may touch (and nothing else, ever):
-     Kiomars Board.md · Kiomars Calendar.md · Kiomars Budget.md · the 5 system notes in 04 - Matrix ·
+     Kiomars Board.md · Kiomars Calendar.md · Kiomars Budget.md · Kiomars Shelf.md · the 5 system notes in 04 - Matrix ·
      07 - System / 01 - Templates (Permanent, Usable) · 02 - Bases (the 4 matrix bases) ·
      03 - Charts · 04 - Scripts · 05 - Prompts (root files) · .obsidian/snippets (*.css) ·
      .obsidian/hotkeys.json and workspace(s).json (seeded once, then yours — an update may offer a newer copy) ·
@@ -50,6 +50,7 @@ const ZONES = [
   {name: "board note", re: /^Kiomars Board\.md$/},
   {name: "calendar note", re: /^Kiomars Calendar\.md$/},
   {name: "budget note", re: /^Kiomars Budget\.md$/},
+  {name: "shelf note", re: /^Kiomars Shelf\.md$/},
   {name: "system matrix notes", re: new RegExp(`^04 - Matrix/(00\\.Board Matrix|01\\.[${SUITS}][^/]+ Matrix)\\.md$`, "u")},
   {name: "templates", re: /^07 - System\/01 - Templates\/(Permanent|Usable)\/.+\.md$/},
   {name: "matrix bases", re: new RegExp(`^07 - System/02 - Bases/01\\.[${SUITS}][^/]+ Matrix\\.base$`, "u")},

@@ -31,7 +31,7 @@ Everything that updates, resets and publishes this vault lives in this folder:
 | `07 - System/04 - Scripts` | Updated, including this folder. `User`: never. The calendar, budget and board data files: never |
 | `07 - System/05 - Prompts` | Root files updated. `User`: never |
 | `06 - Assets`, `07 - Attachments`, Excalidraw, Copilot | First download only (never updated) |
-| `Kiomars Board.md`, `Kiomars Calendar.md`, `Kiomars Budget.md` | Updated |
+| `Kiomars Board.md`, `Kiomars Calendar.md`, `Kiomars Budget.md`, `Kiomars Shelf.md` | Updated |
 | `.obsidian/snippets` | `*.css` updated. `User.css`: never |
 | `.obsidian/hotkeys.json`, `workspace.json`, `workspaces.json` | Seeded once (only if missing), then **never overwritten automatically** — your later edits win. An update may offer the newer release version in a checklist |
 | `.obsidian/plugins/**` (bundled plugins) | Installed **only when missing**; your plugin versions are never downgraded. A settings file (`data.json`) you have not changed from a previously shipped default is refreshed (backed up first); edited settings are offered in the update checklist |
@@ -39,8 +39,9 @@ Everything that updates, resets and publishes this vault lives in this folder:
 | `.obsidian` themes, appearance and other plugin settings | First download only (never updated) |
 | `.trash` · `.copilot` · `.opencode` · chat history | **Never** |
 
-The Board, Calendar and Budget apps all ship in the same release: their HTML (and the Budget project file) and root bridge
-notes update normally, while their `*-data.json` files never leave your vault.
+The Board, Calendar, Budget and Shelf apps all ship in the same release: their HTML (and the Budget project file) and root bridge
+notes update normally, while their `*-data.json` files never leave your vault. The Shelf's HTML lives in
+`07 - System/04 - Scripts/Shelf/Kiomars-Shelf.html` and its root bridge note is `Kiomars Shelf.md`.
 
 ### Starter files (first download only)
 

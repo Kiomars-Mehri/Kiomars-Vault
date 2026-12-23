@@ -1,7 +1,7 @@
 {
   "name": "Kiomars Vault",
   "schema": 2,
-  "version": "0.3.10",
+  "version": "0.4.0",
   "minScript": "0.2.0",
   "files": [
     {
@@ -405,7 +405,7 @@
       "path": "07 - System/04 - Scripts/Reset/kiomars.js",
       "src": "vault/07 - System/04 - Scripts/Reset/kiomars.js",
       "policy": "managed",
-      "sha256": "8679049e66976bb120dd0813ab0910f86ebd268024e91b00a645b61b3b405fdd"
+      "sha256": "e5826134bd79f2a3c56d497f6e3186ad46cccb4c87ad06829c8e51ef60daed7f"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/pack.mjs",
@@ -423,19 +423,25 @@
       "path": "07 - System/04 - Scripts/Reset/README.md",
       "src": "vault/07 - System/04 - Scripts/Reset/README.md",
       "policy": "managed",
-      "sha256": "cae4de39f77a6c3d7231d37c17a4bb4dfc7fb8baf28bb0ea50601e72c3704724"
+      "sha256": "d1e8e5e04a09be3f2fd86936f7f64ee5e9e9003133c9b4a9f82a77fd222b6481"
     },
     {
       "path": "07 - System/04 - Scripts/Reset/rules.json",
       "src": "vault/07 - System/04 - Scripts/Reset/rules.json",
       "policy": "managed",
-      "sha256": "6ca490c014fa4d675e34b0a9d5f9a1a888a92355a5aa3e9952c5fa2c00dd3f01"
+      "sha256": "d8f7aa8acb5dfa0c082beca5c795ef3c44828fb70ee7906464036b412eb95146"
     },
     {
       "path": "07 - System/04 - Scripts/SaveActivity.js",
       "src": "vault/07 - System/04 - Scripts/SaveActivity.js",
       "policy": "managed",
       "sha256": "1df94e2c3931717e3fd4fffeac6fe02497260ba2d1204935977222364958a6ae"
+    },
+    {
+      "path": "07 - System/04 - Scripts/Shelf/Kiomars-Shelf.html",
+      "src": "vault/07 - System/04 - Scripts/Shelf/Kiomars-Shelf.html",
+      "policy": "managed",
+      "sha256": "7f8d07ff70a449db9c20c8e459af0568776b7deda5dbc36d11dbda02fa44aee7"
     },
     {
       "path": "07 - System/04 - Scripts/TestActivity.js",
@@ -484,6 +490,12 @@
       "src": "vault/Kiomars Calendar.md",
       "policy": "managed",
       "sha256": "96590a834bfdacea00224765425cbf15eb6ade54246a9c90c428780efe73e24d"
+    },
+    {
+      "path": "Kiomars Shelf.md",
+      "src": "vault/Kiomars Shelf.md",
+      "policy": "managed",
+      "sha256": "bf2ad7dbfd6ed712f5f8321250f538ccf635e81556d01b4fc2f5400c1c5c4280"
     }
   ],
   "extras": [

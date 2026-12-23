@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiomars — Shelf</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #08090a;
+            --bg2: #0a0b0d;
+            --card: #101114;
+            --card2: #14161a;
+            --hover: #181a1f;
+            --line: #23262b;
+            --line2: #2f343b;
+            --text: #ece6d6;
+            --muted: #8b8678;
+            --dim: #5d5a51;
+            --gold: #f0c14b;
+            --gold-dim: rgba(240, 193, 75, .14);
+            --gold-bright: #f7dc8f;
+            --up: #5ad49a;
+            --up-dim: rgba(90, 212, 154, .14);
+            --down: #ef5b6c;
+            --down-dim: rgba(239, 91, 108, .14);
+            --warn: #ff6a00;
+            --blue: #6aa9ff;
+            --violet: #b28dff;
+            --pink: #ff6b9d;
+            --serif: "Cinzel", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            --serif-dec: "Cinzel Decorative", var(--serif);
+            --body: "Inter", system-ui, -apple-system, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body { height: 100%; }
+
+        body {
+            font-family: var(--body);
+            background: var(--bg);
+            background-image:
+                radial-gradient(circle at top right, rgba(240, 193, 75, .06), transparent 42%),
+                radial-gradient(circle at bottom left, rgba(90, 212, 154, .05), transparent 42%);
+            color: var(--text);
+            display: flex;
+            overflow: hidden;
+            position: relative;
+            user-select: none;
+        }
+
+        input, textarea, select { user-select: text; font-family: inherit; }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+        /* ---------- SIDEBAR ---------- */
+        .sidebar {
+            width: 220px;
+            background: rgba(5, 6, 7, .82);
+            border-right: 1px solid rgba(240, 193, 75, .08);
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 60;
+            flex-shrink: 0;
+            transition: width .26s ease, padding .26s ease, transform .26s ease;
+            overflow: hidden;
+        }
+        .sidebar.collapsed { width: 0; padding-left: 0; padding-right: 0; border: none; }
+        .brand {
+            display: flex; align-items: center; justify-content: space-between;
+            color: var(--gold); font-weight: 800; font-size: .78rem; letter-spacing: 1.4px;
+            text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 12px rgba(240, 193, 75, .4);
+        }
+        .brand .b-mark { font-family: var(--mono); font-size: 1rem; margin-right: 4px; }
+        .emblem { border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(160deg, #0d0f12, #090a0c); padding: 5px; }
+        .emblem svg { display: block; width: 100%; height: auto; }
+        .art-caption { font-size: .52rem; letter-spacing: 2.1px; text-transform: uppercase; color: var(--dim); text-align: center; margin-top: -3px; }
+        .sidebar-actions { display: flex; flex-direction: column; gap: 5px; }
+        button { font-family: inherit; cursor: pointer; }
+        .primary-btn {
+            background: var(--gold); color: #14100a; border: none; border-radius: 6px;
+            padding: 8px 10px; font-weight: 800; font-size: .72rem; letter-spacing: .3px;
+            transition: filter .15s ease, transform .1s ease;
+        }
+        .primary-btn:hover { filter: brightness(1.08); }
+        .primary-btn:active { transform: translateY(1px); }
+        .ghost-btn {
+            background: transparent; color: var(--text); border: 1px solid var(--line2);
+            border-radius: 6px; padding: 7px 10px; font-size: .7rem; font-weight: 600;
+            transition: border-color .15s ease, background .15s ease;
+        }
+        .ghost-btn:hover { background: var(--hover); border-color: var(--muted); }
+
+        .filter-head { display: flex; justify-content: space-between; align-items: center; font-size: .58rem; letter-spacing: 1.3px; text-transform: uppercase; color: var(--muted); }
+        .filter-list { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; max-height: 50vh; }
+        .filter-row {
+            display: flex; align-items: center; gap: 7px;
+            background: transparent; border: none; color: var(--text); text-align: left;
+            padding: 6px 8px; border-radius: 5px; font-size: .72rem; font-weight: 600;
+            width: 100%; cursor: pointer;
+            transition: background .15s ease, color .15s ease;
+        }
+        .filter-row:hover { background: var(--hover); }
+        .filter-row.active { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(240, 193, 75, .28); }
+        .filter-icon { font-family: var(--mono); font-size: .8rem; width: 16px; text-align: center; color: var(--muted); }
+        .filter-row.active .filter-icon { color: var(--gold); }
+        .filter-count { font-family: var(--mono); font-size: .6rem; color: var(--dim); margin-left: auto; }
+        .filter-row.active .filter-count { color: var(--gold-dim); }
+        .sidebar-foot { margin-top: auto; font-size: .55rem; color: var(--dim); font-family: var(--mono); letter-spacing: .4px; text-align: center; }
+
+        /* ---------- MAIN ---------- */
+        .main-content { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; }
+        .mode-bar { display: flex; gap: 2px; padding: 6px 12px 0; border-bottom: 1px solid var(--line); background: var(--bg2); overflow-x: auto; }
+        .mode-btn {
+            background: transparent; border: none; color: var(--muted); font-size: .68rem; font-weight: 700;
+            letter-spacing: .4px; padding: 6px 10px 8px; border-bottom: 2px solid transparent;
+            display: flex; align-items: center; gap: 5px; white-space: nowrap;
+        }
+        .mode-btn:hover { color: var(--text); }
+        .mode-btn.active { color: var(--gold); border-bottom-color: var(--gold); text-shadow: 0 0 10px rgba(240, 193, 75, .35); }
+        .tab-icon { font-family: var(--mono); font-size: .8rem; }
+
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; border-bottom: 1px solid var(--line); background: var(--bg2); }
+        .topbar-left, .topbar-right { display: flex; align-items: center; gap: 6px; }
+        .icon-btn { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 5px; width: 27px; height: 27px; font-size: .8rem; line-height: 1; }
+        .icon-btn:hover { color: var(--text); border-color: var(--muted); background: var(--hover); }
+        .title-block { display: flex; align-items: baseline; gap: 7px; margin-left: 2px; }
+        .title-block h1 { font-size: .82rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        .badge { font-family: var(--mono); font-size: .55rem; color: var(--gold); background: var(--gold-dim); border: 1px solid rgba(240, 193, 75, .28); border-radius: 4px; padding: 2px 6px; letter-spacing: .8px; text-transform: uppercase; white-space: nowrap; }
+        .search-wrap { position: relative; flex: 1; max-width: 360px; }
+        .search-input {
+            width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 5px;
+            color: var(--text); font-size: .72rem; padding: 6px 10px 6px 30px; outline: none;
+            transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+        }
+        .search-input:focus { border-color: var(--gold); background: var(--card2); box-shadow: 0 0 0 2px var(--gold-dim); }
+        .search-input::placeholder { color: var(--dim); }
+        .search-icon { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: var(--dim); font-family: var(--mono); font-size: .78rem; pointer-events: none; }
+        .view-toggle { display: flex; gap: 3px; }
+        .view-btn { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 5px; width: 27px; height: 27px; font-size: .85rem; line-height: 1; }
+        .view-btn:hover { color: var(--text); border-color: var(--muted); background: var(--hover); }
+        .view-btn.active { color: var(--gold); border-color: rgba(240, 193, 75, .4); background: var(--gold-dim); }
+
+        /* ---------- VIEW ---------- */
+        .view { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 12px 14px 36px; }
+        .view-inner { max-width: 1500px; margin: 0 auto; }
+
+        /* Empty state */
+        .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 260px; text-align: center; color: var(--muted); }
+        .empty-state .icon { font-size: 2.8rem; margin-bottom: 12px; opacity: .4; font-family: var(--serif-dec); }
+        .empty-state h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+        .empty-state p { font-size: .8rem; max-width: 320px; line-height: 1.45; }
+
+        /* Shelf sections */
+        .shelf-section { margin-bottom: 24px; }
+        .shelf-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+        .shelf-title { display: flex; align-items: baseline; gap: 8px; }
+        .shelf-title h2 { font-family: var(--serif); font-size: 1rem; font-weight: 700; letter-spacing: .02em; }
+        .shelf-title .suit { font-family: var(--serif-dec); font-size: 1.15rem; line-height: 1; }
+        .shelf-count { font-family: var(--mono); font-size: .62rem; color: var(--dim); background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 2px 6px; }
+
+        .shelf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+        .shelf-grid.list { grid-template-columns: 1fr; gap: 6px; }
+
+        /* Cover card */
+        .cover-card {
+            background: linear-gradient(170deg, var(--card2), var(--card));
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+            cursor: pointer;
+            position: relative;
+            min-width: 0;
+        }
+        .cover-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(240, 193, 75, .35);
+            box-shadow: 0 8px 22px rgba(0,0,0,.35), 0 0 0 1px rgba(240, 193, 75, .1);
+        }
+        .cover-card.list {
+            flex-direction: row;
+            align-items: stretch;
+        }
+
+        .cover-img-wrap {
+            aspect-ratio: 2/3;
+            width: 100%;
+            background: linear-gradient(160deg, #0d0f12, #090a0c);
+            position: relative;
+            overflow: hidden;
+        }
+        .cover-card.list .cover-img-wrap {
+            width: 82px;
+            aspect-ratio: auto;
+            flex-shrink: 0;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .3s ease;
+            display: block;
+        }
+        .cover-card:hover .cover-img { transform: scale(1.04); }
+
+        .cover-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--dim);
+            font-family: var(--serif-dec);
+            font-size: 1.9rem;
+            line-height: 1;
+            background: linear-gradient(160deg, #0d0f12, #090a0c);
+        }
+        .cover-card.list .cover-placeholder { height: 96px; }
+        .cover-placeholder .hint { font-family: var(--mono); font-size: .5rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); opacity: .65; }
+
+        .cover-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-family: var(--mono);
+            font-size: .44rem;
+            font-weight: 700;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            padding: 2px 5px;
+            border-radius: 3px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 2;
+        }
+        .cover-badge.anime { background: rgba(239, 91, 108, .85); color: #fff; border: 1px solid rgba(239, 91, 108, .5); }
+        .cover-badge.manga { background: rgba(180, 130, 255, .85); color: #fff; border: 1px solid rgba(180, 130, 255, .5); }
+        .cover-badge.book { background: rgba(106, 169, 255, .85); color: #fff; border: 1px solid rgba(106, 169, 255, .5); }
+        .cover-badge.movie { background: rgba(255, 106, 0, .85); color: #fff; border: 1px solid rgba(255, 106, 0, .5); }
+        .cover-badge.series { background: rgba(255, 107, 157, .85); color: #fff; border: 1px solid rgba(255, 107, 157, .5); }
+        .cover-badge.music { background: rgba(90, 212, 154, .85); color: #14100a; border: 1px solid rgba(90, 212, 154, .5); }
+        .cover-badge.game { background: rgba(240, 193, 75, .85); color: #14100a; border: 1px solid rgba(240, 193, 75, .5); }
+        .cover-badge.video { background: rgba(255, 106, 0, .85); color: #fff; border: 1px solid rgba(255, 106, 0, .5); }
+
+        .cover-info { padding: 7px 8px 8px; display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+        .cover-card.list .cover-info { justify-content: center; padding: 8px 12px; gap: 3px; }
+
+        .cover-title {
+            font-family: var(--serif);
+            font-size: .76rem;
+            font-weight: 700;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cover-card.list .cover-title { font-size: .85rem; }
+
+        .cover-meta {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 3px 7px;
+            font-size: .58rem;
+            color: var(--muted);
+            font-family: var(--mono);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .cover-meta span { display: inline-flex; align-items: center; gap: 3px; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        .cover-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line); }
+
+        .cover-foot { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-top: 1px; min-width: 0; }
+        .cover-rating { display: flex; align-items: center; gap: 3px; min-width: 0; }
+        .cover-rating .stars { display: flex; gap: 0; }
+        .cover-rating .star { font-size: .66rem; color: var(--line); }
+        .cover-rating .star.filled { color: var(--gold); text-shadow: 0 0 6px rgba(240, 193, 75, .45); }
+        .cover-rating .value { font-family: var(--mono); font-size: .58rem; font-weight: 600; color: var(--gold); }
+
+        .cover-status {
+            font-family: var(--mono);
+            font-size: .48rem;
+            font-weight: 700;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            padding: 1px 5px;
+            border-radius: 3px;
+            background: var(--gold-dim);
+            color: var(--gold);
+            border: 1px solid rgba(240, 193, 75, .28);
+            width: fit-content;
+            flex-shrink: 0;
+        }
+        .cover-status.unprocessed { background: var(--down-dim); color: var(--down); border-color: rgba(239, 91, 108, .28); }
+        .cover-status.processing { background: rgba(255, 106, 0, .18); color: var(--warn); border-color: rgba(255, 106, 0, .35); }
+        .cover-status.completed { background: var(--up-dim); color: var(--up); border-color: rgba(90, 212, 154, .28); }
+        .cover-status.archived { background: rgba(180, 130, 255, .18); color: var(--violet); border-color: rgba(180, 130, 255, .35); }
+
+        /* Mobile sidebar toggle */
+        .mobile-toggle { display: none; position: fixed; bottom: 14px; left: 14px; z-index: 1001; background: var(--gold); color: #14100a; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.1rem; box-shadow: 0 4px 16px rgba(240, 193, 75, .35); }
+        .mobile-toggle:hover { filter: brightness(1.1); }
+        .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 999; opacity: 0; pointer-events: none; transition: opacity .3s ease; backdrop-filter: blur(5px); }
+        .sidebar-overlay.show { opacity: 1; pointer-events: auto; }
+
+        @media (max-width: 768px) {
+            .sidebar { position: fixed; top: 0; left: 0; height: 100vh; z-index: 1000; transform: translateX(-100%); width: 240px; }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar.collapsed { width: 240px; }
+            .mobile-toggle { display: flex; align-items: center; justify-content: center; }
+            .sidebar-overlay.show { display: block; }
+            .shelf-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+            .cover-card.list .cover-img-wrap { width: 74px; }
+            .cover-card.list .cover-placeholder { height: 90px; }
+        }
+
+        @media (max-width: 480px) {
+            .shelf-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .cover-card.list { flex-direction: column; }
+            .cover-card.list .cover-img-wrap { width: 100%; border-radius: 8px 8px 0 0; }
+            .cover-card.list .cover-placeholder { height: auto; aspect-ratio: 2/3; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Open sidebar">☰</button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <span><span class="b-mark">◆</span> KIOMARS SHELF</span>
+            <button class="icon-btn" id="collapseSidebar" aria-label="Collapse sidebar" title="Collapse">◀</button>
+        </div>
+        <div class="emblem">
+            <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <linearGradient id="shelfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f0c14b"/>
+                        <stop offset="100%" stop-color="#b28dff"/>
+                    </linearGradient>
+                </defs>
+                <rect x="10" y="20" width="100" height="6" rx="3" fill="url(#shelfGrad)" opacity=".3"/>
+                <rect x="10" y="42" width="100" height="6" rx="3" fill="url(#shelfGrad)" opacity=".4"/>
+                <rect x="10" y="64" width="100" height="6" rx="3" fill="url(#shelfGrad)" opacity=".5"/>
+                <rect x="10" y="86" width="100" height="6" rx="3" fill="url(#shelfGrad)" opacity=".6"/>
+                <g fill="url(#shelfGrad)">
+                    <rect x="18" y="12" width="14" height="22" rx="2"/>
+                    <rect x="38" y="8" width="16" height="26" rx="2"/>
+                    <rect x="60" y="10" width="14" height="24" rx="2"/>
+                    <rect x="80" y="14" width="18" height="20" rx="2"/>
+                    <rect x="18" y="34" width="14" height="22" rx="2"/>
+                    <rect x="38" y="32" width="16" height="24" rx="2"/>
+                    <rect x="60" y="36" width="14" height="20" rx="2"/>
+                    <rect x="80" y="30" width="18" height="24" rx="2"/>
+                    <rect x="18" y="56" width="14" height="22" rx="2"/>
+                    <rect x="38" y="52" width="16" height="26" rx="2"/>
+                    <rect x="60" y="58" width="14" height="20" rx="2"/>
+                    <rect x="80" y="54" width="18" height="24" rx="2"/>
+                    <rect x="18" y="78" width="14" height="22" rx="2"/>
+                    <rect x="38" y="76" width="16" height="24" rx="2"/>
+                    <rect x="60" y="80" width="14" height="20" rx="2"/>
+                    <rect x="80" y="74" width="18" height="24" rx="2"/>
+                </g>
+            </svg>
+            <div class="art-caption">your library, on display</div>
+        </div>
+
+        <div class="sidebar-actions">
+            <button class="primary-btn" id="btnRefresh">
+                <span style="font-family:var(--mono);margin-right:4px;">⟳</span> Refresh Library
+            </button>
+            <button class="ghost-btn" id="btnOpenAll">Open All Notes</button>
+        </div>
+
+        <div class="filter-head">
+            <span>Filters</span>
+            <span class="filter-count" id="totalCount">0</span>
+        </div>
+        <div class="filter-list" id="filterList"></div>
+
+        <div class="sidebar-foot" id="sidebarFoot">Kiomars Shelf v1.1</div>
+    </aside>
+
+    <main class="main-content">
+        <div class="mode-bar" id="modeBar"></div>
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-btn" id="toggleSidebar" aria-label="Toggle sidebar">☰</button>
+                <div class="title-block">
+                    <h1>SHELF</h1>
+                    <span class="badge" id="modeBadge">ALL</span>
+                </div>
+            </div>
+            <div class="search-wrap">
+                <span class="search-icon">⌕</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search titles, authors, years..." aria-label="Search library">
+            </div>
+            <div class="topbar-right">
+                <div class="view-toggle">
+                    <button class="view-btn active" id="viewGrid" title="Grid view" aria-label="Grid">⊞</button>
+                    <button class="view-btn" id="viewList" title="List view" aria-label="List">≡</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="view" id="view">
+            <div class="view-inner" id="viewInner"></div>
+        </section>
+    </main>
+
+    <script>
+        // ==================== STATE ====================
+        const S = {
+            refs: [],
+            formats: [],
+            currentFilter: 'all',
+            searchQuery: '',
+            viewMode: 'grid',
+            hasParent: false
+        };
+
+        const FORMAT_CONFIG = {
+            'Anime':   { icon: '▶',  suit: '♥', color: '#ef5b6c', label: 'ANIME' },
+            'Manga':   { icon: '☰',  suit: '♣', color: '#b482ff', label: 'MANGA' },
+            'book':    { icon: '▤',  suit: '♠', color: '#6aa9ff', label: 'BOOKS' },
+            'Movie':   { icon: '▷',  suit: '♦', color: '#ff6a00', label: 'MOVIES' },
+            'Series':  { icon: '≣',  suit: '♥', color: '#ff6b9d', label: 'SERIES' },
+            'Music':   { icon: '♪',  suit: '♣', color: '#5ad49a', label: 'MUSIC' },
+            'Game':    { icon: '◆',  suit: '♦', color: '#f0c14b', label: 'GAMES' },
+            'Video':   { icon: '▷',  suit: '♦', color: '#ff6a00', label: 'VIDEOS' },
+        };
+
+        function normFormat(f) {
+            const key = String(f ?? '').trim();
+            if (FORMAT_CONFIG[key]) return key;
+            const hit = Object.keys(FORMAT_CONFIG).find(k => k.toLowerCase() === key.toLowerCase());
+            return hit || key;
+        }
+
+        function fmtBadgeClass(f) {
+            const k = normFormat(f);
+            return k === 'book' ? 'book' : k.toLowerCase();
+        }
+
+        // ==================== DOM ====================
+        const $ = (sel, root = document) => root.querySelector(sel);
+        const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+        const viewInner = $('#viewInner');
+        const filterList = $('#filterList');
+        const searchInput = $('#searchInput');
+        const sidebar = $('#sidebar');
+        const sidebarOverlay = $('#sidebarOverlay');
+        const mobileToggle = $('#mobileToggle');
+        const toggleSidebar = $('#toggleSidebar');
+        const collapseSidebar = $('#collapseSidebar');
+        const viewGrid = $('#viewGrid');
+        const viewList = $('#viewList');
+        const btnRefresh = $('#btnRefresh');
+        const btnOpenAll = $('#btnOpenAll');
+        const totalCount = $('#totalCount');
+        const modeBadge = $('#modeBadge');
+        const modeBar = $('#modeBar');
+
+        // ==================== HELPERS ====================
+        function escapeHtml(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        function post(type, payload) {
+            if (S.hasParent) {
+                window.parent.postMessage({ type, payload }, '*');
+            }
+        }
+
+        function ratingStars(rating) {
+            const r = Number(rating) || 0;
+            const full = Math.min(Math.round(r / 2), 5);
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                html += `<span class="star${i <= full ? ' filled' : ''}">★</span>`;
+            }
+            return html + (rating ? `<span class="value">${escapeHtml(rating)}</span>` : '');
+        }
+
+        function statusBadge(status) {
+            const s = String(status ?? 'unprocessed').toLowerCase();
+            const cls = ['unprocessed','processing','completed','archived'].includes(s) ? s : 'unprocessed';
+            const label = { unprocessed: 'NEW', processing: 'READING', completed: 'DONE', archived: 'ARCHIVED' }[cls];
+            return `<span class="cover-status ${cls}">${label}</span>`;
+        }
+
+        function getCoverUrl(ref) {
+            if (ref.cover && ref.cover.trim()) return ref.cover.trim();
+            if (ref.firstImage) return ref.firstImage;
+            return null;
+        }
+
+        function firstImageFromBody(text) {
+            if (!text) return null;
+            // ![alt](url)
+            let m = text.match(/!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/);
+            if (m) return m[1].trim();
+            // ![[target|alt]] or ![[target]]
+            m = text.match(/!\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/);
+            return m ? m[1].trim() : null;
+        }
+
+        // ==================== RENDER ====================
+        function renderFilters() {
+            const counts = {};
+            S.refs.forEach(r => {
+                const f = normFormat(r.format);
+                counts[f] = (counts[f] || 0) + 1;
+            });
+
+            S.formats = ['all', ...Object.keys(counts).sort()];
+            filterList.innerHTML = S.formats.map(f => {
+                const isAll = f === 'all';
+                const count = isAll ? S.refs.length : counts[f] || 0;
+                const cfg = FORMAT_CONFIG[f];
+                const icon = isAll ? '◆' : (cfg?.icon || '◆');
+                const active = S.currentFilter === f ? 'active' : '';
+                return `<button class="filter-row ${active}" data-filter="${escapeHtml(f)}">
+                    <span class="filter-icon">${icon}</span>
+                    <span>${isAll ? 'ALL' : (cfg?.label || escapeHtml(f).toUpperCase())}</span>
+                    <span class="filter-count">${count}</span>
+                </button>`;
+            }).join('');
+
+            $$('.filter-row', filterList).forEach(btn => {
+                btn.addEventListener('click', () => {
+                    S.currentFilter = btn.dataset.filter;
+                    $$('.filter-row', filterList).forEach(b => b.classList.toggle('active', b.dataset.filter === S.currentFilter));
+                    renderModeBar();
+                    renderView();
+                });
+            });
+
+            totalCount.textContent = S.refs.length;
+        }
+
+        function renderModeBar() {
+            modeBar.innerHTML = S.formats.filter(f => f !== 'all').map(f => {
+                const cfg = FORMAT_CONFIG[f];
+                return `<button class="mode-btn${S.currentFilter === f ? ' active' : ''}" data-mode="${escapeHtml(f)}">
+                    <span class="tab-icon">${cfg?.icon || '◆'}</span>
+                    <span>${cfg?.label || escapeHtml(f).toUpperCase()}</span>
+                </button>`;
+            }).join('');
+
+            $$('.mode-btn', modeBar).forEach(btn => {
+                btn.addEventListener('click', () => {
+                    S.currentFilter = btn.dataset.mode;
+                    renderModeBar();
+                    renderFilters();
+                    renderView();
+                });
+            });
+        }
+
+        function renderView() {
+            const filtered = S.refs.filter(r => {
+                if (S.currentFilter !== 'all' && normFormat(r.format) !== S.currentFilter) return false;
+                if (S.searchQuery) {
+                    const q = S.searchQuery.toLowerCase();
+                    const hay = [
+                        r.title, r.author, r.artist, r.creator, r.developer, r.publisher,
+                        r.year, r.rating, r.referenceStatus, r.path
+                    ].filter(Boolean).join(' ').toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (!filtered.length) {
+                viewInner.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">☰</div>
+                        <h3>No entries found</h3>
+                        <p>${S.searchQuery ? 'Try a different search term.' : 'Create reference notes to fill your shelves.'}</p>
+                    </div>`;
+                return;
+            }
+
+            const grouped = {};
+            filtered.forEach(r => {
+                const f = normFormat(r.format);
+                if (!grouped[f]) grouped[f] = [];
+                grouped[f].push(r);
+            });
+
+            const formatOrder = ['Anime', 'Manga', 'book', 'Movie', 'Series', 'Music', 'Game', 'Video'];
+            const orderedFormats = formatOrder.filter(f => grouped[f]);
+            Object.keys(grouped).sort().forEach(f => {
+                if (!orderedFormats.includes(f)) orderedFormats.push(f);
+            });
+
+            viewInner.innerHTML = orderedFormats.map(f => {
+                const items = grouped[f];
+                const cfg = FORMAT_CONFIG[f];
+                return `
+                    <section class="shelf-section" data-format="${escapeHtml(f)}">
+                        <header class="shelf-header">
+                            <div class="shelf-title">
+                                <span class="suit" style="color:${cfg?.color || 'var(--gold)'}">${cfg?.suit || '◆'}</span>
+                                <h2>${cfg?.label || escapeHtml(f).toUpperCase()}</h2>
+                            </div>
+                            <span class="shelf-count">${items.length}</span>
+                        </header>
+                        <div class="shelf-grid${S.viewMode === 'list' ? ' list' : ''}" data-format="${escapeHtml(f)}">
+                            ${items.map(ref => renderCard(ref)).join('')}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            $$('.cover-card', viewInner).forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('button,a')) return;
+                    const path = card.dataset.path;
+                    if (path) post('AELVYN_SHELF_OPEN', { path });
+                });
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        card.click();
+                    }
+                });
+            });
+        }
+
+        function renderCard(ref) {
+            const coverUrl = getCoverUrl(ref);
+            const hasCover = !!coverUrl;
+            const cfg = FORMAT_CONFIG[normFormat(ref.format)];
+            const badgeClass = fmtBadgeClass(ref.format);
+            const isList = S.viewMode === 'list';
+
+            const metaParts = [];
+            if (ref.author) metaParts.push(`by ${escapeHtml(ref.author)}`);
+            if (ref.artist) metaParts.push(`by ${escapeHtml(ref.artist)}`);
+            if (ref.creator) metaParts.push(`by ${escapeHtml(ref.creator)}`);
+            if (ref.developer) metaParts.push(`dev ${escapeHtml(ref.developer)}`);
+            if (ref.publisher) metaParts.push(`pub ${escapeHtml(ref.publisher)}`);
+            if (ref.year) metaParts.push(escapeHtml(ref.year));
+            if (ref.releaseYear) metaParts.push(escapeHtml(ref.releaseYear));
+            if (ref.runtime) metaParts.push(`${escapeHtml(ref.runtime)}m`);
+            if (ref.seasons) metaParts.push(`${escapeHtml(ref.seasons)}S`);
+            if (ref.episodes) metaParts.push(`${escapeHtml(ref.episodes)}E`);
+            if (ref.pages) metaParts.push(`${escapeHtml(ref.pages)}p`);
+            if (ref.platform) metaParts.push(escapeHtml(ref.platform));
+
+            const shownMeta = metaParts.slice(0, 2);
+
+            return `
+                <article class="cover-card${isList ? ' list' : ''}" data-path="${escapeHtml(ref.path)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(ref.title)}">
+                    <div class="cover-img-wrap">
+                        ${hasCover
+                            ? `<img class="cover-img" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(ref.title)} cover" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+                            : ''
+                        }
+                        <div class="cover-placeholder" style="${hasCover ? 'display:none' : ''}">${cfg?.icon || '◆'}<span class="hint">No cover</span></div>
+                        <span class="cover-badge ${badgeClass}">${cfg?.label || escapeHtml(ref.format).toUpperCase()}</span>
+                    </div>
+                    <div class="cover-info">
+                        <h3 class="cover-title" title="${escapeHtml(ref.title)}">${escapeHtml(ref.title)}</h3>
+                        <div class="cover-meta">${shownMeta.map(m => `<span>${m}</span>`).join('')}</div>
+                        <div class="cover-foot">
+                            <div class="cover-rating">${ratingStars(ref.rating)}</div>
+                            ${statusBadge(ref.referenceStatus)}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // ==================== DATA LOADING ====================
+        function applyLoad(payload) {
+            S.refs = payload.refs || [];
+            S.refs.forEach(r => {
+                r.format = normFormat(r.format);
+                if (!r.firstImage && r.body) {
+                    r.firstImage = firstImageFromBody(r.body);
+                }
+            });
+            renderFilters();
+            renderModeBar();
+            renderView();
+        }
+
+        // ==================== EVENTS ====================
+        searchInput.addEventListener('input', (e) => {
+            S.searchQuery = e.target.value.trim().toLowerCase();
+            renderView();
+        });
+
+        viewGrid.addEventListener('click', () => {
+            if (S.viewMode !== 'grid') {
+                S.viewMode = 'grid';
+                viewGrid.classList.add('active');
+                viewList.classList.remove('active');
+                renderView();
+            }
+        });
+
+        viewList.addEventListener('click', () => {
+            if (S.viewMode !== 'list') {
+                S.viewMode = 'list';
+                viewList.classList.add('active');
+                viewGrid.classList.remove('active');
+                renderView();
+            }
+        });
+
+        btnRefresh.addEventListener('click', () => {
+            post('AELVYN_SHELF_REFRESH', {});
+        });
+
+        btnOpenAll.addEventListener('click', () => {
+            S.refs.forEach(r => post('AELVYN_SHELF_OPEN', { path: r.path }));
+        });
+
+        // Sidebar toggle
+        function openSidebar() { sidebar.classList.add('open'); sidebarOverlay.classList.add('show'); }
+        function closeSidebar() { sidebar.classList.remove('open'); sidebarOverlay.classList.remove('show'); }
+        toggleSidebar.addEventListener('click', openSidebar);
+        mobileToggle.addEventListener('click', openSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+        collapseSidebar.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            collapseSidebar.textContent = sidebar.classList.contains('collapsed') ? '▶' : '◀';
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT') return;
+            if (e.key === '/' || e.key === 'f') { e.preventDefault(); searchInput.focus(); }
+            if (e.key === 'Escape') { closeSidebar(); searchInput.blur(); }
+            if (e.key === 'g' && !e.ctrlKey) { viewGrid.click(); }
+            if (e.key === 'l' && !e.ctrlKey) { viewList.click(); }
+            if (e.key === 'r' && !e.ctrlKey) { btnRefresh.click(); }
+        });
+
+        // Message bridge
+        window.addEventListener('message', (event) => {
+            if (!event.data) return;
+            const d = event.data;
+            if (d.type === 'AELVYN_SHELF_LOAD') applyLoad(d.payload);
+            else if (d.type === 'AELVYN_SHELF_READY') post('AELVYN_SHELF_READY', {});
+        });
+
+        function boot() {
+            S.hasParent = window.parent !== window;
+            post('AELVYN_SHELF_READY', {});
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+        else boot();
+    </script>
+</body>
+
+</html>
