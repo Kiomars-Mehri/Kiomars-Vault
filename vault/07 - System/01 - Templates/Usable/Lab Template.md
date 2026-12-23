@@ -16,7 +16,7 @@ cssclasses:
   - lab
 Tags:
 ---
-**<%*
+<%*
 const clean = s => (s ?? "").trim().replace(/[\\/:*?"<>|]/g, "-");
 const name = clean(await tp.system.prompt("Note name"));
 if (!name) { return; }

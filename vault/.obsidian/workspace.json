@@ -76,7 +76,24 @@
   "right": {
     "id": "a8364fe06d9e22dc",
     "type": "split",
-    "children": [],
+    "children": [
+      {
+        "id": "110eb79a5a606c96",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "92140d0031b4b3a1",
+            "type": "leaf",
+            "state": {
+              "type": "review-queue-list-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "review-queue-list-view"
+            }
+          }
+        ]
+      }
+    ],
     "direction": "horizontal",
     "width": 376.5390625,
     "collapsed": true
@@ -94,13 +111,11 @@
       "templater-obsidian:Templater": false,
       "obsidian-excalidraw-plugin:New drawing": false,
       "pexels-banner:🚩 Pixel Banner Menu": false,
-      "copilot:Open Copilot Agent Chat": false,
-      "note-mover-shortcut:Advanced Note Mover": false,
       "obsidian-spaced-repetition:Review flashcards": false,
       "homepage:Open homepage": false,
       "workspaces:Manage workspace layouts": false
     }
   },
-  "active": "8859a62d86cb027e",
+  "active": "92140d0031b4b3a1",
   "lastOpenFiles": []
 }

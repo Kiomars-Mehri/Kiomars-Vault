@@ -1,7 +1,7 @@
 {
   "name": "Kiomars Vault",
   "schema": 2,
-  "version": "0.3.8",
+  "version": "0.3.9",
   "minScript": "0.2.0",
   "files": [
     {
@@ -56,7 +56,7 @@
       "path": ".obsidian/snippets/Kiomars-Notes.css",
       "src": "vault/.obsidian/snippets/Kiomars-Notes.css",
       "policy": "managed",
-      "sha256": "909f653bb6d872363e6be9e428b67512e5fb351feaf2ecd6892f6942929be120"
+      "sha256": "65f8d9d6a86f01ada6282689084978eb8177dde0e5ee388ade0b978ac1aaccb8"
     },
     {
       "path": ".obsidian/snippets/Kiomars-Weather Journal.css",
@@ -68,7 +68,7 @@
       "path": ".obsidian/workspace.json",
       "src": "vault/.obsidian/workspace.json",
       "policy": "seed",
-      "sha256": "dd852496b18e66c6f84b8ce77c0d9a727419076acd811d293538281c9072dccc"
+      "sha256": "15a7d8b802951a0d1532982dffa6201d022028ffe9654aaf9814aa563a1d6804"
     },
     {
       "path": ".obsidian/workspaces.json",
@@ -80,7 +80,7 @@
       "path": "04 - Matrix/00.Board Matrix.md",
       "src": "vault/04 - Matrix/00.Board Matrix.md",
       "policy": "managed",
-      "sha256": "d076fc12c878e46ad18225e593db2a500a5f95a920b4d3354bc5018f5f871fb3"
+      "sha256": "6eb990a980e8a6a4ef748b5b9ef05b14c3bd3040102b68e80014d5c065b72971"
     },
     {
       "path": "04 - Matrix/01.♠Body Matrix.md",
@@ -176,19 +176,25 @@
       "path": "07 - System/01 - Templates/Usable/Biology Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Biology Template.md",
       "policy": "managed",
-      "sha256": "2a44425118f8132843edef64c7abde912ed4fe0da04ab75cd0b58a66030ae92b"
+      "sha256": "9958f90486308be10d56be6b19d24e286ea0c1344f2ebee807efaaa86ad7a08a"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Chemistry Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Chemistry Template.md",
       "policy": "managed",
-      "sha256": "1b963b96b086018fe46d15896580c2fe1817b25f6f5f1f80d1ebd21bb967e88f"
+      "sha256": "6ee7276b7b7253b7519d4a01f0be7fa0070380032192845d2ce4c04c4a286abc"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Chess Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Chess Template.md",
+      "policy": "managed",
+      "sha256": "6fa71172aae7a7885e21c9ee3eef7e1345c808726ea48345e027d70831b60e25"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Computer Science Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Computer Science Template.md",
       "policy": "managed",
-      "sha256": "a15221c7357f5e6f307c47b7a19607968b80ca4412ae5482b6bc3b8aa41c9d23"
+      "sha256": "c84eb8a5c96533690bcbbfac81ad15ae38221ef963b38f6ccb33822781a06219"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Concept Template.md",
@@ -209,6 +215,12 @@
       "sha256": "2af48bdcd4b7b20748721b8af298c250ebdb9eac2c22ab54ffd88fbd6171ac2c"
     },
     {
+      "path": "07 - System/01 - Templates/Usable/Game Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Game Template.md",
+      "policy": "managed",
+      "sha256": "b7d4bdee55dc4760a36cc98e20d8c58cf89b9e79da62d2624f7c1ce2b9901e43"
+    },
+    {
       "path": "07 - System/01 - Templates/Usable/Humanities Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Humanities Template.md",
       "policy": "managed",
@@ -218,7 +230,7 @@
       "path": "07 - System/01 - Templates/Usable/Lab Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Lab Template.md",
       "policy": "managed",
-      "sha256": "ea2618d6d69ee6d779bdd738bb15ef5a03b043392777118b07a0289dec2f25f5"
+      "sha256": "e8150748e68912fb10d917ab5212bb47c421dcf49c26a4d35d4e9dda7de6a40c"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Language Template.md",
@@ -230,7 +242,7 @@
       "path": "07 - System/01 - Templates/Usable/Literature Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Literature Template.md",
       "policy": "managed",
-      "sha256": "441bef556c4176ec69d12c75754892414c32e51ab6b72e011a036af406c1bbdf"
+      "sha256": "e77b4e8e216a0cf3a4d17408fe805aeaa42f9a11a5d5e6e375dd5cb1d17cc6d6"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Manga Template.md",
@@ -242,7 +254,7 @@
       "path": "07 - System/01 - Templates/Usable/Math Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Math Template.md",
       "policy": "managed",
-      "sha256": "34b729d36a62ba1edb41c41dd29a08ad140f15b78f2dee7fae7281fce904fedd"
+      "sha256": "8cb42ef43fa3de407565b47797bd43a8896c396f9e50293954e19a276ee37cdc"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Matrix Template.md",
@@ -255,6 +267,12 @@
       "src": "vault/07 - System/01 - Templates/Usable/Movie Template.md",
       "policy": "managed",
       "sha256": "6f3ec24436bd1bba32a2f32281be98b45d32ed127677acc23e76f34179251e12"
+    },
+    {
+      "path": "07 - System/01 - Templates/Usable/Music Template.md",
+      "src": "vault/07 - System/01 - Templates/Usable/Music Template.md",
+      "policy": "managed",
+      "sha256": "885bf163b9588d27d3ab8887abae4bda8f042e2bcc90860ab1db088ed1b85f7e"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Non-Fiction Book Template.md",
@@ -278,7 +296,7 @@
       "path": "07 - System/01 - Templates/Usable/Physics Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Physics Template.md",
       "policy": "managed",
-      "sha256": "456de19e797a065b01f943ba6dcd66c58b5da697cde931834422ee61d66c69e4"
+      "sha256": "c14382bba4916d3765009488c345c0892c42c85e22d4338b6c221d8ff62c782a"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Podcast Template.md",

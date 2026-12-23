@@ -195,6 +195,35 @@
   --n-accent2: #f0e6d2;
 }
 
+/* Chess — a tournament board: boxwood and ivory on tournament green */
+.theme-dark .chess {
+  --n-bg: #0a0f0b;
+  --n-surface: #121a13;
+  --n-line: #2b3d2f;
+  --n-accent: #c8b88a;
+  --n-accent2: #e9e2cf;
+}
+
+/* Music — a concert stage: deep violet, stage light, lilac */
+.theme-dark .music {
+  --n-bg: #0b0912;
+  --n-surface: #161121;
+  --n-line: #33264a;
+  --n-accent: #b58cff;
+  --n-accent2: #f0e6ff;
+}
+
+/* Game — cyberpunk neon: midnight chrome, electric cyan, acid yellow, hot magenta */
+.theme-dark .game {
+  --n-bg: #060810;
+  --n-surface: #0d1220;
+  --n-line: #1e2a44;
+  --n-accent: #00f0ff;
+  --n-accent2: #fcee0a;
+  --n-hot: #ff2e63;
+  --n-hud: color-mix(in srgb, var(--n-accent) 34%, transparent);
+}
+
 
 /* Hub — Map of Content: ink chart, aged gold, verdigris */
 .theme-dark .matrix {
@@ -288,7 +317,7 @@
    --------------------------------------------------------------------- */
 
 /* Palette -> Obsidian variables */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .chess, .music, .game, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) {
   --n-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --n-grid: color-mix(in srgb, var(--n-accent) 7%, transparent);
   --n-glow: color-mix(in srgb, var(--n-accent) 14%, transparent);
@@ -331,17 +360,17 @@
 }
 
 /* Page background */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe):is(.markdown-source-view, .markdown-preview-view) {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .chess, .music, .game, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe):is(.markdown-source-view, .markdown-preview-view) {
   background-color: var(--n-bg);
 }
 
 /* H2 gets a thin rule; H6 is the small "card label" used above your columns */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) :is(h2, .HyperMD-header-2) {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .chess, .music, .game, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) :is(h2, .HyperMD-header-2) {
   border-bottom: 1px solid var(--n-line);
   padding-bottom: 0.2em;
 }
 
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) :is(h6, .HyperMD-header-6) {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .chess, .music, .game, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) :is(h6, .HyperMD-header-6) {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   border-left: 3px solid var(--n-accent);
@@ -349,7 +378,7 @@
 }
 
 /* Properties panel = a card header */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) .metadata-container {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .chess, .music, .game, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) .metadata-container {
   background: var(--n-surface);
   border: 1px solid var(--n-line);
   border-left: 3px solid var(--n-accent);
@@ -359,13 +388,13 @@
 }
 
 /* Hand this note's colours to the standalone properties panel (minimal-properties.css) */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) .metadata-container {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .chess, .music, .game, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) .metadata-container {
   --prop-accent: var(--n-accent);
   --prop-ref: var(--n-bg);
 }
 
 /* Dividers fade out from the accent */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) hr {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .chess, .music, .game, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) hr {
   border: 0;
   height: 1px;
   background: linear-gradient(90deg, var(--n-accent), transparent);
@@ -373,15 +402,15 @@
 }
 
 /* Tables = chessboard: diagonal squares are lightly tinted */
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) th {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .chess, .music, .game, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) th {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.8em;
   border-bottom: 2px solid var(--n-accent);
 }
 
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) tbody tr:nth-child(odd) td:nth-child(odd),
-.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) tbody tr:nth-child(even) td:nth-child(even) {
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .chess, .music, .game, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) tbody tr:nth-child(odd) td:nth-child(odd),
+.theme-dark :is(.math, .physics, .chemistry, .biology, .cs, .lab, .literature, .humanities, .language, .orbit, .article, .video, .podcast, .documentary, .fiction, .nonfiction, .manga, .anime, .movie, .series, .chess, .music, .game, .matrix, .psychology, .history, .geography, .economics, .politics, .academic, .training, .concept, .person, .recipe) tbody tr:nth-child(even) td:nth-child(even) {
   background: var(--n-tint);
 }
 
@@ -1652,4 +1681,511 @@
   border-radius: 0;
   box-shadow: none;
   border-left: 2px solid var(--n-accent);
+}
+
+/* ---------------------------------------------------------------------
+   CHESS — a tournament board: boxwood and ivory on green felt.
+   Double-ruled title, pawn-marked headings, monospaced scoresheet
+   properties and a faint board seam down the page.
+   --------------------------------------------------------------------- */
+
+.theme-dark .chess:is(.markdown-source-view, .markdown-preview-view) {
+  background-image:
+    linear-gradient(90deg, transparent 49.7%, color-mix(in srgb, var(--n-accent) 5%, transparent) 50%, transparent 50.3%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 32px);
+  background-size: 100% 100%, 100% 32px;
+  background-repeat: no-repeat, repeat;
+}
+
+.theme-dark .chess :is(h1, .HyperMD-header-1) {
+  color: var(--n-accent2);
+  letter-spacing: 0.04em;
+  border-bottom: 3px double var(--n-accent);
+  padding-bottom: 0.2em;
+}
+
+.theme-dark .chess :is(h2, .HyperMD-header-2) {
+  border-bottom: 0;
+  padding-left: 1.2em;
+  position: relative;
+}
+
+.theme-dark .chess :is(h2, .HyperMD-header-2)::before {
+  content: "♟";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--n-accent);
+  font-size: 0.95em;
+}
+
+.theme-dark .chess .metadata-container {
+  font-family: var(--font-monospace, ui-monospace, monospace);
+  border: 1px solid var(--n-line);
+  border-left: 4px solid var(--n-accent);
+  border-radius: 2px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--n-accent) 5%, transparent) 25%, transparent 25%) 0 0 / 16px 16px,
+    var(--n-surface);
+  box-shadow: none;
+}
+
+.theme-dark .chess :is(.callout, .markdown-embed, .internal-embed) {
+  border-radius: 2px;
+  border-left: 3px solid var(--n-accent);
+  box-shadow: 0 0 0 1px var(--n-line);
+}
+
+/* ---------------------------------------------------------------------
+   MUSIC — a concert stage: vinyl grooves, violet spotlight, sleeve.
+   Glowing title, note-marked headings and rounded stage-lit panels.
+   --------------------------------------------------------------------- */
+
+.theme-dark .music:is(.markdown-source-view, .markdown-preview-view) {
+  background-image:
+    radial-gradient(circle at 85% 8%, color-mix(in srgb, var(--n-accent) 10%, transparent), transparent 42%),
+    repeating-radial-gradient(circle at 85% 8%, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 6px);
+  background-size: 100% 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat;
+}
+
+.theme-dark .music :is(h1, .HyperMD-header-1) {
+  letter-spacing: 0.06em;
+  color: var(--n-accent);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--n-accent) 35%, transparent);
+}
+
+.theme-dark .music :is(h2, .HyperMD-header-2) {
+  border-bottom: 0;
+  padding-left: 1.3em;
+  position: relative;
+}
+
+.theme-dark .music :is(h2, .HyperMD-header-2)::before {
+  content: "♪";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--n-accent);
+}
+
+.theme-dark .music .metadata-container {
+  border: 1px solid var(--n-line);
+  border-left: 4px solid var(--n-accent);
+  border-radius: 14px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--n-accent) 6%, var(--n-surface)), var(--n-surface));
+  box-shadow: 0 12px 30px -24px var(--n-accent);
+}
+
+.theme-dark .music :is(.callout, .markdown-embed, .internal-embed) {
+  border-radius: 12px;
+  border-left: 3px solid var(--n-accent);
+  box-shadow: 0 8px 24px -18px var(--n-accent);
+}
+
+/* ---------------------------------------------------------------------
+   GAME — cyberpunk neon: midnight chrome, electric cyan, acid yellow.
+   Glitch titles, HUD markers, scanlines, neon-edged panels and a
+   low-contrast neon maze tucked into the bottom-right corner.
+   --------------------------------------------------------------------- */
+
+.theme-dark .game:is(.markdown-source-view, .markdown-preview-view) {
+  font-family: var(--font-monospace, "Courier New", monospace);
+  font-variant-ligatures: none;
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--n-hot) 7%, transparent), transparent 24%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 4px),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20208%20208%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%2300f0ff%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%271.5%27%20d%3D%27M24%208h16M40%208h16M56%208h16M72%208h16M88%208h16M104%208h16M120%208h16M136%208h16M152%208h16M168%208h16M184%208h16M40%2024h16M88%2024h16M104%2024h16M120%2024h16M152%2024h16M24%2040h16M40%2040h16M72%2040h16M88%2040h16M104%2040h16M120%2040h16M136%2040h16M184%2040h16M8%2056h16M24%2056h16M56%2056h16M72%2056h16M88%2056h16M104%2056h16M168%2056h16M72%2072h16M88%2072h16M120%2072h16M8%2088h16M56%2088h16M72%2088h16M88%2088h16M104%2088h16M152%2088h16M24%20104h16M40%20104h16M88%20104h16M120%20104h16M136%20104h16M152%20104h16M40%20120h16M56%20120h16M88%20120h16M104%20120h16M168%20120h16M24%20136h16M72%20136h16M120%20136h16M136%20136h16M152%20136h16M40%20152h16M88%20152h16M120%20152h16M136%20152h16M152%20152h16M168%20152h16M24%20168h16M40%20168h16M56%20168h16M104%20168h16M120%20168h16M152%20168h16M168%20168h16M8%20200h16M24%20200h16M40%20184h16M40%20200h16M56%20184h16M56%20200h16M72%20184h16M72%20200h16M88%20200h16M104%20184h16M104%20200h16M120%20184h16M120%20200h16M136%20184h16M136%20200h16M152%20184h16M152%20200h16M168%20200h16M8%208v16M24%208v16M56%208v16M136%208v16M200%208v16M8%2024v16M24%2024v16M72%2024v16M152%2024v16M168%2024v16M184%2024v16M200%2024v16M8%2040v16M56%2040v16M136%2040v16M168%2040v16M200%2040v16M8%2056v16M40%2056v16M56%2056v16M104%2056v16M136%2056v16M152%2056v16M168%2056v16M184%2056v16M200%2056v16M8%2072v16M24%2072v16M40%2072v16M56%2072v16M136%2072v16M152%2072v16M184%2072v16M200%2072v16M8%2088v16M40%2088v16M72%2088v16M120%2088v16M152%2088v16M184%2088v16M200%2088v16M8%20104v16M24%20104v16M72%20104v16M88%20104v16M136%20104v16M168%20104v16M184%20104v16M200%20104v16M8%20120v16M40%20120v16M56%20120v16M104%20120v16M120%20120v16M152%20120v16M184%20120v16M200%20120v16M8%20136v16M24%20136v16M56%20136v16M72%20136v16M104%20136v16M184%20136v16M200%20136v16M8%20152v16M24%20152v16M72%20152v16M88%20152v16M104%20152v16M152%20152v16M200%20152v16M8%20168v16M24%20168v16M88%20168v16M136%20168v16M184%20168v16M200%20168v16M8%20184v16M40%20184v16M200%20184v16%27%2F%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23ff2e63%27%20stroke-opacity%3D%27.18%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27miter%27%20d%3D%27M16.0%2016.0L16.0%2032.0L16.0%2048.0L32.0%2048.0L48.0%2048.0L48.0%2064.0L48.0%2080.0L48.0%2096.0L64.0%2096.0L64.0%20112.0L48.0%20112.0L32.0%20112.0L32.0%20128.0L16.0%20128.0L16.0%20144.0L16.0%20160.0L16.0%20176.0L16.0%20192.0L32.0%20192.0L32.0%20176.0L48.0%20176.0L64.0%20176.0L80.0%20176.0L80.0%20160.0L80.0%20144.0L96.0%20144.0L96.0%20128.0L80.0%20128.0L80.0%20112.0L80.0%2096.0L96.0%2096.0L112.0%2096.0L112.0%20112.0L128.0%20112.0L128.0%20128.0L144.0%20128.0L144.0%20112.0L160.0%20112.0L160.0%20128.0L176.0%20128.0L176.0%20144.0L160.0%20144.0L144.0%20144.0L128.0%20144.0L112.0%20144.0L112.0%20160.0L128.0%20160.0L144.0%20160.0L144.0%20176.0L160.0%20176.0L176.0%20176.0L176.0%20192.0L192.0%20192.0%27%2F%3E%3Crect%20x%3D%2714.0%27%20y%3D%2714.0%27%20width%3D%274%27%20height%3D%274%27%20fill%3D%27%23fcee0a%27%20fill-opacity%3D%27.32%27%2F%3E%3Crect%20x%3D%27190.0%27%20y%3D%27190.0%27%20width%3D%274%27%20height%3D%274%27%20fill%3D%27%23fcee0a%27%20fill-opacity%3D%27.32%27%2F%3E%3C%2Fsvg%3E"),
+    radial-gradient(circle at 85% 8%, color-mix(in srgb, var(--n-accent2) 11%, transparent), transparent 40%);
+  background-position: 0 0, 0 0, right 16px bottom 14px, 0 0;
+  background-size: 100% 100%, 100% 4px, 208px 208px, 100% 100%;
+  background-repeat: no-repeat, repeat, no-repeat, no-repeat;
+}
+
+.theme-dark .game ::selection {
+  background: var(--n-accent2);
+  color: #060810;
+}
+
+.theme-dark .game :is(h1, .HyperMD-header-1) {
+  position: relative;
+  font-family: var(--font-monospace, "Courier New", monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--n-accent);
+  text-shadow:
+    2px 0 var(--n-hot),
+    -2px 0 color-mix(in srgb, var(--n-accent) 65%, white),
+    0 0 24px color-mix(in srgb, var(--n-accent) 45%, transparent);
+  border-bottom: 1px solid var(--n-accent2);
+  padding-bottom: 0.25em;
+}
+
+.theme-dark .game :is(h1, .HyperMD-header-1)::after {
+  content: "//";
+  position: absolute;
+  right: 0;
+  bottom: 0.25em;
+  font-size: 0.6em;
+  letter-spacing: 0.12em;
+  color: var(--n-accent2);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.theme-dark .game :is(h2, .HyperMD-header-2) {
+  font-family: var(--font-monospace, "Courier New", monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--n-accent);
+  border-bottom: 0;
+  padding-left: 1.35em;
+  padding-right: 3.2em;
+  position: relative;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--n-hot) 12%, transparent), transparent 55%);
+}
+
+.theme-dark .game :is(h2, .HyperMD-header-2)::before {
+  content: "▰";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--n-hot);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--n-hot) 55%, transparent);
+}
+
+.theme-dark .game :is(h2, .HyperMD-header-2)::after {
+  content: "//";
+  position: absolute;
+  right: 0.2em;
+  top: 0.15em;
+  font-size: 0.55em;
+  letter-spacing: 0.08em;
+  color: var(--n-accent2);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.theme-dark .game :is(h3, h4, .HyperMD-header-3, .HyperMD-header-4) {
+  font-family: var(--font-monospace, "Courier New", monospace);
+  letter-spacing: 0.04em;
+}
+
+.theme-dark .game :is(h3, .HyperMD-header-3) {
+  position: relative;
+  padding-left: 1.15em;
+}
+
+.theme-dark .game :is(h3, .HyperMD-header-3)::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--n-accent2);
+}
+
+.theme-dark .game :is(h4, .HyperMD-header-4) {
+  position: relative;
+  padding-left: 1.1em;
+}
+
+.theme-dark .game :is(h4, .HyperMD-header-4)::before {
+  content: "▪";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--n-hot);
+  opacity: 0.8;
+}
+
+.theme-dark .game :is(h6, .HyperMD-header-6)::after {
+  content: "  //";
+  color: var(--n-hot);
+  opacity: 0.6;
+}
+
+.theme-dark .game .metadata-container {
+  position: relative;
+  font-family: var(--font-monospace, "Courier New", monospace);
+  border: 1px solid var(--n-accent);
+  border-left: 4px solid var(--n-accent2);
+  border-radius: 0;
+  background:
+    linear-gradient(var(--n-hud), var(--n-hud)) left top / 10px 2px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) left top / 2px 10px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) right top / 10px 2px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) right top / 2px 10px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) left bottom / 10px 2px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) left bottom / 2px 10px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) right bottom / 10px 2px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) right bottom / 2px 10px no-repeat,
+    linear-gradient(135deg, color-mix(in srgb, var(--n-accent) 8%, transparent), transparent 40%),
+    var(--n-surface);
+  background-repeat: no-repeat;
+  box-shadow:
+    0 0 26px -12px var(--n-accent),
+    inset 0 0 0 1px color-mix(in srgb, var(--n-accent2) 12%, transparent);
+}
+
+.theme-dark .game :is(.callout, .markdown-embed, .internal-embed) {
+  border-radius: 0;
+  border: 1px solid var(--n-accent);
+  border-left: 3px solid var(--n-accent2);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--n-accent) 6%, var(--n-surface)), var(--n-surface));
+  box-shadow: 0 0 22px -12px var(--n-accent);
+}
+
+.theme-dark .game .callout {
+  position: relative;
+  --game-callout-tint: var(--n-accent);
+  background:
+    linear-gradient(var(--n-hud), var(--n-hud)) left top / 10px 2px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) left top / 2px 10px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) right top / 10px 2px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) right top / 2px 10px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) left bottom / 10px 2px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) left bottom / 2px 10px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) right bottom / 10px 2px no-repeat,
+    linear-gradient(var(--n-hud), var(--n-hud)) right bottom / 2px 10px no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--game-callout-tint) 6%, var(--n-surface)), var(--n-surface));
+  background-repeat: no-repeat;
+}
+
+.theme-dark .game .callout-title {
+  font-family: var(--font-monospace, "Courier New", monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--n-accent2);
+}
+
+.theme-dark .game .callout[data-callout="tip"] {
+  border-left-color: var(--n-accent);
+}
+
+.theme-dark .game .callout[data-callout="warning"] {
+  --game-callout-tint: var(--n-hot);
+  border-left-color: var(--n-hot);
+}
+
+.theme-dark .game .callout[data-callout="warning"] .callout-title {
+  color: var(--n-hot);
+}
+
+.theme-dark .game .callout[data-callout="success"] {
+  --game-callout-tint: var(--n-accent2);
+  border-left-color: var(--n-accent2);
+}
+
+.theme-dark .game .callout[data-callout="success"] .callout-title {
+  color: var(--n-accent2);
+}
+
+/* Quest-log callouts: quiet TIP / WARN / LOOT outline badges */
+.theme-dark .game .callout:is([data-callout="tip"], [data-callout="warning"], [data-callout="success"]) .callout-title::after {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0.03em 0.42em;
+  font-family: var(--font-monospace, "Courier New", monospace);
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+  border: 1px solid currentColor;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.theme-dark .game .callout[data-callout="tip"] .callout-title::after {
+  content: "TIP";
+  color: var(--n-accent);
+  background: color-mix(in srgb, var(--n-accent) 7%, transparent);
+}
+
+.theme-dark .game .callout[data-callout="warning"] .callout-title::after {
+  content: "WARN";
+  color: var(--n-hot);
+  background: color-mix(in srgb, var(--n-hot) 7%, transparent);
+}
+
+.theme-dark .game .callout[data-callout="success"] .callout-title::after {
+  content: "LOOT";
+  color: var(--n-accent2);
+  background: color-mix(in srgb, var(--n-accent2) 7%, transparent);
+}
+
+.theme-dark .game .callout::after {
+  content: "//";
+  position: absolute;
+  right: 0.6em;
+  bottom: 0.35em;
+  font-size: 0.72em;
+  color: var(--n-hot);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.theme-dark .game table {
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: 0 0 24px -14px var(--n-accent);
+}
+
+.theme-dark .game :is(th, td) {
+  border-color: var(--n-line);
+}
+
+.theme-dark .game th {
+  font-family: var(--font-monospace, "Courier New", monospace);
+  letter-spacing: 0.1em;
+  color: var(--n-accent2);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--n-hot) 12%, var(--n-surface)), var(--n-surface));
+  border-bottom: 2px solid var(--n-accent);
+}
+
+.theme-dark .game ul > li::marker {
+  content: "▸ ";
+  color: var(--n-accent);
+  font-family: var(--font-monospace, "Courier New", monospace);
+}
+
+.theme-dark .game ol > li::marker {
+  color: var(--n-accent2);
+  font-family: var(--font-monospace, "Courier New", monospace);
+  font-weight: 700;
+}
+
+.theme-dark .game input[type="checkbox"] {
+  border-radius: 0;
+  border: 2px solid var(--n-accent);
+  box-shadow: 0 0 10px -2px var(--n-accent);
+}
+
+.theme-dark .game input[type="checkbox"]:checked {
+  background: var(--n-accent2);
+  border-color: var(--n-accent2);
+}
+
+/* Terminal task lines: quiet > [ ] commands, blinking cursor on the first open task */
+.theme-dark .game :is(li.task-list-item, .HyperMD-task-line) {
+  font-family: var(--font-monospace, "Courier New", monospace);
+}
+
+.theme-dark .game :is(li.task-list-item, .HyperMD-task-line)::before {
+  content: ">";
+  display: inline-block;
+  margin-right: 0.4em;
+  color: var(--n-accent);
+  font-family: var(--font-monospace, "Courier New", monospace);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.theme-dark .game :is(li.task-list-item, .HyperMD-task-line):has(input:checked) {
+  color: color-mix(in srgb, var(--text-muted) 80%, transparent);
+}
+
+.theme-dark .game :is(li.task-list-item, .HyperMD-task-line):has(input:checked)::before {
+  content: "✓";
+  color: var(--n-accent2);
+  opacity: 0.65;
+}
+
+.theme-dark .game :is(li.task-list-item, .HyperMD-task-line):nth-child(1 of :is(li.task-list-item, .HyperMD-task-line):has(input:not(:checked)))::after {
+  content: "▌";
+  display: inline-block;
+  margin-left: 0.28em;
+  color: var(--n-accent);
+  opacity: 0.75;
+  animation: kiomars-game-cursor-blink 1.05s steps(1, end) infinite;
+  pointer-events: none;
+}
+
+@keyframes kiomars-game-cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-dark .game :is(li.task-list-item, .HyperMD-task-line):nth-child(1 of :is(li.task-list-item, .HyperMD-task-line):has(input:not(:checked)))::after {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+.theme-dark .game .tag {
+  font-family: var(--font-monospace, "Courier New", monospace);
+  font-size: 0.76em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 0;
+  border: 1px solid var(--n-accent);
+  background: color-mix(in srgb, var(--n-accent) 10%, var(--n-bg));
+  color: var(--n-accent);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+}
+
+.theme-dark .game :is(a.internal-link, a.external-link) {
+  text-decoration-color: var(--n-hot);
+  text-decoration-style: solid;
+  text-underline-offset: 0.18em;
+}
+
+.theme-dark .game :is(a.internal-link, a.external-link):hover {
+  color: var(--n-accent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--n-accent) 55%, transparent);
+}
+
+.theme-dark .game :is(code, pre) {
+  font-family: var(--font-monospace, "Courier New", monospace);
+  border-radius: 0;
+}
+
+.theme-dark .game pre {
+  border: 1px solid var(--n-accent);
+  border-left: 4px solid var(--n-accent2);
+  box-shadow: 0 0 22px -12px var(--n-accent);
+}
+
+.theme-dark .game code:not(pre code) {
+  border: 1px solid var(--n-line);
+  padding: 0.08em 0.32em;
+  color: var(--n-accent2);
+  background: var(--n-surface);
+}
+
+.theme-dark .game hr {
+  position: relative;
+  height: 1px;
+  opacity: 0.7;
+  background: linear-gradient(90deg, var(--n-hot), var(--n-accent) 60%, transparent);
+}
+
+.theme-dark .game hr::after {
+  content: "//";
+  position: absolute;
+  right: 0;
+  top: -0.65em;
+  font-family: var(--font-monospace, "Courier New", monospace);
+  font-size: 0.68em;
+  line-height: 1;
+  color: var(--n-accent2);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.theme-dark .game blockquote {
+  position: relative;
+  border-left: 3px solid var(--n-hot);
+  border-radius: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--n-accent2) 7%, transparent), transparent);
+}
+
+.theme-dark .game blockquote::after {
+  content: "▌";
+  position: absolute;
+  right: 0.4em;
+  top: 0.2em;
+  color: var(--n-accent);
+  opacity: 0.25;
+  pointer-events: none;
 }
