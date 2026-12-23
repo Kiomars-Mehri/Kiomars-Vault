@@ -13,6 +13,7 @@ ep:
 year:
 rating:
 reference-status:
+cover:
 DATE: <% tp.date.now("YYYY-MM-DD") %>T<% tp.date.now("HH:mm") %>
 cssclasses:
   - anime
@@ -23,6 +24,10 @@ const clean = s => (s ?? "").trim().replace(/[\\/:*?"<>|]/g, "-");
 const name = clean(await tp.system.prompt("File name"));
 if (!name) { return; }
 await tp.file.rename(name);
+const cover = (await tp.system.prompt("Cover URL", "", true)) ?? "";
+if (cover) {
+  await app.fileManager.processFrontMatter(tp.config.target_file, fm => { fm.cover = cover; });
+}
 %>
 
 
@@ -33,6 +38,7 @@ await tp.file.rename(name);
 %% col-break:b:primary %%
 
 Cover
+![Cover](<% cover %>)
 
 %% col-break:b:primary %%
 

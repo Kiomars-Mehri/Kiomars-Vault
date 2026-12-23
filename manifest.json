@@ -1,7 +1,7 @@
 {
   "name": "Kiomars Vault",
   "schema": 2,
-  "version": "0.3.9",
+  "version": "0.3.10",
   "minScript": "0.2.0",
   "files": [
     {
@@ -164,7 +164,7 @@
       "path": "07 - System/01 - Templates/Usable/Anime Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Anime Template.md",
       "policy": "managed",
-      "sha256": "8eaca85adaf88d4579ae7f02669344f45690275275e98c3ed040d8de2732839c"
+      "sha256": "e20520046887975ba0d222595a9903cac655b2bddf540f5f0352fa668a871f15"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Article Template.md",
@@ -212,13 +212,13 @@
       "path": "07 - System/01 - Templates/Usable/Fiction Book Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Fiction Book Template.md",
       "policy": "managed",
-      "sha256": "2af48bdcd4b7b20748721b8af298c250ebdb9eac2c22ab54ffd88fbd6171ac2c"
+      "sha256": "d1067d12269e25a13d6efbbe00874e3d0e0331a5452d09e3473c50c6edd004fb"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Game Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Game Template.md",
       "policy": "managed",
-      "sha256": "b7d4bdee55dc4760a36cc98e20d8c58cf89b9e79da62d2624f7c1ce2b9901e43"
+      "sha256": "9f81fa0ee83244d0dd00ddbb8e61d83ecf86ea8cf294f49a2a342ec4657dbba3"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Humanities Template.md",
@@ -248,7 +248,7 @@
       "path": "07 - System/01 - Templates/Usable/Manga Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Manga Template.md",
       "policy": "managed",
-      "sha256": "7868e74ccbd89162d39577d97f9872bd2f880d6e55079eb2580e5fcb1e3d6dfe"
+      "sha256": "77075b742bb21c2e17cd8b496d2d6edce4192642e25f55d80b19d76ce7272cd7"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Math Template.md",
@@ -266,19 +266,19 @@
       "path": "07 - System/01 - Templates/Usable/Movie Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Movie Template.md",
       "policy": "managed",
-      "sha256": "6f3ec24436bd1bba32a2f32281be98b45d32ed127677acc23e76f34179251e12"
+      "sha256": "dcee250d646a96b3ad054f7514d8bb6e7854beed7e3e27d1c40eb87eb83b4a21"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Music Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Music Template.md",
       "policy": "managed",
-      "sha256": "885bf163b9588d27d3ab8887abae4bda8f042e2bcc90860ab1db088ed1b85f7e"
+      "sha256": "111be97bafc728d92a750b4c1e7a19a22c7ba935582c919b8e2fb14ad672fbd8"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Non-Fiction Book Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Non-Fiction Book Template.md",
       "policy": "managed",
-      "sha256": "d916980cc121339b720a596dbaf4d43fd1d1d3be59824b88ee51e9091f4a4758"
+      "sha256": "9f5cf8aacbd01cf3b638813cda757f3fa7c94deec524c0bb6b5ca795d1c1378e"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Orbit Template.md",
@@ -320,7 +320,7 @@
       "path": "07 - System/01 - Templates/Usable/Series Template.md",
       "src": "vault/07 - System/01 - Templates/Usable/Series Template.md",
       "policy": "managed",
-      "sha256": "f748402b234d84ba4ee6b9f52d7157e3464944cf30ea928b7596971158333510"
+      "sha256": "8beeda79f5ff63f39c06ed73240deba72c058ae8bf075b1af16630d400f46f8f"
     },
     {
       "path": "07 - System/01 - Templates/Usable/Training Template.md",
